@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The engine: loop, physics, parallax, enemies and tests · Image to Game guide</title>
+<meta name="description" content="How the vanilla JavaScript engine runs the level: fixed-step loop, input, physics, the parallax renderer, enemies with telegraphs, relics, doors and checkpoints, the tests, and what the playtests taught us.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html" aria-current="page"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html" selected>06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 06</p>
+      <h1>The engine: loop, physics, parallax, enemies and tests</h1>
+      <p class="lead">How the vanilla JavaScript engine runs the level: fixed-step loop, input, physics, the parallax renderer, enemies with telegraphs, relics, doors and checkpoints, the tests, and what the playtests taught us.</p>
+      <figure class="fig"><img src="../media/06-engine-frame.jpg" alt="The explorer standing on the temple floor in a clean release-build frame, with the relic crystals and a crawler enemy in view." width="1600" height="900" loading="lazy" decoding="async"></figure>
+      <p>The engine is plain HTML, CSS and ES modules, drawn with Canvas 2D. It has no framework, no CDN, no remote fonts and no analytics. You can read every file in an afternoon, which is the point: when the hero falls through a floor, you should be able to find the line that let him.</p>
+<p>The game reads the level data from chapter 05, draws the layers from chapter 04, plays the animations from chapter 07 and stores nothing but the current run.</p>
+<p><img src="../media/06-engine-frame.jpg" alt="Gameplay frame from the release build: the explorer on the temple floor" width="1600" height="900" loading="lazy" decoding="async"></p>
+<h2 id="layout">Layout</h2>
+<p>The game lives in <code>game/</code>. The layout below is the one the repository uses; check the file list in your copy if it has moved.</p>
+<pre><code class="language-text">game/
+  index.html            the page and the canvas
+  styles.css            the HUD, panels and touch controls
+  build.py              copies the assets, checks hashes, writes dist/ and dist-test/
+  levels/               relic-zero-world.level.json (default) and relic-zero.level.json
+  release/              README-game.md and NOTICES.md, copied into the playable zip
+  src/main.js           entry point: wires the loop, input, UI and the pause
+  src/buildflags.js     build flags written by build.py
+  src/core/             loop.js (fixed-step loop), input.js, rng.js
+  src/game/             sim.js (the simulation), physics.js, level.js (level loading)
+  src/render/           renderer.js, assets.js, anim.js (poses and atlas frames)
+  src/ui/ui.js          HUD, panels and touch buttons
+  src/audio/sfx.js      sound effects
+  tests/unit/           node:test unit tests (104 tests in 13 suites)
+  tests/e2e/            browser end-to-end harness
+  tests/audio/          audio smoke tests
+  tests/sim_probe.mjs   simulation probe, world level and --classic
+</code></pre>
+<h2 id="the-loop">The loop</h2>
+<p>The simulation runs at a fixed 60 steps per second. The browser&#39;s animation frame only decides when to draw and how many fixed steps to take. That split matters. If the simulation used the raw frame time, a slow machine would make jumps higher and enemies faster.</p>
+<p>The loop keeps an accumulator. Each animation frame adds the elapsed time, capped at 0.1 s, and runs whole simulation steps of 1/60 s, at most five per frame. If the five-step cap is reached, the leftover time is dropped, so a slow machine slows the game down instead of making it run in bursts. The renderer receives the leftover fraction as its interpolation factor.</p>
+<pre><code class="language-js">// game/src/core/loop.js, exactly as shipped
+// Fixed-step game loop: simulation at a constant dt, rendering once per animation frame with an
+// interpolation factor. Long frames are clamped and catch-up steps are capped so a stalled tab cannot
+// spiral; the leftover is dropped (the game slows briefly instead of teleporting).
+export function createLoop({ step, render, dt = 1 / 60, maxFrame = 0.1, maxSteps = 5 }) {
+  let acc = 0;
+  let last = null;
+  let raf = 0;
+  let running = false;
+
+  function frame(ts) {
+    if (!running) return;
+    raf = requestAnimationFrame(frame);
+    const now = ts / 1000;
+    if (last === null) last = now;
+    const frameDt = Math.min(Math.max(now - last, 0), maxFrame);
+    last = now;
+    acc += frameDt;
+    let n = 0;
+    while (acc &gt;= dt &amp;&amp; n &lt; maxSteps) {
+      step(dt);
+      acc -= dt;
+      n++;
+    }
+    if (n === maxSteps &amp;&amp; acc &gt;= dt) acc = 0;
+    render(acc / dt, frameDt, ts);
+  }
+
+  return {
+    start() {
+      if (running) return;
+      running = true;
+      last = null;
+      acc = 0;
+      raf = requestAnimationFrame(frame);
+    },
+    stop() {
+      running = false;
+      cancelAnimationFrame(raf);
+    },
+    get running() {
+      return running;
+    },
+  };
+}
+</code></pre>
+<p>The loop pauses when the tab is hidden or loses focus, and it clears held keys on blur. Without that, a key held when you switch tabs keeps the hero running.</p>
+<h2 id="input">Input</h2>
+<p>The release build supports keyboard and touch.</p>
+<ul>
+<li>Move with A and D, or the arrow keys.</li>
+<li>Jump with Space, W or Up. Holding jump gives a higher jump, so the jump is variable.</li>
+<li>Pause with Esc or P. Restart with R. Mute with M.</li>
+<li>On touch, three buttons (left, right, jump) support multi-touch and release on cancel.</li>
+</ul>
+<p>Input is read by the simulation, not by the renderer, so the same input always drives the same steps. Replaying a recorded keylog does not always reproduce the run exactly: in our captures, one of two open-loop replays drifted and did not finish.</p>
+<h2 id="physics">Physics</h2>
+<p>The physics is small on purpose. It has:</p>
+<ul>
+<li><strong>coyote time and a jump buffer</strong>, so a jump pressed a few frames early or late still counts;</li>
+<li><strong>braking</strong> on the ground;</li>
+<li><strong>AABB collision</strong> against the floor and the one-way surfaces from chapter 05. A one-way surface stops the hero only when he falls onto it from above;</li>
+<li>a <strong>kill plane</strong> below the world, and <strong>world edges</strong> on the left and right;</li>
+<li>the <strong>step-up rule</strong> from chapter 05, which lets the hero walk onto a surface 40 px higher.</li>
+</ul>
+<p>The limits from chapter 05 (364 px of rise, 70 px of gap) are the engine&#39;s own numbers. If you change the tuning, rerun the validator, because a change to the jump height changes which jumps are possible.</p>
+<h2 id="the-parallax-renderer">The parallax renderer</h2>
+<p>The renderer draws each layer at its own parallax factor. A layer at 1.0 moves with the world. A layer at 0.6 moves more slowly, so it reads as far away.</p>
+<p>For scene 1 we used these factors, back to front: sky 0.6, far mountains 0.72, midground 0.86, the gameplay plane 1.0 and foreground 1.0. The foreground was held at 1.0 because at any other value its clipped edges showed at the extremes of the camera.</p>
+<p>Every frame draws about 20 images: the five layers, the sprites and the effects. We measured a median frame time of 16.7 ms, with the 95th percentile at 16.8 ms, in headless Chromium at 1920 x 1080 on a DGX Spark. Those are headless numbers, not what a monitor would show.</p>
+<blockquote>
+<p><strong>Coverage.</strong> At the far corner of the camera, the parallax layers leave a strip of the view with nothing behind it. Without a backfill, we measured 2.06% of the view uncovered at the worst camera position. We filled it with a blurred copy of the two far layers, and labelled that fill as algorithmic in the asset manifest.</p>
+</blockquote>
+<h2 id="enemies">Enemies</h2>
+<p>There are two enemies, both from the scene 1 picture.</p>
+<ul>
+<li><strong>The orb drone</strong> patrols, then telegraphs for 0.55 s with a red alert, dives, is stunned, and recovers. You can stomp it.</li>
+<li><strong>The crawler</strong> patrols the floor. Before it charges, it winds up for 0.45 s: it stops, crouches, steps back a few pixels and its core flashes. It charges at 330 px/s.</li>
+</ul>
+<p>A touch from the side costs one of three hearts, followed by a short invulnerability. Stomping either enemy does not. The telegraphs are there so a player can read what is about to happen, and the jump over a winding-up crawler is a deliberate choice the level allows.</p>
+<h2 id="relics-doors-and-checkpoints">Relics, doors and checkpoints</h2>
+<p>The seven relics are in the level data, each with a host surface. A relic is collected by touching it, and the count goes up. Doors read their requirement from the level: the scene 1 gate opens at three relics, and the temple door at the end of scene 3 opens at seven. A door that is still locked shows its requirement.</p>
+<p>Checkpoints sit at the start of each section, on the floor. When the player dies, or falls into a pit, they respawn at the last checkpoint with three hearts. Relics stay collected. Enemies in the section reset.</p>
+<h2 id="tests">Tests</h2>
+<p>The tests are the best way to know that the engine does what you think. Run the unit tests first:</p>
+<pre><code class="language-bash">node --test game/tests/unit/
+</code></pre>
+<p>The unit suite in this repository has 104 tests in 13 suites. The runner prints the totals at the end: <code>ℹ tests 104</code>, <code>ℹ pass 104</code> and <code>ℹ fail 0</code> on a green run.</p>
+<p>The browser tests use Chrome DevTools Protocol to send real key and touch events. The headless route is a deterministic sim probe that wins the level from a recorded route:</p>
+<pre><code class="language-bash">node game/tests/sim_probe.mjs
+node game/tests/sim_probe.mjs --classic
+</code></pre>
+<p>The first run wins the world level from the recorded route, and the second wins the single-screen level. Each ends with a <code>final</code> line whose <code>mode</code> is <code>won</code>, and exits 0.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Three real defects came from an independent review of the first release candidate. They were all found by playing, not by the unit tests:</p>
+<ul>
+<li><strong>The drone&#39;s warning was off-screen.</strong> When the explorer stood on the floor, the camera held the top edge, and the drone&#39;s red alert was drawn above the view. The fix was a warning badge pinned to the top edge, below the HUD.</li>
+<li><strong>A stunned drone could re-hit a standing player.</strong> Knockback kept the two overlapping, and the player was hit again when invulnerability ended. A stunned drone now deals no contact damage, and a unit test reproduces the case.</li>
+<li><strong>The Layers panel overlapped other panels.</strong> It was 86% opaque, so text showed through, and it paused the game without resuming it. The panel is now opaque and exclusive, and it resumes only if it paused the game.</li>
+</ul>
+<p>The route bot is also sensitive to delay. With 0 to 6 steps of input lag (up to 100 ms) it won 48 of 48 runs. With 8 to 18 steps (133 to 300 ms) it lost 26 of 45 runs, always at the first drone or crawler. We did not measure human reaction times, so treat the first drone as a design question to check in a playtest, not as a settled bug.</p>
+</blockquote>
+<p>Next: animate the hero, which the engine draws in chapter 07.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="05-terrain-and-collision.html"><span>Previous</span>Terrain and collision: measure the walkable tops, then validate</a>
+    <a class="pn next" href="07-animate-the-hero.html"><span>Next</span>Animate the hero: why the rig failed and what replaced it</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

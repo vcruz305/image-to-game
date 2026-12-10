@@ -1,0 +1,795 @@
+{
+  "contract_version": "1.0.0",
+  "phase": 3,
+  "generated_at": "2026-12-08T02:44:07-0800",
+  "source": {
+    "file": "examples/relic-zero/relic-zero-original.png",
+    "sha256": "8799ac0924b2b14a61474c06b809ce579ff8bfb234356ddee003cab1cea2f8e0",
+    "size_px": [
+      2560,
+      1440
+    ]
+  },
+  "coordinates": "source pixels, top-left origin, x right, y down; placements are the top-left of each PNG in source space",
+  "render_stack_back_to_front": [
+    "backfill",
+    "z0_sky",
+    "z1_far_mountains",
+    "z2_midground_ruins",
+    "z3_terrain",
+    "artifact_ring",
+    "relic_crystal_1",
+    "relic_crystal_2",
+    "relic_crystal_3",
+    "enemy_orb_drone",
+    "enemy_crawler",
+    "player_explorer",
+    "z9_foreground"
+  ],
+  "excluded": {
+    "grouped_relics": "grouped Phase 2 layer superseded by individual sprites (would double-render actors)",
+    "grouped_enemies": "grouped Phase 2 layer superseded by individual sprites (would double-render actors)",
+    "grouped_player": "grouped Phase 2 layer superseded by individual sprites (would double-render actors)"
+  },
+  "pixel_grid_decision": "Source is high-resolution pixel-art-styled imagery (see (source repo, not shipped: source.json) grid test); runtime keeps source resolution with nearest-neighbour presentation (imageSmoothingEnabled=false) rather than forcing an artificial low-res grid.",
+  "assets": [
+    {
+      "id": "z0_sky",
+      "kind": "layer",
+      "file": "layers/z0_sky.png",
+      "sha256": "108218adf6df8e1cc6295e25b740e95ec73b4660556397899de35bf3bba33c33",
+      "size_px": [
+        2560,
+        1440
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        0,
+        0
+      ],
+      "pivot_local_px": null,
+      "z": 0,
+      "source_parallax_suggested": 0.1,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.579
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/layers/z0_sky.png",
+      "source_sha256": "ce3614de887cc02dc2253d349c6864324dc00b4f4104012a85c23771887e9312",
+      "provenance": {
+        "run_id": "A02_semantic_v1_r1024_s42",
+        "raw_file": "raw/A02_semantic_v1_r1024_s42/layer_08.png",
+        "raw_sha256": "676facf6f1f19551f4b196981cdd8204bc42f497c6a842fefcd53cfbd4cd083c",
+        "crop_id": null,
+        "transforms": [
+          "alpha_floor<4 (17718 px)",
+          {
+            "native_size_px": [
+              1280,
+              720
+            ],
+            "scaled_to_px": [
+              2560,
+              1440
+            ],
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "offset_source_px": [
+              0,
+              0
+            ],
+            "resample": "lanczos"
+          }
+        ]
+      },
+      "hidden_region_inferred": true,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "z1_far_mountains",
+      "kind": "layer",
+      "file": "layers/z1_far_mountains.png",
+      "sha256": "de4d7227b32ee0f6cf4c194b8e7df356790cbdaedc521edc3b2c043d0f26bf98",
+      "size_px": [
+        2560,
+        1440
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        0,
+        0
+      ],
+      "pivot_local_px": null,
+      "z": 1,
+      "source_parallax_suggested": 0.3,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.301
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/layers/z1_far_mountains.png",
+      "source_sha256": "3dc944dfbf426238e89cdd29e8c4ad87dd38f0cef34a78ae044c9ab9e215322f",
+      "provenance": {
+        "run_id": "A02_semantic_v1_r1024_s42",
+        "raw_file": "raw/A02_semantic_v1_r1024_s42/layer_07.png",
+        "raw_sha256": "3a1eb85c7c73ce21ca9e7c5a3d392239cdbfa8c4075f639ab151b46b3145bae7",
+        "crop_id": null,
+        "transforms": [
+          "alpha_floor<4 (39330 px)",
+          {
+            "native_size_px": [
+              1280,
+              720
+            ],
+            "scaled_to_px": [
+              2560,
+              1440
+            ],
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "offset_source_px": [
+              0,
+              0
+            ],
+            "resample": "lanczos"
+          }
+        ]
+      },
+      "hidden_region_inferred": true,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "z2_midground_ruins",
+      "kind": "layer",
+      "file": "layers/z2_midground_ruins.png",
+      "sha256": "a350e5639360b53395be749d810d80e980ab7f4c32d31fd51ee458b0ebc7d779",
+      "size_px": [
+        2560,
+        1440
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        0,
+        0
+      ],
+      "pivot_local_px": null,
+      "z": 2,
+      "source_parallax_suggested": 0.6,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.4545
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/layers/z2_midground_ruins.png",
+      "source_sha256": "a3214f57fda9efe834f0d45b34f8871c04c14a121d721895263e1a2fc04a17a1",
+      "provenance": {
+        "run_id": "A02_semantic_v1_r1024_s42",
+        "raw_file": "raw/A02_semantic_v1_r1024_s42/layer_06.png",
+        "raw_sha256": "f871292420aaf0044f0f2e3ebfe8e46e462dcd14e81ee0aac3f5abb23887e8d1",
+        "crop_id": null,
+        "transforms": [
+          "alpha_floor<4 (55864 px)",
+          {
+            "native_size_px": [
+              1280,
+              720
+            ],
+            "scaled_to_px": [
+              2560,
+              1440
+            ],
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "offset_source_px": [
+              0,
+              0
+            ],
+            "resample": "lanczos"
+          }
+        ]
+      },
+      "hidden_region_inferred": true,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "z3_terrain",
+      "kind": "layer",
+      "file": "layers/z3_terrain.png",
+      "sha256": "173756a2d0098530b829ee7de3c7e5e571268f6c92e7eb54bbcc8d0153299db1",
+      "size_px": [
+        2560,
+        1440
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        0,
+        0
+      ],
+      "pivot_local_px": null,
+      "z": 3,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.2642
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/layers/z3_terrain.png",
+      "source_sha256": "b512806b69742d9713b294554fb1a1b9da11ebcea034eb9c61d480cd315ca0a1",
+      "provenance": {
+        "run_id": "A02_semantic_v1_r1024_s42",
+        "raw_file": "raw/A02_semantic_v1_r1024_s42/layer_05.png",
+        "raw_sha256": "66a9c2496f8e898e547811de9918e5e11529c97437958576b281c5d7df99bfe8",
+        "crop_id": null,
+        "transforms": [
+          "alpha_floor<4 (30492 px)",
+          {
+            "native_size_px": [
+              1280,
+              720
+            ],
+            "scaled_to_px": [
+              2560,
+              1440
+            ],
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "offset_source_px": [
+              0,
+              0
+            ],
+            "resample": "lanczos"
+          }
+        ]
+      },
+      "hidden_region_inferred": true,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "z9_foreground",
+      "kind": "layer",
+      "file": "layers/z9_foreground.png",
+      "sha256": "d259dd8b9d4ac8deeb531dee521bf5ebc3340c84c5a1e504a1f4aceaf4500291",
+      "size_px": [
+        2560,
+        1440
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        0,
+        0
+      ],
+      "pivot_local_px": null,
+      "z": 9,
+      "source_parallax_suggested": 1.15,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.0653
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/layers/z9_foreground.png",
+      "source_sha256": "f02eb4262f670868f9415308c2fee060bc456e214ea9b067ed35a85c1ee90944",
+      "provenance": {
+        "run_id": "A02_semantic_v1_r1024_s42",
+        "raw_file": "raw/A02_semantic_v1_r1024_s42/layer_01.png",
+        "raw_sha256": "f17b58436e946783796b603678fc394f06a55ecabd580ac157c71c042f6953ac",
+        "crop_id": null,
+        "transforms": [
+          "alpha_floor<4 (52806 px)",
+          {
+            "native_size_px": [
+              1280,
+              720
+            ],
+            "scaled_to_px": [
+              2560,
+              1440
+            ],
+            "scale_x": 2.0,
+            "scale_y": 2.0,
+            "offset_source_px": [
+              0,
+              0
+            ],
+            "resample": "lanczos"
+          }
+        ]
+      },
+      "hidden_region_inferred": false,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "player_explorer",
+      "kind": "sprite",
+      "file": "sprites/player_explorer.png",
+      "sha256": "d5effb39d0866907a8323d83713a3217690648d041c4ebb442f8372f3c66fee3",
+      "size_px": [
+        270,
+        335
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        394,
+        821
+      ],
+      "pivot_local_px": [
+        182,
+        330
+      ],
+      "z": 6.0,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.5241
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/player_explorer.png",
+      "source_sha256": "cbb9e1a60a7ef45f540d196ae6245e908388932c40765e27c31639f924e233f6",
+      "provenance": {
+        "run_id": "B01_player_r1024_s42",
+        "raw_file": "raw/B01_player_r1024_s42/layer_01.png",
+        "raw_sha256": "831d96b95401d8c6c54336724829b888fc8c871c6bcac1c6558aa90dae40f1a7",
+        "crop_id": "crop_player",
+        "crop_rect_source_px": [
+          332,
+          742,
+          728,
+          1232
+        ],
+        "prompt_file": "prompts/bbox_crop_player.txt",
+        "transforms": [
+          "alpha_floor<4 (59011 px)",
+          {
+            "native_size_px": [
+              931,
+              1152
+            ],
+            "scaled_to_px": [
+              396,
+              490
+            ],
+            "scale_x": 0.4253490870032223,
+            "scale_y": 0.4253472222222222,
+            "offset_source_px": [
+              332,
+              742
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "enemy_crawler",
+      "kind": "sprite",
+      "file": "sprites/enemy_crawler.png",
+      "sha256": "0353d19d68e7205132be2efdf97b9946060d29f7ed94af35075c8da5121f2cea",
+      "size_px": [
+        201,
+        151
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        1869,
+        1009
+      ],
+      "pivot_local_px": [
+        130,
+        146
+      ],
+      "z": 5.1,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.6705
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/enemy_crawler.png",
+      "source_sha256": "de932fc0d71b9269612b575afd1e4ea13b58333d4052b7984d48f4ddadafebbd",
+      "provenance": {
+        "run_id": "B02_crawler_r1024_s42",
+        "raw_file": "raw/B02_crawler_r1024_s42/layer_01.png",
+        "raw_sha256": "94f58d710421f59e795bde21ddbfbe192f243c030882437317958b5e34b2bab4",
+        "crop_id": "crop_crawler",
+        "crop_rect_source_px": [
+          1825,
+          976,
+          2114,
+          1192
+        ],
+        "prompt_file": "prompts/bbox_crop_crawler.txt",
+        "transforms": [
+          "alpha_floor<4 (48553 px)",
+          {
+            "native_size_px": [
+              1200,
+              896
+            ],
+            "scaled_to_px": [
+              289,
+              216
+            ],
+            "scale_x": 0.24083333333333334,
+            "scale_y": 0.24107142857142858,
+            "offset_source_px": [
+              1825,
+              976
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "enemy_orb_drone",
+      "kind": "sprite",
+      "file": "sprites/enemy_orb_drone.png",
+      "sha256": "78a92bd591c1473de5441f89bd5c10595629e11aa71c08d12ae1001f2bed5d7d",
+      "size_px": [
+        132,
+        137
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        1281,
+        441
+      ],
+      "pivot_local_px": [
+        66,
+        71
+      ],
+      "z": 5.0,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.6511
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/enemy_orb_drone.png",
+      "source_sha256": "ba045f6c598cc19308670bf4c6af321fbaf0d576085d3a6d24d79cd633df7f80",
+      "provenance": {
+        "run_id": "B03_orb_r512_s42",
+        "raw_file": "raw/B03_orb_r512_s42/layer_01.png",
+        "raw_sha256": "ddcc70c88dc9f0455361c5e0817cefe7bee1a17ee4ef85e3a0e3b01c70c0db1b",
+        "crop_id": "crop_orb",
+        "crop_rect_source_px": [
+          1249,
+          406,
+          1447,
+          613
+        ],
+        "prompt_file": "prompts/bbox_crop_orb.txt",
+        "transforms": [
+          "alpha_floor<4 (19069 px)",
+          {
+            "native_size_px": [
+              489,
+              512
+            ],
+            "scaled_to_px": [
+              198,
+              207
+            ],
+            "scale_x": 0.4049079754601227,
+            "scale_y": 0.404296875,
+            "offset_source_px": [
+              1249,
+              406
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "relic_crystal_1",
+      "kind": "sprite",
+      "file": "sprites/relic_crystal_1.png",
+      "sha256": "a2cdf1223dc475b516a32f1fb30bfeeeb050a5d25eedd0e9fb6445dfc42d7849",
+      "size_px": [
+        84,
+        74
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        1070,
+        757
+      ],
+      "pivot_local_px": [
+        41,
+        34
+      ],
+      "z": 4.1,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.487
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/relic_crystal_1.png",
+      "source_sha256": "3e85bd1b95ec97dbd37beb5764ed3a58575aedec4746caefb3513ea2ae565276",
+      "provenance": {
+        "run_id": "B04_crystal1_r512_s42",
+        "raw_file": "raw/B04_crystal1_r512_s42/layer_01.png",
+        "raw_sha256": "22fe99e8daf179a401497ace6262b87aa163c0c7316b5df13406a9e28a877bea",
+        "crop_id": "crop_crystal_1",
+        "crop_rect_source_px": [
+          1036,
+          730,
+          1188,
+          857
+        ],
+        "prompt_file": "prompts/bbox_crop_crystal_1.txt",
+        "transforms": [
+          "alpha_floor<4 (13323 px)",
+          {
+            "native_size_px": [
+              544,
+              454
+            ],
+            "scaled_to_px": [
+              152,
+              127
+            ],
+            "scale_x": 0.27941176470588236,
+            "scale_y": 0.27973568281938327,
+            "offset_source_px": [
+              1036,
+              730
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "relic_crystal_2",
+      "kind": "sprite",
+      "file": "sprites/relic_crystal_2.png",
+      "sha256": "df7f8cfe4f32c129e989f22050591c6929d84ce26f7c632d9093b3c5c7d5b8ad",
+      "size_px": [
+        82,
+        71
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        1604,
+        620
+      ],
+      "pivot_local_px": [
+        40,
+        33
+      ],
+      "z": 4.2,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.4746
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/relic_crystal_2.png",
+      "source_sha256": "92d7bbebf945a740e66bdc320e4523ca266f6592b1ad921802182df13faf27f4",
+      "provenance": {
+        "run_id": "B05_crystal2_r512_s42",
+        "raw_file": "raw/B05_crystal2_r512_s42/layer_01.png",
+        "raw_sha256": "c95ab140b61b891a1cf1035e1b4a4667dd30af0035e3d65483c3f0f9bdc0e46e",
+        "crop_id": "crop_crystal_2",
+        "crop_rect_source_px": [
+          1572,
+          594,
+          1716,
+          718
+        ],
+        "prompt_file": "prompts/bbox_crop_crystal_2.txt",
+        "transforms": [
+          "alpha_floor<4 (14540 px)",
+          {
+            "native_size_px": [
+              557,
+              480
+            ],
+            "scaled_to_px": [
+              144,
+              124
+            ],
+            "scale_x": 0.2585278276481149,
+            "scale_y": 0.25833333333333336,
+            "offset_source_px": [
+              1572,
+              594
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "relic_crystal_3",
+      "kind": "sprite",
+      "file": "sprites/relic_crystal_3.png",
+      "sha256": "b9265bffd18113ae29e0426052317874842e84cf293f3e2ef7989a3d7dbedf13",
+      "size_px": [
+        84,
+        73
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        2058,
+        758
+      ],
+      "pivot_local_px": [
+        40,
+        34
+      ],
+      "z": 4.3,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.4969
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/relic_crystal_3.png",
+      "source_sha256": "3fd14d1813e8d728cf1afba453182f8c33a36f1a33b97175d3fc117d1d7d7863",
+      "provenance": {
+        "run_id": "B06_crystal3_r512_s42",
+        "raw_file": "raw/B06_crystal3_r512_s42/layer_01.png",
+        "raw_sha256": "92bc354d4213f3d860db309de9d61def0ce3c8b2d513b03e0aad2aadc70c6175",
+        "crop_id": "crop_crystal_3",
+        "crop_rect_source_px": [
+          2023,
+          732,
+          2174,
+          853
+        ],
+        "prompt_file": "prompts/bbox_crop_crystal_3.txt",
+        "transforms": [
+          "alpha_floor<4 (14412 px)",
+          {
+            "native_size_px": [
+              559,
+              448
+            ],
+            "scaled_to_px": [
+              151,
+              121
+            ],
+            "scale_x": 0.2701252236135957,
+            "scale_y": 0.2700892857142857,
+            "offset_source_px": [
+              2023,
+              732
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "artifact_ring",
+      "kind": "sprite",
+      "file": "sprites/artifact_ring.png",
+      "sha256": "f66dc92b163567d90f2546c0af6dfaab19959376dafd1750fd2eaf7ea35367d4",
+      "size_px": [
+        170,
+        170
+      ],
+      "mode": "RGBA",
+      "placement_source_px": [
+        873,
+        228
+      ],
+      "pivot_local_px": [
+        85,
+        85
+      ],
+      "z": 4.0,
+      "source_parallax_suggested": 1.0,
+      "alpha": {
+        "min": 0,
+        "max": 255,
+        "coverage_gt0": 0.6523
+      },
+      "origin": "ming_layer_extracted (Phase 2 canonical, byte-identical copy)",
+      "source_asset": "assets/scene1/sprites/artifact_ring.png",
+      "source_sha256": "39536451a2b3cf7936e79e5e9bac6d0705c36160822953864bc239d4de2a704f",
+      "provenance": {
+        "run_id": "B07_ring_r512_s42",
+        "raw_file": "raw/B07_ring_r512_s42/layer_01.png",
+        "raw_sha256": "94953d91f853148f6186f3bcd4cc1efbf39bfd310b540dbd85f6cbab7ed063c4",
+        "crop_id": "crop_ring",
+        "crop_rect_source_px": [
+          838,
+          192,
+          1078,
+          432
+        ],
+        "prompt_file": "prompts/bbox_crop_ring.txt",
+        "transforms": [
+          "alpha_floor<4 (16758 px)",
+          {
+            "native_size_px": [
+              512,
+              512
+            ],
+            "scaled_to_px": [
+              240,
+              240
+            ],
+            "scale_x": 0.46875,
+            "scale_y": 0.46875,
+            "offset_source_px": [
+              838,
+              192
+            ],
+            "resample": "lanczos"
+          },
+          "trim to alpha bbox + 2px pad"
+        ]
+      },
+      "hidden_region_inferred": null,
+      "status": "ready",
+      "notes": ""
+    },
+    {
+      "id": "backfill",
+      "kind": "derived_layer",
+      "file": "derived/backfill.png",
+      "sha256": "165c1a6212d8ef49b30d2f1593aad3d0b33c652e09bc95cd2569be97ca532af5",
+      "size_px": [
+        2560,
+        1440
+      ],
+      "placement_source_px": [
+        0,
+        0
+      ],
+      "z": -1,
+      "origin": "algorithmic_fill (NOT model output, NOT source art): pyramid push-pull diffusion of z0_sky over z1_far_mountains",
+      "visible_only_where": "no extracted layer has artwork at the current camera; measured in (source repo, not shipped: coverage_final.json)",
+      "filled_px_in_layer_space": 1455707,
+      "status": "ready (derived helper)"
+    }
+  ],
+  "fx_manifest": "fx/fx.json",
+  "duration_s": 4.33
+}

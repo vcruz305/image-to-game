@@ -1,0 +1,58 @@
+{
+ "run_id": "B02_crawler_r1024_s42",
+ "task": "layer-decompose",
+ "model": "<model-dir>/Ming-Image-0.2-Design-Layer",
+ "input_image": "(source repo, not shipped: crop_crawler.png)",
+ "input_sha256": "7a5ca09475ea39e45f3375f097c75b2e04fd111b51aadcd70b3f7808477163a6",
+ "prompt_file": "examples/relic-zero/scene1/prompts/bbox_crop_crawler.txt",
+ "prompt_sha256": "d87905de02af412be51b6929309dc6b1c2070825c1088c44bc2946d749a9232d",
+ "num_layers_parsed": 2,
+ "resolution_bucket": 1024,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T02:07:08-0800",
+ "generate_s": 287.1,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    1200,
+    896
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    1200,
+    896
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    1200,
+    896
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 3,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 52.78,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 0.0
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 59.25,
+  "max_reserved_gib": 62.88
+ },
+ "finished": "2026-12-08T02:11:56-0800"
+}

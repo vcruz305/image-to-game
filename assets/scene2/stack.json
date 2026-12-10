@@ -1,0 +1,41 @@
+[
+  {
+    "id": "bg_sky_far_mid",
+    "file": "01_bg_sky_far_mid.png",
+    "parallax": 0.6,
+    "z": 0,
+    "carries_collision": false,
+    "x": 0,
+    "y": 0,
+    "w": 2560,
+    "h": 1440,
+    "sha256": "c2a43b2eca4561d9a4197a63a7486c1bd5bf7ed7572e16f66f1dfbf7af3db570",
+    "source_layers": "z0 (model5), opaque"
+  },
+  {
+    "id": "terrain",
+    "file": "02_terrain.png",
+    "parallax": 1.0,
+    "z": 10,
+    "carries_collision": true,
+    "x": 0,
+    "y": 0,
+    "w": 2560,
+    "h": 1440,
+    "sha256": "f19c3399b2cc32e1e398e134bba0e172d8ef06671d24965b76223beea700d469",
+    "source_layers": "z1 (model4, minus fg) + z2 (model3) + z3 (model2) + z4 (model1), Ming order"
+  },
+  {
+    "id": "foreground_vines",
+    "file": "03_foreground_vines.png",
+    "parallax": 1.0,
+    "z": 20,
+    "carries_collision": false,
+    "x": 0,
+    "y": 0,
+    "w": 130,
+    "h": 1104,
+    "sha256": "ea655a740716d645ec6689472a6a3ee48f6ba330df716b2bf7f7ca8894bb3ae7",
+    "source_layers": "z1 (model4) left strip, only where z2-z4 are empty; RZ-S right edge feathered to alpha 0 over its last 60 px; RZ-S right edge feathered to alpha 0 over its last 60 px; RZ-S right edge feathered to alpha 0 over its last 60 px"
+  }
+]

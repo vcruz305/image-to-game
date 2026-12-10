@@ -1,0 +1,200 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 × 1440 px",
+    "ambient_lighting": "Dramatic golden sunrise from the upper right, warm amber light raking across ruins, teal shadows, purple accents on ancient technology.",
+    "image_style": "Exceptional premium 16-bit pixel-art adventure platformer, consistent pixel-art rendering with crisp pixel edges, limited rich palette, modern retro-inspired commercial quality. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: dramatic golden sunrise sky with warm amber clouds.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas.",
+      "color_specs": [
+        "#FFD27A",
+        "#F2A93B",
+        "#7FC8C0"
+      ]
+    },
+    {
+      "description": "Distant forest-covered mountains with misty waterfalls.",
+      "coordinates": "cx: 0.500, cy: 0.450, w: 1.000, h: 0.420",
+      "hierarchy_and_relation": "In front of the sky, behind the jungle midground.",
+      "color_specs": [
+        "#3E7A6A",
+        "#5E9C86",
+        "#BFE3D8"
+      ]
+    },
+    {
+      "description": "Midground: giant jungle trees and ancient stone temples with abandoned technological structures partly covered by vegetation.",
+      "coordinates": "cx: 0.500, cy: 0.520, w: 1.000, h: 0.480",
+      "hierarchy_and_relation": "In front of the mountains, behind the gameplay plane.",
+      "color_specs": [
+        "#2F7A3A",
+        "#14251A",
+        "#8A8270",
+        "#9B4DCA"
+      ]
+    },
+    {
+      "description": "Independently animatable waterfall pouring from a temple ledge in the midground.",
+      "coordinates": "cx: 0.730, cy: 0.520, w: 0.050, h: 0.400",
+      "hierarchy_and_relation": "Midground; behind platform 2 and platform 3.",
+      "color_specs": [
+        "#BFF2FF",
+        "#5FC8E0",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "description": "Independently animatable hanging vines draping from an overhead branch at the top of the canvas.",
+      "coordinates": "cx: 0.560, cy: 0.120, w: 0.120, h: 0.240",
+      "hierarchy_and_relation": "Gameplay plane top edge, above the gap between platform 1 and platform 2.",
+      "color_specs": [
+        "#2F7A3A",
+        "#5BB04A"
+      ]
+    },
+    {
+      "description": "Suspended ancient technological artifact: a floating stone ring with glowing purple circuitry, slowly rotating.",
+      "coordinates": "cx: 0.400, cy: 0.220, w: 0.070, h: 0.110",
+      "hierarchy_and_relation": "Gameplay plane upper left, in open air above platform 1; no overlap.",
+      "color_specs": [
+        "#8A8270",
+        "#9B4DCA",
+        "#E0B8FF"
+      ]
+    },
+    {
+      "description": "Ancient mechanical stone door with purple glowing seams set into a temple wall at the right.",
+      "coordinates": "cx: 0.940, cy: 0.680, w: 0.080, h: 0.200",
+      "hierarchy_and_relation": "Behind the gameplay plane at the right edge, standing on the ground line.",
+      "color_specs": [
+        "#8A8270",
+        "#5A5446",
+        "#9B4DCA"
+      ]
+    },
+    {
+      "description": "Continuous traversable ground of moss-covered temple floor stones with carved glyph tiles.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; continuous traversable ground spanning the full canvas width; its flat top edge at 78.5% canvas height is the walking surface for the protagonist and ground enemies; sits in front of all scenery layers.",
+      "color_specs": [
+        "#8A8270",
+        "#5A5446",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone platform.",
+      "coordinates": "cx: 0.455, cy: 0.637, w: 0.135, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 1 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated temple ledge with carved edge and roots.",
+      "coordinates": "cx: 0.660, cy: 0.522, w: 0.125, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 2 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone ledge with a small fern.",
+      "coordinates": "cx: 0.865, cy: 0.612, w: 0.140, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 3 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Glowing collectible crystal 1: small teal and purple pixel-art gem with sparkle pixels.",
+      "coordinates": "cx: 0.455, cy: 0.555, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 1 of 3, hovering just above the centre of elevated platform 1; does not touch any character.",
+      "color_specs": [
+        "#2BB3A6",
+        "#9B4DCA",
+        "#E8FFFB"
+      ]
+    },
+    {
+      "description": "Glowing collectible crystal 2: small teal and purple pixel-art gem with sparkle pixels.",
+      "coordinates": "cx: 0.660, cy: 0.440, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 2 of 3, hovering just above the centre of elevated platform 2; does not touch any character.",
+      "color_specs": [
+        "#2BB3A6",
+        "#9B4DCA",
+        "#E8FFFB"
+      ]
+    },
+    {
+      "description": "Glowing collectible crystal 3: small teal and purple pixel-art gem with sparkle pixels.",
+      "coordinates": "cx: 0.865, cy: 0.530, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 3 of 3, hovering just above the centre of elevated platform 3; does not touch any character.",
+      "color_specs": [
+        "#2BB3A6",
+        "#9B4DCA",
+        "#E8FFFB"
+      ]
+    },
+    {
+      "description": "Playable protagonist: distinctive full-body pixel-art explorer with a long red scarf, futuristic exploration gear and a backpack, standing facing right.",
+      "coordinates": "cx: 0.250, cy: 0.700, w: 0.060, h: 0.170",
+      "hierarchy_and_relation": "Gameplay plane, frontmost character; the playable protagonist stands with both feet on the top edge of the continuous ground at about 25% of the canvas width, full body visible, facing right, with an open unobstructed path to the right; no object overlaps the character.",
+      "color_specs": [
+        "#D8352A",
+        "#2BB3A6",
+        "#3A2A1E",
+        "#F2A93B"
+      ]
+    },
+    {
+      "description": "Small hovering ancient robotic guardian: stone-and-bronze orb with a teal eye and little fins, facing left.",
+      "coordinates": "cx: 0.550, cy: 0.350, w: 0.055, h: 0.075",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above the gap between platform 1 and platform 2.",
+      "color_specs": [
+        "#8A8270",
+        "#2BB3A6",
+        "#C9A14A"
+      ]
+    },
+    {
+      "description": "Ground-based mechanical enemy: four-legged bronze crawler robot with a purple glowing core, facing left.",
+      "coordinates": "cx: 0.790, cy: 0.740, w: 0.070, h: 0.090",
+      "hierarchy_and_relation": "Gameplay plane; walks on the ground ahead of the protagonist, below and left of platform 3; no overlap.",
+      "color_specs": [
+        "#C9A14A",
+        "#9B4DCA",
+        "#5A5446"
+      ]
+    },
+    {
+      "description": "Foreground jungle foliage framing the bottom-left corner, dark leaves close to camera.",
+      "coordinates": "cx: 0.060, cy: 0.920, w: 0.120, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-left corner only.",
+      "color_specs": [
+        "#14251A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Foreground broken stone fragments and leaves framing the bottom-right corner.",
+      "coordinates": "cx: 0.945, cy: 0.920, w: 0.110, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-right corner only.",
+      "color_specs": [
+        "#14251A",
+        "#5A5446",
+        "#2F7A3A"
+      ]
+    }
+  ]
+}

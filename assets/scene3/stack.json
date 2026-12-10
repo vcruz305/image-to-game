@@ -1,0 +1,41 @@
+[
+  {
+    "id": "bg_sky_far_mid",
+    "file": "01_bg_sky_far_mid.png",
+    "parallax": 0.6,
+    "z": 0,
+    "carries_collision": false,
+    "x": 0,
+    "y": 0,
+    "w": 2560,
+    "h": 1440,
+    "sha256": "ff252ac6f1ca79c06ffbeec2caef98760a43306cb0c9f68b193d866ca166c67a",
+    "source_layers": "z0 (model5), opaque"
+  },
+  {
+    "id": "terrain",
+    "file": "02_terrain.png",
+    "parallax": 1.0,
+    "z": 10,
+    "carries_collision": true,
+    "x": 0,
+    "y": 0,
+    "w": 2560,
+    "h": 1440,
+    "sha256": "e63742cf391157d012318f25c268a4dec4135c9196a2528c7fba2390e8c5d1ee",
+    "source_layers": "z1 (model4, minus fg) + z2 (model3) + z3 (model2) + z4 (model1), Ming order"
+  },
+  {
+    "id": "foreground_tree",
+    "file": "03_foreground_tree.png",
+    "parallax": 1.0,
+    "z": 20,
+    "carries_collision": false,
+    "x": 0,
+    "y": 0,
+    "w": 420,
+    "h": 1100,
+    "sha256": "b7c2e3fac065e7eb76b53ea88ad1d475a9f1eb7a47c57781067c0f336c7398f7",
+    "source_layers": "z2 (model3) left strip x<420, y<1150, only where z1,z3,z4 are empty"
+  }
+]

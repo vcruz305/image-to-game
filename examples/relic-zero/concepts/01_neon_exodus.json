@@ -1,0 +1,213 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 × 1440 px",
+    "ambient_lighting": "Night; cool moonlight from the upper right, violet atmospheric haze increasing with distance, controlled cyan and magenta neon highlights on metal edges, rim light separating characters from the background.",
+    "image_style": "Premium cyberpunk action platformer: sophisticated hand-crafted high-detail 2D pixel art with cinematic atmospheric lighting, exceptional environmental detail and commercially polished game artwork. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: dramatic moonlit night sky, deep purple to violet gradient, a large pale moon in the upper right, thin moonlit clouds.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas behind everything.",
+      "color_specs": [
+        "#0A0618",
+        "#2A0F4A",
+        "#5B2A86",
+        "#E8E6FF"
+      ]
+    },
+    {
+      "description": "Distant depth plane: enormous futuristic megascraper silhouettes disappearing upward into violet haze, faint window lights, low contrast.",
+      "coordinates": "cx: 0.500, cy: 0.420, w: 1.000, h: 0.560",
+      "hierarchy_and_relation": "In front of the sky, behind the intermediate skyline.",
+      "color_specs": [
+        "#3B1D63",
+        "#5B2A86",
+        "#7A4FB0",
+        "#9B7BD0"
+      ]
+    },
+    {
+      "description": "Intermediate skyline: recognizable futuristic towers with illuminated windows, holographic-free rooftops, and suspended maglev transportation lines with a small rail pod crossing between towers.",
+      "coordinates": "cx: 0.500, cy: 0.550, w: 1.000, h: 0.420",
+      "hierarchy_and_relation": "In front of the distant megascrapers, behind the rooftop gameplay plane; clearly separated by haze.",
+      "color_specs": [
+        "#1A0F33",
+        "#2C1A55",
+        "#22E5FF",
+        "#FF2BD6",
+        "#FFD36B"
+      ]
+    },
+    {
+      "description": "Small flying vehicle with cyan tail lights cruising left in an open patch of sky.",
+      "coordinates": "cx: 0.430, cy: 0.170, w: 0.070, h: 0.035",
+      "hierarchy_and_relation": "Sky plane, in front of the skyline, isolated with clear space around it.",
+      "color_specs": [
+        "#22E5FF",
+        "#1A1A2E",
+        "#FF2BD6"
+      ]
+    },
+    {
+      "description": "Second small flying vehicle, a boxy hover-van with magenta running lights, moving right.",
+      "coordinates": "cx: 0.800, cy: 0.240, w: 0.060, h: 0.032",
+      "hierarchy_and_relation": "Sky plane, in front of the skyline, isolated with clear space around it.",
+      "color_specs": [
+        "#FF2BD6",
+        "#1A1A2E",
+        "#1F6BFF"
+      ]
+    },
+    {
+      "description": "Independently animatable hanging neon fixture: an angular cyan neon lamp hanging from a thin overhead cable at the top of the canvas, glowing, free to sway.",
+      "coordinates": "cx: 0.735, cy: 0.140, w: 0.050, h: 0.200",
+      "hierarchy_and_relation": "Gameplay-plane prop hanging from the top edge, above elevated platform 2 and clear of both drones.",
+      "color_specs": [
+        "#22E5FF",
+        "#9FF6FF",
+        "#14142A"
+      ]
+    },
+    {
+      "description": "Continuous traversable industrial rooftop floor: dark riveted metal plates, cyan edge trim along the walking surface, roof hatches, puddles reflecting neon.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; continuous traversable ground spanning the full canvas width; its flat top edge at 78.5% canvas height is the walking surface for the protagonist and ground enemies; sits in front of all scenery layers.",
+      "color_specs": [
+        "#14142A",
+        "#232347",
+        "#22E5FF",
+        "#3A3A66"
+      ]
+    },
+    {
+      "description": "Illuminated maintenance ladder with cyan rung lights rising from the rooftop floor to the left end of elevated platform 1.",
+      "coordinates": "cx: 0.390, cy: 0.700, w: 0.020, h: 0.170",
+      "hierarchy_and_relation": "Gameplay plane; connects the ground to platform 1; behind characters.",
+      "color_specs": [
+        "#22E5FF",
+        "#2C2C50"
+      ]
+    },
+    {
+      "description": "Independently animatable industrial exhaust vent: a squat rooftop ventilation unit with a spinning fan grille puffing a small plume of pale steam.",
+      "coordinates": "cx: 0.560, cy: 0.725, w: 0.070, h: 0.120",
+      "hierarchy_and_relation": "Gameplay plane; stands on the ground between platform 1 and platform 2; steam rises into open space.",
+      "color_specs": [
+        "#3A3A66",
+        "#6C6C99",
+        "#D8D8F0"
+      ]
+    },
+    {
+      "description": "Elevated metal rooftop platform with cyan edge lights and a small air-conditioning box.",
+      "coordinates": "cx: 0.455, cy: 0.637, w: 0.135, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 1 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#232347",
+        "#22E5FF",
+        "#FF2BD6"
+      ]
+    },
+    {
+      "description": "Elevated metal catwalk platform with magenta hazard stripes and support struts.",
+      "coordinates": "cx: 0.660, cy: 0.522, w: 0.125, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 2 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#232347",
+        "#22E5FF",
+        "#FF2BD6"
+      ]
+    },
+    {
+      "description": "Elevated rooftop ledge with a metal railing and cyan edge lights.",
+      "coordinates": "cx: 0.865, cy: 0.612, w: 0.140, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 3 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#232347",
+        "#22E5FF",
+        "#FF2BD6"
+      ]
+    },
+    {
+      "description": "Luminous collectible energy cell 1: small glowing cyan battery capsule with a soft halo.",
+      "coordinates": "cx: 0.455, cy: 0.555, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 1 of 3, hovering just above the centre of elevated platform 1; does not touch any character.",
+      "color_specs": [
+        "#22E5FF",
+        "#BFFBFF",
+        "#1F6BFF"
+      ]
+    },
+    {
+      "description": "Luminous collectible energy cell 2: small glowing cyan battery capsule with a soft halo.",
+      "coordinates": "cx: 0.660, cy: 0.440, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 2 of 3, hovering just above the centre of elevated platform 2; does not touch any character.",
+      "color_specs": [
+        "#22E5FF",
+        "#BFFBFF",
+        "#1F6BFF"
+      ]
+    },
+    {
+      "description": "Luminous collectible energy cell 3: small glowing cyan battery capsule with a soft halo.",
+      "coordinates": "cx: 0.865, cy: 0.530, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 3 of 3, hovering just above the centre of elevated platform 3; does not touch any character.",
+      "color_specs": [
+        "#22E5FF",
+        "#BFFBFF",
+        "#1F6BFF"
+      ]
+    },
+    {
+      "description": "Playable protagonist: full-body futuristic human in dark segmented armor with subtle cyan illuminated accents, short visor helmet, compact blaster holstered, standing in a ready stance facing right.",
+      "coordinates": "cx: 0.250, cy: 0.700, w: 0.060, h: 0.170",
+      "hierarchy_and_relation": "Gameplay plane, frontmost character; the playable protagonist stands with both feet on the top edge of the continuous ground at about 25% of the canvas width, full body visible, facing right, with an open unobstructed path to the right; no object overlaps the character.",
+      "color_specs": [
+        "#1B1B2E",
+        "#2E2E4A",
+        "#22E5FF",
+        "#E8E6FF"
+      ]
+    },
+    {
+      "description": "Hostile hovering security drone 1: round armored drone with a single red-magenta eye lens and small side thrusters, hovering and facing left toward the protagonist.",
+      "coordinates": "cx: 0.540, cy: 0.360, w: 0.060, h: 0.070",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above the gap between platform 1 and platform 2; no overlap.",
+      "color_specs": [
+        "#2E2E4A",
+        "#FF2BD6",
+        "#22E5FF"
+      ]
+    },
+    {
+      "description": "Hostile hovering security drone 2: angular wedge-shaped drone with a magenta scanner light, hovering and facing left.",
+      "coordinates": "cx: 0.860, cy: 0.380, w: 0.060, h: 0.070",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above platform 3; no overlap.",
+      "color_specs": [
+        "#2E2E4A",
+        "#FF2BD6",
+        "#1F6BFF"
+      ]
+    },
+    {
+      "description": "Foreground decoration: thick drooping black power cables entering from the top-left corner, slightly darker and closer to camera.",
+      "coordinates": "cx: 0.110, cy: 0.070, w: 0.220, h: 0.140",
+      "hierarchy_and_relation": "Topmost foreground; frames the top-left edge only.",
+      "color_specs": [
+        "#05040C",
+        "#120726"
+      ]
+    },
+    {
+      "description": "Foreground decoration: dark rooftop railing and coiled cables at the bottom-right corner, close to camera.",
+      "coordinates": "cx: 0.940, cy: 0.920, w: 0.120, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; frames the bottom-right corner without covering gameplay.",
+      "color_specs": [
+        "#05040C",
+        "#120726",
+        "#22E5FF"
+      ]
+    }
+  ]
+}

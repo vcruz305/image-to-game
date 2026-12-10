@@ -1,0 +1,58 @@
+{
+ "run_id": "B07_ring_r512_s42",
+ "task": "layer-decompose",
+ "model": "<model-dir>/Ming-Image-0.2-Design-Layer",
+ "input_image": "(source repo, not shipped: crop_ring.png)",
+ "input_sha256": "afdfec68e69a0786a6ff99a51209ebbf214401947dde1fdbbddd1959781e4cac",
+ "prompt_file": "examples/relic-zero/scene1/prompts/bbox_crop_ring.txt",
+ "prompt_sha256": "02ce222dc823dfece28f3d5bcaab5f975a69fedfde263eee696787000851aea1",
+ "num_layers_parsed": 2,
+ "resolution_bucket": 512,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T02:15:14-0800",
+ "generate_s": 51.5,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    512,
+    512
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 3,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 64.71,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 0.0
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 49.61,
+  "max_reserved_gib": 51.14
+ },
+ "finished": "2026-12-08T02:16:05-0800"
+}

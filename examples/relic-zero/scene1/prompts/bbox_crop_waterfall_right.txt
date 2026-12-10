@@ -1,0 +1,5 @@
+Decompose this image into 2 layers with the following specifications:
+
+Number of layers: 2
+Layer 1: The foreground element at bbox [117, 116, 882, 883] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The white and pale blue waterfall with its splash.
+Layer 2: The remaining background.

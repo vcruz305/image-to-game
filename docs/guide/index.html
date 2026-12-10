@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Image to Game</title>
+<meta name="description" content="Step-by-step guide: from one prompt to a playable, shippable browser game.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-index section">
+  <p class="kicker">Guide</p>
+  <h1>Build a game from one image</h1>
+  <p class="lead">Ten short chapters. You start with a prompt and end with a packaged browser game and a launch film. Every command runs against the repo layout, and every number comes from the measured runs.</p>
+  <ol class="chapter-list">
+<li><span class="num">00</span><div><a href="00-overview.html">Overview: what you build and what you need</a><p>What the Relic Zero build is, the ten steps from one prompt to a shipped browser game, the measured hardware and time budget, and who wrote what.</p></div></li>
+<li><span class="num">01</span><div><a href="01-the-prompt.html">The prompt: a scene that splits into layers</a><p>How to write a side-scroller scene prompt that Ming Layer can decompose, the five concepts we generated, the scores, and why Relic Zero won.</p></div></li>
+<li><span class="num">02</span><div><a href="02-generate.html">Generate: candidates, sizes and picking one</a><p>Generating the scene and the two later sections with Ming Image 0.2 Design, the 2048 px size cap, seeds and candidates, the picking rules, and the timings we measured.</p></div></li>
+<li><span class="num">03</span><div><a href="03-split-into-layers.html">Split into layers: Ming Layer, buckets and sprites</a><p>Decomposing the chosen picture into semantic layers and sprites with Ming Image 0.2 Design-Layer, bucket 512 against 1024, the layer order trap, bounding-box crops, and the no-code route.</p></div></li>
+<li><span class="num">04</span><div><a href="04-clean-the-assets.html">Clean the assets: alpha, trims, registration and QA</a><p>Turning raw Ming Layer output into game-ready layers and sprites: the alpha floor and its resampling trap, registration to source pixels, trims and pivots, the actor-free plate, and the QA checks that caught real defects.</p></div></li>
+<li><span class="num">05</span><div><a href="05-terrain-and-collision.html">Terrain and collision: measure the walkable tops, then validate</a><p>Measuring the walkable surfaces from the terrain layer's pixels, the flatness and uncertainty numbers, the step-up rule that made the seams work, the physics limits, and the level validator.</p></div></li>
+<li><span class="num">06</span><div><a href="06-the-engine.html">The engine: loop, physics, parallax, enemies and tests</a><p>How the vanilla JavaScript engine runs the level: fixed-step loop, input, physics, the parallax renderer, enemies with telegraphs, relics, doors and checkpoints, the tests, and what the playtests taught us.</p></div></li>
+<li><span class="num">07</span><div><a href="07-animate-the-hero.html">Animate the hero: why the rig failed and what replaced it</a><p>Why a rigid six-part rig could not give a real run cycle from a three-quarter back view, how side-view sprite sheets from Ming Design replaced it, keying, normalisation, the 26-frame atlas, and the known limits.</p></div></li>
+<li><span class="num">08</span><div><a href="08-grow-the-world.html">Grow the world: more scenes, seams and a 7680 px level</a><p>Generating matching sections 2 and 3, layering them with the Ming order, seam riser and far-band occluders, the 7680 px level and its physics, and the defects we shipped with and fixed.</p></div></li>
+<li><span class="num">09</span><div><a href="09-ship-it.html">Ship it: build, package, publish and cut the launch film</a><p>Building the release, packaging it with checksums and a smoke test, publishing the static site to GitHub Pages, the licence question, and writing the launch film from a spec before rendering it.</p></div></li>
+  </ol>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

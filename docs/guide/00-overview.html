@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview: what you build and what you need · Image to Game guide</title>
+<meta name="description" content="What the Relic Zero build is, the ten steps from one prompt to a shipped browser game, the measured hardware and time budget, and who wrote what.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html" aria-current="page"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html" selected>00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 00</p>
+      <h1>Overview: what you build and what you need</h1>
+      <p class="lead">What the Relic Zero build is, the ten steps from one prompt to a shipped browser game, the measured hardware and time budget, and who wrote what.</p>
+      <figure class="fig"><img src="../media/00-pipeline.webp" alt="Pipeline strip, left to right with amber arrows: the one source picture; the same picture split into its exploded layers; three scene pictures side by side; four run frames of the hero; and a gameplay frame." width="1600" height="500" loading="lazy" decoding="async"></figure>
+      <p>You will take one AI-generated picture and turn it into a playable browser game. You will split that picture into layers with a second model, measure where the ground is, write a small engine in plain JavaScript, animate the hero from generated sprite sheets, and ship the result as a static site and a short film.</p>
+<p>The game in this guide is <strong>Relic Zero</strong>. It has three connected scenes, a world 7680 px wide, seven relics to collect and two kinds of enemy. The whole playable world was built from three pictures made by the same model.</p>
+<blockquote>
+<p><strong>Disclosure.</strong> The images, the layers and the hero frames came from Ming Image 0.2 Design and Ming Layer, both run locally. The game code, the tools and the launch video were written with an AI coding agent (a cloud model). Where a step is model output and where it is code is stated in each chapter.</p>
+</blockquote>
+<h2 id="the-ten-steps">The ten steps</h2>
+<p><img src="../media/00-pipeline.webp" alt="The one image, its layers, three scenes, the hero frames and the game, as one strip" width="1600" height="500" loading="lazy" decoding="async"></p>
+<ol>
+<li><strong>The prompt</strong> (chapter 01). Write a side-scroller scene that splits cleanly into depth planes.</li>
+<li><strong>Generate</strong> (chapter 02). Ming Image 0.2 Design makes the picture. You pick one candidate.</li>
+<li><strong>Split into layers</strong> (chapter 03). Ming Layer turns the picture into transparent RGBA layers and sprites.</li>
+<li><strong>Clean the assets</strong> (chapter 04). Apply the alpha floor, trim, check the registration and test the plate.</li>
+<li><strong>Terrain and collision</strong> (chapter 05). Measure the walkable tops from pixels and validate the level.</li>
+<li><strong>The engine</strong> (chapter 06). A fixed-step loop, physics, a parallax renderer, enemies, relics, doors and checkpoints.</li>
+<li><strong>Animate the hero</strong> (chapter 07). Side-view sprite sheets, slicing into an atlas, a distance-driven run cycle.</li>
+<li><strong>Grow the world</strong> (chapter 08). Two more scenes in the same style, seams with occluders, a 7680 px level.</li>
+<li><strong>Ship it</strong> (chapter 09). Build, package with checksums, publish to GitHub Pages, and cut a launch film from a spec.</li>
+</ol>
+<p>Each step produces files that the next step reads. The repository keeps those files in fixed places, so you can start at any chapter with the matching example in <code>examples/relic-zero/</code>.</p>
+<h2 id="what-you-need">What you need</h2>
+<p><strong>Hardware.</strong> One machine with an NVIDIA GPU and unified memory. Our runs used a DGX Spark (128 GB unified memory). The models are large, and the numbers below are what the project measured on that box:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Model</th>
+<th>Measured on the DGX Spark</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Scene at 2560 x 1440, 12 steps</td>
+<td>Ming Image 0.2 Design</td>
+<td>142 to 148 s per image; Ming process memory 78,131 MiB</td>
+</tr>
+<tr>
+<td>Sprite sheet at 2048 px</td>
+<td>Ming Image 0.2 Design</td>
+<td>23 to 25 s per sheet</td>
+</tr>
+<tr>
+<td>Model load</td>
+<td>Ming Image 0.2 Design</td>
+<td>271.8 to 300.3 s in the recorded demo runs; 295 s in our first job</td>
+</tr>
+<tr>
+<td>Scene decomposition, bucket 1024</td>
+<td>Ming Image 0.2 Design-Layer</td>
+<td>994.6 s for the game scene; CUDA peak 78.59 GiB</td>
+</tr>
+<tr>
+<td>Decomposition, bucket 512, 5 layers</td>
+<td>Ming Image 0.2 Design-Layer</td>
+<td>91.1 s server time on the bridge</td>
+</tr>
+<tr>
+<td>Model load</td>
+<td>Ming Image 0.2 Design-Layer</td>
+<td>198.7 s in our log; 196 to 225 s in the other recorded runs</td>
+</tr>
+</tbody></table>
+<p>Two rules follow from those numbers:</p>
+<ul>
+<li><strong>Run one model at a time.</strong> The design model peaks near 76 GiB and the layer model near 79 GiB. Both together are more than the 121.7 GiB the system reports. Load one, run your jobs, stop it, then load the other.</li>
+<li><strong>Expect long waits.</strong> The thirteen layer runs in the project add up to about 88 minutes of model time. Plan for waiting, not for interactive use.</li>
+</ul>
+<p><strong>Software.</strong> Python 3.10 or newer, Node 20 or newer, and a Chromium-based browser for the tests. The engine has no npm dependencies. The site generator needs one local package, <code>marked</code>.</p>
+<p><strong>Time.</strong> Model time is the largest part, and it depends on how many candidates you try. Our agent-driven work on the engine, tests, evidence and packaging took about 1.6 hours of wall-clock time. Budget an afternoon for the first run, not for the whole project.</p>
+<h2 id="where-the-models-run">Where the models run</h2>
+<p>The layer and design models run in your own GPU environment. The tools in this repository only send HTTP requests to an endpoint you name, for example <code>http://localhost:8092</code>. The tools add the <code>/v1/...</code> route themselves. The repository contains no server address, no key and no default host. If you have no GPU, skip to chapter 06: the <code>examples/relic-zero/</code> folder contains the assets, so you can run the engine, the validator and the tests on any machine.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> The first request for a large scene can fail before any GPU work starts. Our first design request at 2560 x 1440 returned HTTP 400, because the bridge caps each side at 2048 px. The fix was to generate at 2048 x 1152 and upscale afterwards (chapter 02). Read the endpoint&#39;s limits before you write a pipeline around it.</p>
+</blockquote>
+<h2 id="who-this-is-for">Who this is for</h2>
+<p>You should be comfortable with a terminal and with reading a small amount of JavaScript. You do not need game-development experience. Each chapter explains the decision it asks you to make, lists the numbers it depends on, and says what went wrong in our build.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <span></span>
+    <a class="pn next" href="01-the-prompt.html"><span>Next</span>The prompt: a scene that splits into layers</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

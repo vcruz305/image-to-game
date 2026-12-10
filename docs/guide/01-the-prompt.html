@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The prompt: a scene that splits into layers · Image to Game guide</title>
+<meta name="description" content="How to write a side-scroller scene prompt that Ming Layer can decompose, the five concepts we generated, the scores, and why Relic Zero won.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html" aria-current="page"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html" selected>01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 01</p>
+      <h1>The prompt: a scene that splits into layers</h1>
+      <p class="lead">How to write a side-scroller scene prompt that Ming Layer can decompose, the five concepts we generated, the scores, and why Relic Zero won.</p>
+      <figure class="fig"><img src="../media/01-five-concepts.jpg" alt="Five candidate scene concepts, one per tile with its name and seed: a neon city at night, floating islands, a lunar base with a ringed planet, a steampunk workshop, and the jungle temple that became Relic Zero." width="1800" height="750" loading="lazy" decoding="async"></figure>
+      <p>Everything after this chapter depends on one picture. If the picture has the wrong depth planes, a floor that is not continuous, or a hero that is not in profile, no amount of cleanup will fix it. So the prompt is the first real decision.</p>
+<p>You are not writing a prompt for a pretty image. You are writing one for a picture that a second model will split into layers, and then a game will walk on. Keep three goals in mind while you write:</p>
+<ul>
+<li><strong>Depth.</strong> Give the scene four or five planes that differ in colour value, so a model can tell them apart.</li>
+<li><strong>Gameplay.</strong> Put a continuous floor, a few platforms with clear gaps and a hero who can read as a character.</li>
+<li><strong>Separability.</strong> Keep silhouettes crisp and free of text, so each character can be cut out.</li>
+</ul>
+<h2 id="what-we-asked-for">What we asked for</h2>
+<p>We ran five concepts, each at 2560 x 1440, seed 42, 12 steps, with the same brief. The brief is in <code>examples/relic-zero/concepts/05_relic_zero_source.txt</code>. Its main requirements were:</p>
+<ul>
+<li>a strict side-on camera with flat side-scroller perspective;</li>
+<li>at least four parallax planes: sky, far scenery, midground, the gameplay plane and foreground decoration;</li>
+<li>a full-body explorer, facing right, about one quarter of the way across the scene;</li>
+<li>a continuous floor with three elevated platforms and jumpable gaps;</li>
+<li>collectible crystals above the platforms, and two enemies of different types;</li>
+<li>no text, no title, no HUD, no logos and no watermark.</li>
+</ul>
+<p>The executed prompt was structured JSON (the layout, colours and plane descriptions), with the sentence above as its source text. We wrote the JSON by hand, following the released schema, because the model card recommends a separate rewriting model and that model was not loaded. The <code>examples/relic-zero/concepts/</code> folder keeps both the JSON (<code>05_relic_zero.json</code>) and the sentence (<code>05_relic_zero_source.txt</code>), so you can compare them.</p>
+<h2 id="the-five-concepts">The five concepts</h2>
+<p><img src="../media/01-five-concepts.jpg" alt="Five concepts side by side, one per row, with their scores" width="1800" height="750" loading="lazy" decoding="async"></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Concept</th>
+<th align="right">Visual (25)</th>
+<th align="right">Gameplay (20)</th>
+<th align="right">Decomp (20)</th>
+<th align="right">Parallax (15)</th>
+<th align="right">Separability (10)</th>
+<th align="right">Animation (10)</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>01</td>
+<td>Neon Exodus</td>
+<td align="right">20</td>
+<td align="right">19</td>
+<td align="right">19</td>
+<td align="right">13</td>
+<td align="right">10</td>
+<td align="right">9</td>
+<td align="right">90</td>
+</tr>
+<tr>
+<td>02</td>
+<td>Echoes of Aether</td>
+<td align="right">24</td>
+<td align="right">14</td>
+<td align="right">14</td>
+<td align="right">15</td>
+<td align="right">8</td>
+<td align="right">9</td>
+<td align="right">84</td>
+</tr>
+<tr>
+<td>03</td>
+<td>Lunar Protocol</td>
+<td align="right">21</td>
+<td align="right">17</td>
+<td align="right">17</td>
+<td align="right">14</td>
+<td align="right">8</td>
+<td align="right">8</td>
+<td align="right">85</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Clockwork Rebellion</td>
+<td align="right">22</td>
+<td align="right">19</td>
+<td align="right">17</td>
+<td align="right">13</td>
+<td align="right">10</td>
+<td align="right">10</td>
+<td align="right">91</td>
+</tr>
+<tr>
+<td>05</td>
+<td><strong>Relic Zero</strong></td>
+<td align="right">23</td>
+<td align="right">19</td>
+<td align="right">18</td>
+<td align="right">15</td>
+<td align="right">9</td>
+<td align="right">10</td>
+<td align="right"><strong>94</strong></td>
+</tr>
+</tbody></table>
+<p>These scores are one reviewer&#39;s judgement against the weights above, not a measurement. Treat them as a checklist.</p>
+<ul>
+<li><strong>Neon Exodus</strong> had the cleanest gameplay geometry, but its purple-on-purple palette put the distant and mid skylines close in value, which weakens parallax.</li>
+<li><strong>Echoes of Aether</strong> had the most striking art, but its ground was not continuous, and its soft painterly edges made extraction harder.</li>
+<li><strong>Lunar Protocol</strong> read as a photoreal 3D render more than a 2D game, and its back plain was drawn in perspective.</li>
+<li><strong>Clockwork Rebellion</strong> was the richest in moving parts, but its copper-on-copper background made the depth planes hard to separate. It was the runner-up.</li>
+<li><strong>Relic Zero</strong> had consistent 16-bit pixel art, five clearly separated planes, a continuous temple floor and three mossy platforms with gaps. It had two defects we accepted: the hero is drawn three-quarters from behind, not in profile, and the hero is about 22% of the image height, above the 15 to 20% target.</li>
+</ul>
+<p>Those two defects matter later. The back view is why the hero needed new sprites (chapter 07).</p>
+<h2 id="what-we-learned-about-writing-the-prompt">What we learned about writing the prompt</h2>
+<ul>
+<li><strong>Make the value steps visible.</strong> The scenes that scored lower on parallax had planes close in value. Give each plane its own dominant colour, for example pale sky, blue-grey mountains, green midground and warm gameplay floor.</li>
+<li><strong>Put the hero in one place.</strong> Say where he stands (we used &quot;about one quarter of the way across&quot;) and which way he faces. Concepts 01 and 05 put the hero about 22% from the left, facing right, which is what the brief asked for.</li>
+<li><strong>State what must not appear.</strong> &quot;No text, no HUD, no health bar&quot; matters. One concept showed small fake interface glyphs on a screen. They were not readable text, but they could be cut out as false assets.</li>
+<li><strong>Ask for one continuous floor.</strong> A broken floor creates gaps you did not choose, and the walkable line becomes guesswork.</li>
+<li><strong>Expect the hero to be too big.</strong> Four of five concepts put the hero at 22 to 25% of the image height. If you need a smaller hero, say so in the sentence and in the JSON.</li>
+</ul>
+<h2 id="check-before-you-generate">Check before you generate</h2>
+<p>Read your prompt against this list before you spend ten minutes of GPU time:</p>
+<ol>
+<li>Does it name four or more depth planes, in back-to-front order?</li>
+<li>Is the camera described as strictly side-on?</li>
+<li>Is there one continuous floor and at least two platforms with gaps?</li>
+<li>Does it say where the hero stands and which way he faces?</li>
+<li>Does it forbid text, HUD and watermarks?</li>
+<li>Are the enemy and collectible positions named?</li>
+</ol>
+<p><code>python -m tools generate --help</code> takes the prompt as text with <code>--prompt</code>, or as a file with <code>--prompt-file</code>. The tool sends the whole file as the prompt and does not parse it, so pass the JSON itself, for example <code>--prompt-file examples/relic-zero/concepts/05_relic_zero.json</code>. Keep the JSON and the sentence in your project so the run can be reproduced.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Concept 02 had a floor that ended at about a third of the width, with clouds showing between two ledges. We did not regenerate it, because it was not a severe failure. But every gap you accept becomes a jump you must design around later. Decide early whether a gap is a feature.</p>
+</blockquote>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="00-overview.html"><span>Previous</span>Overview: what you build and what you need</a>
+    <a class="pn next" href="02-generate.html"><span>Next</span>Generate: candidates, sizes and picking one</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow the world: more scenes, seams and a 7680 px level · Image to Game guide</title>
+<meta name="description" content="Generating matching sections 2 and 3, layering them with the Ming order, seam riser and far-band occluders, the 7680 px level and its physics, and the defects we shipped with and fixed.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html" aria-current="page"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html" selected>08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 08</p>
+      <h1>Grow the world: more scenes, seams and a 7680 px level</h1>
+      <p class="lead">Generating matching sections 2 and 3, layering them with the Ming order, seam riser and far-band occluders, the 7680 px level and its physics, and the defects we shipped with and fixed.</p>
+      <figure class="fig"><img src="../media/08-seam-1.webp" alt="Seam between section 1 and section 2 of the level: the stone riser that steps the floor up 38 pixels, with the trunk occluder strip at the join." width="900" height="700" loading="lazy" decoding="async"></figure>
+      <p>One picture is a level only if the player never has to leave it. Relic Zero grows to three pictures joined into one scroll, 7680 px wide. The first picture is the one from chapter 01. The second and third must match its style, meet it at the right heights and join without a visible cut.</p>
+<p>This chapter covers the join. Most of the work is not in the pictures themselves. It is in the heights where they meet, the layers that cross the seam, and the level data that ties it together.</p>
+<h2 id="the-three-sections">The three sections</h2>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th align="right">Offset (world x)</th>
+<th align="right">Ground (world y)</th>
+<th>Surfaces</th>
+<th align="right">Relics</th>
+<th>Enemies</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1, Expedition ground</td>
+<td align="right">0</td>
+<td align="right">1150</td>
+<td>3 platforms</td>
+<td align="right">3 (gate at 3)</td>
+<td>crawler, drone (as in chapter 06)</td>
+</tr>
+<tr>
+<td>2, Waterfall ruins</td>
+<td align="right">2560</td>
+<td align="right">1112</td>
+<td>causeway with a 131 px pit, platforms P1 to P7</td>
+<td align="right">2</td>
+<td>three new, including a drone over the pit</td>
+</tr>
+<tr>
+<td>3, Temple summit</td>
+<td align="right">5120</td>
+<td align="right">1193</td>
+<td>10 stair treads, two floating platforms, a door terrace</td>
+<td align="right">2</td>
+<td>crawler and drone</td>
+</tr>
+</tbody></table>
+<p>The world is 7680 px wide: three sections of 2560 px. The camera&#39;s horizontal range is 0 to 5760. With a 1920 px view, that keeps the view inside the world at both ends. The exit door sits at x 7314 to 7572 and requires all seven relics.</p>
+<p>Section 2 and 3 were generated at 2048 x 1152 and upscaled, as chapter 02 explains. Each was decomposed into five layers at bucket 1024, which took about 530 s each.</p>
+<h2 id="match-the-style">Match the style</h2>
+<p>The new pictures must look like scene 1. Three things helped:</p>
+<ul>
+<li><strong>The same prompt family.</strong> Sections 2 and 3 reuse scene 1&#39;s depth planes, camera and palette. Write each section&#39;s layout as a spec: where the ground is, where the platforms go, the door, and what must not appear.</li>
+<li><strong>The same palette, named in the prompt.</strong> Moss green, warm amber and purple accents carried across. Name the colours in the prompt, not just in your head.</li>
+<li><strong>The same asset steps.</strong> Each section went through chapters 03, 04 and 05 in the same way: layers, alpha floor, registration, terrain measurement, validation.</li>
+</ul>
+<h2 id="ming-layer-order-again">Ming layer order, again</h2>
+<p>Section 2 and 3 layers come back in the same front-to-back order as scene 1. After decomposition we named them <code>z0</code> (the back plane) to <code>z4</code> (the front-most), verified by compositing. Scene 1&#39;s plates use z0 to z3 plus a foreground z9. Use whichever names your manifest uses, but check the order by compositing every time.</p>
+<p>For section 2 the composition was 32.03 dB PSNR against its source, with mean error 2.54 out of 255. Section 3 was 31.39 dB, with mean error 2.68. Those are the numbers to hold a new section against.</p>
+<p>Ming gives one back plane for sky, far mountains and mid ruins together. Section 2 therefore has one background layer, not separate far and mid planes. That limits the parallax you can use, because all three depths move together.</p>
+<h2 id="the-seam">The seam</h2>
+<p>A seam is where one section&#39;s floor meets the next. Two seams join the three sections:</p>
+<ul>
+<li><strong>Seam 1</strong> at world x 2560. Section 1&#39;s floor (1150) meets section 2&#39;s causeway (1112). The player climbs <strong>38 px</strong>.</li>
+<li><strong>Seam 2</strong> at world x 5120. Section 2&#39;s causeway (1112) meets section 3&#39;s ground (1193). The player drops <strong>81 px</strong>.</li>
+</ul>
+<p>Each seam has two pieces in <code>assets/seams/</code>. <code>seams.json</code> lists them with their world positions, sizes and hashes:</p>
+<ul>
+<li>seam 1, a <strong>riser</strong>: a 16 x 38 px stone riser at world x 2560, where the floor steps up 38 px (s1 1150 to s2 1112).</li>
+<li>seam 2, a <strong>drop face</strong>: a 16 x 81 px stone face at world x 5120, where the floor drops 81 px (s2 1112 to s3 1193).</li>
+<li>a <strong>trunk occluder</strong> for each seam: 240 x 1440 px at parallax 1.0, layer z 30, centred on the seam. Both are built from the section 3 foreground tree by <code>tools/seams.py</code>.</li>
+</ul>
+<p>No blend is applied in the shipped build. Every section sets <code>seam_blend_px</code> to 0, and the engine reads that value but has no blend code, so each seam is a hard join. Earlier drafts of this chapter described a 192 px cross-fade; the shipped build has none. The step-up rule from chapter 05 covers seam 1&#39;s climb.</p>
+<pre><code class="language-bash">python3 -m tools seams --tree assets/scene3/03_foreground_tree.png --out assets/seams
+</code></pre>
+<p>This writes <code>seam1_occluder.png</code> and <code>seam2_occluder.png</code> to <code>--out</code>. Run on the shipped tree, it reproduces the two shipped occluders byte for byte. <code>--vines</code> with <code>--vines-out</code> writes a feathered copy of the section 2 vine strip. The tool has no seam position or blend options, and it does not write the risers or <code>seams.json</code>; those are the shipped files in <code>assets/seams/</code>.</p>
+<p><img src="../media/08-seam-1.webp" alt="Seam 1 at world x 2560, with the riser and the trunk occluder strip" width="900" height="700" loading="lazy" decoding="async"></p>
+<h2 id="physics-across-the-seams">Physics across the seams</h2>
+<p>The level data needs four additions to the engine&#39;s format. These are the ones we needed, and the validator checks each one:</p>
+<ol>
+<li><strong>World coordinates.</strong> Surfaces, relics, enemies, doors and checkpoints all live in world pixels. Each entity carries a <code>section</code> field.</li>
+<li><strong>Sections.</strong> Each section has an offset, a width, a ground and its own layers, drawn at its offset.</li>
+<li><strong>Step-up.</strong> <code>tuning.step_up_px = 40</code>, needed for seam 1.</li>
+<li><strong>Doors as a list.</strong> A gate has a barrier that blocks the player until enough relics are collected. An exit opens at its requirement.</li>
+</ol>
+<p>The seam between sections 2 and 3 needs no step-up, because the 81 px drop is a fall. A fall covers 136 px horizontally, and the seam gap is 1 px.</p>
+<p>Checkpoints sit 150 px inside each section, on the floor: at 576, 2710 and 5270. A death or a pit fall returns the player to the last checkpoint with three hearts. Relics persist.</p>
+<h2 id="check-the-level">Check the level</h2>
+<p>Run the validator after every change to a section:</p>
+<pre><code class="language-bash">python3 -m tools validate --level game/levels/relic-zero-world.level.json
+</code></pre>
+<p>Our world&#39;s output reported 0 errors and one warning: an orb drone&#39;s patrol ends 23 px from the landing on scene 1&#39;s platform 3, which is inside the drone&#39;s detection radius. The validator&#39;s tightest critical edge uses 87% of its limit (<code>s1_ground-&gt;s1_p1</code>), and it reported 21.1 s as the scripted route&#39;s lower-bound time.</p>
+<p>Those 21.1 s are a lower bound, not a prediction. The scripted route took 10.1 to 14 s on the single-screen level, which is 2.2 to 3 times the estimate. Scaling that to the world gives 46 to 63 s for a scripted run. A first-time human run was not measured. Our estimate was 60 to 90 s, but that is reasoning from the route, not a measurement. Measure it with a player before you quote it.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Section 2 and 3 came out different from their specs, and the seams showed it:</p>
+<ul>
+<li><strong>Too many slabs.</strong> Section 2 has seven floating slabs where the spec asked for four. One slab top sits above the band the level was designed for.</li>
+<li><strong>A pit half as wide.</strong> Section 2&#39;s pit is 0.051 of the width, against about 0.10 in the spec.</li>
+<li><strong>A ground off by 45 px.</strong> Section 3&#39;s ground was at 0.822 of the height, against the spec&#39;s 0.785. The re-measured ground sits at y 1193, so the drop at seam 2 is 81 px.</li>
+<li><strong>A stair with no collision.</strong> A stone block on the left of section 3 is in the picture, but not in the surface list. The player can walk into it from the seam-2 landing. Add a surface or remove the block from the picture. The shipped world level includes it as <code>s3_BLK</code>.</li>
+<li><strong>Far layers drift at the seam.</strong> The far layers under the 96 px band move at parallax 0.6, not their own factor, so the band slides when the camera moves. The static seam crops do not show this. Fix it by rendering each layer&#39;s part of the seam separately.</li>
+<li><strong>Foreground vines cover the player.</strong> Section 2&#39;s left foreground strip is drawn in front of the actors near the seam. Move it to the terrain layer if it hides the hero.</li>
+<li><strong>A hard edge at the first boundary.</strong> Scene 1&#39;s stone pillar ends in a vertical edge at world x 2560. It is in the art, not in the seam, and the seam does not blend it.</li>
+</ul>
+</blockquote>
+<p>Next: package the game and ship it, in chapter 09.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="07-animate-the-hero.html"><span>Previous</span>Animate the hero: why the rig failed and what replaced it</a>
+    <a class="pn next" href="09-ship-it.html"><span>Next</span>Ship it: build, package, publish and cut the launch film</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain and collision: measure the walkable tops, then validate · Image to Game guide</title>
+<meta name="description" content="Measuring the walkable surfaces from the terrain layer's pixels, the flatness and uncertainty numbers, the step-up rule that made the seams work, the physics limits, and the level validator.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html" aria-current="page"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html" selected>05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 05</p>
+      <h1>Terrain and collision: measure the walkable tops, then validate</h1>
+      <p class="lead">Measuring the walkable surfaces from the terrain layer's pixels, the flatness and uncertainty numbers, the step-up rule that made the seams work, the physics limits, and the level validator.</p>
+      <figure class="fig"><img src="../media/05-terrain-lines.jpg" alt="Section 2 of the jungle temple with the measured walkable tops drawn as thin lines, and the gap over the water outlined in yellow." width="1600" height="900" loading="lazy" decoding="async"></figure>
+      <p>A platform game lives or dies on one line: the height at which the player&#39;s feet stop. The picture shows you where the ground is, but it does not give you that line. This chapter shows how to measure it from pixels, how to keep the numbers honest, and how the validator checks that every jump in the level can be made.</p>
+<p>The collision data is <strong>not</strong> the picture. It is a list of surfaces, each with an x range and a top height, plus the rules the engine uses to walk on them.</p>
+<h2 id="what-a-surface-is">What a surface is</h2>
+<p>A surface is a horizontal top. It has:</p>
+<ul>
+<li>an <code>id</code> (for example <code>s1_p1</code> for scene 1, platform 1);</li>
+<li>an x range, <code>x0</code> to <code>x1</code>, in world pixels;</li>
+<li>a top <code>y</code>, which is the height of the walkable line.</li>
+</ul>
+<p>In our level, scene 1&#39;s platform 1 is <code>x 934 to 1304</code> at <code>y 834</code>. A player stands with their feet on <code>y</code>. The engine draws the picture on top, so a surface that is off by 10 px looks like the feet are sinking into the moss.</p>
+<h2 id="measuring-the-top">Measuring the top</h2>
+<p>We measured the tops from the terrain layer, not by eye alone. The method for scene 2 worked like this:</p>
+<ol>
+<li>Look at magnified crops with a labelled grid, and note roughly where each top is.</li>
+<li>In a window of ±24 px around that seed, find the first row where moss-green begins on each column, and take the median. That is the top.</li>
+<li>Walk outward from the seed until 14 consecutive columns miss the surface. That gives the x extent.</li>
+<li>Measure flatness as the 90th-percentile deviation of the column tops from the median.</li>
+</ol>
+<p>Sections 2 and 3 were later re-measured with a darker outline method. For each surface, every second column is scanned in a window of ±22 px, and the hit is the first bright row directly below a dark outline row. The median of those hits is the top. The re-measure moved scene 2&#39;s platforms by 1 to 5 px, which is within the error.</p>
+<p><code>tools/terrain.py</code> measures the surfaces. The spec&#39;s <code>method</code> note in <code>examples/relic-zero/sections/section2/spec.json</code> says how the seeds were made. The tool reads the spec&#39;s <code>surfaces</code> list (each with <code>id</code>, <code>kind</code>, <code>x0</code>, <code>x1</code> and <code>y_approx</code>), measures the top edges from <code>source.png</code>, and reports pixel-measured surfaces to ±4 px. A visual estimate must be labelled as one in the spec:</p>
+<pre><code class="language-bash">python3 -m tools terrain \
+  --section-dir examples/relic-zero/sections/section2 \
+  --spec examples/relic-zero/sections/section2/spec.json \
+  --out work/section2
+</code></pre>
+<p>It writes <code>terrain.json</code> and <code>terrain-preview.jpg</code> to <code>--out</code>. Run on the shipped section 2 inputs, the output does not match the shipped <code>examples/relic-zero/sections/section2/terrain.json</code>. We have not established why, so the shipped file is the reference for the game.</p>
+<p>It writes <code>terrain.json</code> and <code>terrain-preview.jpg</code> to <code>--out</code>. The spec lists each surface&#39;s <code>id</code>, <code>kind</code>, <code>x0</code>, <code>x1</code> and <code>y_approx</code>. Its output does not match the shipped section 2 <code>terrain.json</code>, because that file is the re-measured one.</p>
+<p><img src="../media/05-terrain-lines.jpg" alt="The measured walkable lines drawn on the section 2 picture" width="1600" height="900" loading="lazy" decoding="async"></p>
+<h2 id="know-your-uncertainty">Know your uncertainty</h2>
+<p>Write the uncertainty into the data. We used three levels:</p>
+<ul>
+<li><strong>±4 px</strong> for surfaces measured from the moss edge. Flatness was 2 to 5 px at the 90th percentile.</li>
+<li><strong>±2 px</strong> for the re-measured scene 2 surfaces, with 72% to 83% of columns within ±2 px of the median.</li>
+<li><strong>±10 px</strong> for stair treads and anything estimated visually. Stone has little moss, so the pixel search could not lock on. Label these as visual in the JSON, so nobody treats them as measured.</li>
+</ul>
+<p>Those uncertainties matter for the jump margins below. A 10 px error on a platform 40 px above the last one changes whether the jump is possible.</p>
+<h2 id="the-ground-line-is-not-always-in-the-picture">The ground line is not always in the picture</h2>
+<p>The terrain layer&#39;s alpha is solid below the walkable line. But for scene 1&#39;s ground, the layer has no alpha edge, so the walkable line rests on the annotation, not on the layer. The visible ground lip is at y 1121 and the measured foot line is at y 1148; the level uses the foot line, because that is where the feet are.</p>
+<p>Check the terrain test on every surface before trusting it. Take the mean alpha 4 to 20 px below the line and the same distance above. A good top has high alpha below and low alpha above:</p>
+<table>
+<thead>
+<tr>
+<th>Surface</th>
+<th align="right">Alpha below</th>
+<th align="right">Alpha above</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Platform 1</td>
+<td align="right">0.998</td>
+<td align="right">0.029</td>
+</tr>
+<tr>
+<td>Platform 2</td>
+<td align="right">0.997</td>
+<td align="right">0.064</td>
+</tr>
+<tr>
+<td>Platform 3</td>
+<td align="right">0.998</td>
+<td align="right">0.304</td>
+</tr>
+</tbody></table>
+<p>Platform 3 has high alpha above its top. The scene inventory places a fern on that platform, so the test caught something real, and the surface was flagged for review rather than accepted.</p>
+<h2 id="physics-limits-you-can-compute">Physics limits you can compute</h2>
+<p>The engine&#39;s physics constants give limits you can check any surface against. These are the values from our tuning, measured by stepping the same simulation the engine runs:</p>
+<ul>
+<li>maximum jump rise, full hold: <strong>364 px</strong> (a tap rises 62 px);</li>
+<li>running at 640 px/s, a full-hold jump to the same height reaches <strong>576 px</strong> horizontally;</li>
+<li>a surface is walkable from x <code>x0 - 35</code> to <code>x1 + 35</code> (the support half-width is 35 px);</li>
+<li>the widest walk-across gap is <strong>70 px</strong>;</li>
+<li>the step-up rule lets the player climb a surface whose top is up to <strong>40 px</strong> above the foot.</li>
+</ul>
+<p>Every jump in the level must sit inside these limits, with some margin. The validator reports the margin for every edge. In our world, the tightest critical edge was scene 1&#39;s ground to platform 1, at 87% of the maximum rise (316 of 364 px).</p>
+<h2 id="the-step-up-rule">The step-up rule</h2>
+<p>Our first seam failed. Section 1&#39;s floor sits at y 1150 and section 2&#39;s causeway at y 1112, a 38 px rise. The player walked off the first section&#39;s floor into the seam and fell through.</p>
+<p>The fix was a rule, not a new surface. When the player is grounded with nothing under them, the engine looks for a surface whose top is at most 40 px above the foot, and supports the player&#39;s centre. If it finds one, it snaps the foot onto that surface. The validator reads the same value from <code>tuning.step_up_px</code> and reports any step that needs the rule.</p>
+<p>In the shipped world level the key is <code>&quot;step_up_px&quot;: 40</code> under <code>tuning</code> in <code>game/levels/relic-zero-world.level.json</code>. The single-screen level does not set it, and the validator reads it as 0 there.</p>
+<h2 id="run-the-validator">Run the validator</h2>
+<p>The validator reads a level file, checks its structure, computes the critical path and reports every error and warning. It exits with status 0 when there are no errors.</p>
+<pre><code class="language-bash">python3 -m tools validate
+</code></pre>
+<p><code>validate</code> with no arguments checks the world level. <code>--quiet</code> prints only warnings, errors and the summary. The run below exited 0 (<code>0 error(s), 1 warning(s)</code>). The output is cut where the lines repeat, with <code>...</code> marking the cut:</p>
+<pre><code class="language-text">physics (sim.js mirror, DT=1/60): max jump rise 364px (full hold), tap rise 62px, run 640 px/s, air time to same height 0.90s -&gt; max same-level reach 576px; support half-width 35px; step_up 40px
+
+schema: 3 sections, 33 surfaces, 7 relics, 7 enemies, 2 doors, 3 checkpoints
+
+pit s2 world x 3815..3945 (gap between s2_G1 and s2_G2 matches)
+
+door s3 sync: x 7314..7572 vs terrain 7314..7572; threshold 1079 vs 1079
+
+terrain sync (world - (terrain + offset)):
+  s2_G1              dx0,dx1,dy=(0, 0, 0) tol=±3 ok
+  s2_G2              dx0,dx1,dy=(0, 0, 0) tol=±3 ok
+  ...
+  exit temple_door needs 7; path collects 7 of 7 relics
+
+tightest critical edge uses 87% of its limit (s1_ground-&gt;s1_p1)
+
+scripted-route time (lower bound, ~near-optimal, no fights): 21.1 s
+
+WARN  blind landing risk: enemy_orb_drone patrol [1150,1900] is 23px from landing on s1_p3 (detect 230px)
+
+SUMMARY: 0 error(s), 1 warning(s)
+</code></pre>
+<p>The validator is the cheapest test you have. It checks reachability, not feel. Pass it before you spend time on a playtest.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Three real problems came from this step:</p>
+<ul>
+<li><strong>A stale collision layer.</strong> The scene 3 terrain was re-measured mid-task. The level file had to be updated, and the validator now reports a DRIFT line whenever a surface moves. Rerun it after every re-measure.</li>
+<li><strong>Collision layers that scroll.</strong> A layer that carries collision geometry must have parallax 1.0. At any other factor, the drawn platform drifts away from its collision box as the camera moves.</li>
+<li><strong>A block with no surface.</strong> In scene 3 a stone block sat in the terrain picture, but <code>terrain.json</code> had no surface for it, so the player could walk into it. The validator cannot find this, because it only checks surfaces that exist. Compare the picture against the surface list by eye, and check each platform&#39;s edges. The shipped world level includes it as <code>s3_BLK</code>.</li>
+</ul>
+</blockquote>
+<p>Next: the engine that uses these surfaces, in chapter 06.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="04-clean-the-assets.html"><span>Previous</span>Clean the assets: alpha, trims, registration and QA</a>
+    <a class="pn next" href="06-the-engine.html"><span>Next</span>The engine: loop, physics, parallax, enemies and tests</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

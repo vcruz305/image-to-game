@@ -1,0 +1,78 @@
+<template>
+  <style>
+
+  #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .t { z-index: 10; position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.01em;
+       color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; text-transform: uppercase; }
+  .t.sc { text-transform: none; }
+  .t80 { font-size: 80px; }
+  .w { display: inline-block; }
+  .acc { color: #F2A93B; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .cap { z-index: 10; position: absolute; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; }
+
+
+  #s4-amb { background: #F2A93B; }
+  #s4-line { font-family: 'Archivo Black', sans-serif; font-size: 80px; line-height: 1; color: #1A120C; text-shadow: none; }
+  #s4-strip { position: absolute; left: 0; top: 360px; width: 1920px; height: 360px; transform-origin: 132px 247px; }
+  #s4-strip img { position: absolute; top: 0; width: 640px; height: 360px; }
+  #s4-ln { position: absolute; left: 0; top: 744px; width: 1920px; height: 6px; background: #1A120C; transform-origin: 0 50%; }
+  #s4-lab { position: absolute; right: 96px; top: 762px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 38px; line-height: 1; color: #1A120C; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+
+    <div id="s4-amb" class="full"></div>
+    <div id="s4-strip" class="clip" data-start="0" data-duration="3.05">
+      <img id="s4-i1" class="clip" src="assets/source/original_2560.png" style="left:0px;" data-start="0" data-duration="3.05" />
+      <img id="s4-i2" class="clip" src="assets/source/image2.png" style="left:640px;" data-start="0.05" data-duration="3" />
+      <img id="s4-i3" class="clip" src="assets/source/image3.png" style="left:1280px;" data-start="0.30" data-duration="2.75" />
+    </div>
+    <div id="s4-line" class="clip t t80" data-start="0.55" data-duration="2.1" style="left:96px; top:200px;">3 IMAGES. 1 LEVEL.</div>
+    <div id="s4-ln" class="clip" data-start="1.0" data-duration="1.6"></div>
+    <div id="s4-lab" class="clip" data-start="2.0" data-duration="0.9">7,680 px wide</div>
+
+  </div>
+  <script>
+
+  const tl = gsap.timeline({ paused: true });
+  const INK = '#FFF6E8', DARK = '#1A120C', AMB = '#F2A93B', GREY = '#8A8A8A';
+  function build(id, parts) {
+    const el = document.getElementById(id);
+    el.innerHTML = parts.map(p => '<span class="w ' + (p[1] || '') + '">' + p[0] + '</span>').join(' ');
+    return Array.from(el.querySelectorAll('.w'));
+  }
+  // E1 per word: blur 6->0 + opacity 0->1, 0.13 s, 0.067 s apart, no translate
+  function E1(ws, t, s) { tl.fromTo(ws, { filter: 'blur(6px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.13, stagger: s || 0.067, ease: 'power2.out' }, t); }
+  // E2 whole line: blur 8->0 (+opacity) in 0.18 s
+  function E2(el, t) { tl.fromTo(el, { filter: 'blur(8px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.18, ease: 'power2.out' }, t); }
+  // E3 per word colour grey -> final colour, 0.08 s apart, no move
+  function E3(ws, t, to, s) { tl.fromTo(ws, { color: GREY }, { color: to, duration: 0.12, stagger: s || 0.08, ease: 'none' }, t); }
+  // exits: blur-out + fade 0.15 s, word by word 0.04 s apart
+  function XW(ws, t) { tl.to(ws, { filter: 'blur(8px)', opacity: 0, duration: 0.15, stagger: 0.04, ease: 'power3.in' }, t); }
+  function XE(el, t) { tl.to(el, { filter: 'blur(8px)', opacity: 0, duration: 0.15, ease: 'power3.in' }, t); }
+
+
+  const i2 = document.getElementById('s4-i2'), i3 = document.getElementById('s4-i3');
+  // 11.45 image2 whips in from x=1920 to its slot (power4.out 0.25 s); 11.70 image3 likewise
+  tl.fromTo(i2, { x: 1920 }, { x: 0, duration: 0.25, ease: 'power4.out' }, 0.05);
+  tl.fromTo(i3, { x: 1920 }, { x: 0, duration: 0.25, ease: 'power4.out' }, 0.30);
+  // 11.95 line at x=96 y=200 (ink, E1)
+  E1(build('s4-line', [['3',''],['IMAGES.',''],['1',''],['LEVEL.','']]), 0.55, 0.067);
+  // 12.40-13.60 ink line draws under the strip (power2.inOut 1.2 s)
+  tl.fromTo('#s4-ln', { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 1.0);
+  // 13.40 label E3 grey -> ink at right end
+  const lw = build('s4-lab', [['7,680',''],['px',''],['wide','']]);
+  E3(lw, 2.0, DARK, 0.08);
+  // 13.85-14.00 text exits
+  XW(document.querySelectorAll('#s4-line .w'), 2.45);
+  XE(document.getElementById('s4-lab'), 2.45);
+  // 14.00-14.40 zoom through the painted explorer: strip scales 14x about his centre (strip px 132,247 =
+  // image1 px 528,988 = his bbox centre 396..660 x 825..1152), translated so that centre lands at frame centre.
+  // power3.in 0.40 s: by 14.40 his painted pixels fill the frame; held to the cut at 14.45.
+  tl.to('#s4-strip', { scale: 14, x: 828, y: -67, duration: 0.40, ease: 'power3.in' }, 2.60);
+
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

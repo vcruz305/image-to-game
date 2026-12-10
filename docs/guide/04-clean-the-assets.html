@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean the assets: alpha, trims, registration and QA · Image to Game guide</title>
+<meta name="description" content="Turning raw Ming Layer output into game-ready layers and sprites: the alpha floor and its resampling trap, registration to source pixels, trims and pivots, the actor-free plate, and the QA checks that caught real defects.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html" aria-current="page"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html" selected>04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 04</p>
+      <h1>Clean the assets: alpha, trims, registration and QA</h1>
+      <p class="lead">Turning raw Ming Layer output into game-ready layers and sprites: the alpha floor and its resampling trap, registration to source pixels, trims and pivots, the actor-free plate, and the QA checks that caught real defects.</p>
+      <figure class="fig"><img src="../media/04-actor-free-plate.jpg" alt="Left, the original picture with the explorer, a crawler and relic crystals. Right, the recomposed background with the actors removed; red boxes mark where they were." width="1600" height="500" loading="lazy" decoding="async"></figure>
+      <p>Raw layer output is not game art. It has low-alpha noise across the canvas, it is at model resolution rather than source resolution, and its sprites are not positioned anywhere in particular. This chapter turns the raw files into assets with a manifest, and checks them against the picture they came from.</p>
+<p>The rule that runs through the whole chapter: <strong>never edit the raw output.</strong> Every derived file records the hash of the raw file it came from, so you can always rebuild it.</p>
+<h2 id="step-1-the-alpha-floor">Step 1: the alpha floor</h2>
+<p>Layer alpha contains a faint haze. Pixels with alpha 1 to 3 cover about 1.2% of the canvas and carry no picture. We set them to alpha 0 on derived copies, with a floor of 4. Our scene-1 sky alone lost 17,718 pixels this way.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Resampling brings the haze back. The floor was applied before the 2x Lanczos upscale of the scene layers, and the upscale recreated alpha 1 to 3 in 0.046% to 0.649% of the pixels in the scene layers. In the sprites it recreated 1.18% to 3.73%. The QA report flagged this as a fail.</p>
+<p>The fix is to apply the floor <strong>after</strong> every resample, and then again after any optimisation step. Section 2 and 3 assets were processed in that order: floor, then <code>optipng</code>, then a check that no alpha 1 to 3 pixels remain.</p>
+</blockquote>
+<p><code>clean</code> does not resample and does not register. It finds pixels with alpha 1 to 3 (below <code>--floor</code>, which defaults to 4, the VAE noise floor in <code>tools/clean.py</code>) and, with <code>--apply</code>, sets them to alpha 0. It also trims to the alpha bounding box only when you pass <code>--trim --out DIR</code>. Run it after each resample, never before.</p>
+<p>It is a dry run unless you pass <code>--apply</code>, and <code>--apply</code> rewrites files in place, so run it on the registered copies and never on the raw output in <code>work/scene1/layers</code>:</p>
+<pre><code class="language-bash">python3 -m tools clean --dir work/scene1/registered --json work/scene1/clean-dry.json             # report only
+python3 -m tools clean --dir work/scene1/registered --apply --json work/scene1/clean-apply.json   # rewrite
+</code></pre>
+<p><code>work/scene1/registered</code> holds the files after the 2x Lanczos upscale and the registration from step 2, both done in Pillow. The JSON report lists the per-file alpha histogram, including <code>px_alpha_1_to_3</code>, which is the count of such pixels. After <code>--apply</code>, the dry-run count is 0 for every file.</p>
+<h2 id="step-2-registration-to-source-pixels">Step 2: registration to source pixels</h2>
+<p>Each raw layer is a different size from the source. Registration puts it back on the source canvas.</p>
+<ul>
+<li><strong>Scene layers</strong> are 1280 x 720 model output. Scale by 2.0 on both axes, offset (0, 0), Lanczos. This is registration by a known integer factor, not by guessing.</li>
+<li><strong>Sprites</strong> are cropped from the source, so the scale is the crop size divided by the native model size. Paste at the crop origin. The scale factors were 0.4253 for the explorer and 0.2408 for the crawler, so the sprite is smaller than the model output.</li>
+<li><strong>Premultiplied resampling.</strong> Pillow resizes RGBA through premultiplied colour, so transparent pixels do not bleed colour into their neighbours. Use a library that does this, or the edges of every sprite will show a colour fringe.</li>
+</ul>
+<p>Keep two versions of each sprite. A <strong>native</strong> file is at model resolution, which is useful when you want more pixels later. A <strong>registered</strong> file sits on the source canvas, which is what the engine uses.</p>
+<h2 id="step-3-trims-and-pivots">Step 3: trims and pivots</h2>
+<p>Trim each sprite to its alpha bounding box, plus 2 px of transparent padding. Record the trim origin, because the pivot is in local pixels and must still point at the feet after the trim. <code>clean --trim --out DIR</code> writes trimmed copies to <code>DIR</code> and records the crop origin, with <code>--pad</code> pixels of padding (default 2).</p>
+<p>Our explorer exported at 270 x 335 px with its pivot at (182, 330), the feet. The crawler exported at 201 x 151 with its pivot at (130, 146). The collectibles use the alpha centroid as their pivot, since they have no feet.</p>
+<p>The engine draws each sprite by its pivot. Get the pivot wrong and the feet float above the platform by the trim offset.</p>
+<h2 id="step-4-the-actor-free-plate">Step 4: the actor-free plate</h2>
+<p>Remove the actors from the scene and you have a <strong>plate</strong>: the background with holes where the characters stood. The layer model cannot make that for you, so you make it by compositing the scene layers, without the sprites. The plate is a derived file. It is not model output.</p>
+<p><img src="../media/04-actor-free-plate.jpg" alt="The scene with the actors removed, next to the original" width="1600" height="500" loading="lazy" decoding="async"></p>
+<p>The plate is only as good as the pixels behind the actors, which the model invented. The ghost test checks that the actors are really gone:</p>
+<ul>
+<li>Inside each sprite&#39;s footprint (registered alpha at least 0.5), the plate should differ strongly from the original. In our project the difference was MAE 77 to 142.</li>
+<li>The sprite itself should match the original closely in the same footprint. Ours matched with MAE 2.9 to 6.3.</li>
+</ul>
+<p>If the plate still matches the original inside an actor, the actor is baked into the background. Re-check the layer order and the sprite footprints.</p>
+<h2 id="step-5-the-qa-checks">Step 5: the QA checks</h2>
+<p>Our QA script wrote its results to a log. That script is not in this repository; <code>clean</code> covers the alpha-floor and coverage part of it. The checks that mattered:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result on scene 1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Canonical stack vs source (2560 x 1440)</td>
+<td>RGB MAE 5.556, PSNR 27.95 dB, SSIM 0.9048</td>
+</tr>
+<tr>
+<td>Raw layers vs source, native 1280 x 720</td>
+<td>MAE 5.351, PSNR 28.15 dB, SSIM 0.9403</td>
+</tr>
+<tr>
+<td>Model composite frame vs source, native</td>
+<td>MAE 4.003, PSNR 32.05 dB</td>
+</tr>
+<tr>
+<td>Resampling floor (source down, then up, Lanczos)</td>
+<td>MAE 2.128, PSNR 35.28 dB</td>
+</tr>
+<tr>
+<td>Terrain: alpha just below each walkable top</td>
+<td>0.997 to 1.000 for the ground and the three platforms</td>
+</tr>
+</tbody></table>
+<p>Read the table as a ladder. The resampling floor (35.28 dB) is what you get by only shrinking and enlarging the source, with no model involved, so it is a reference point rather than a target. Our canonical stack reached 27.95 dB, so about 7 dB is lost to recomposition and to the inferred pixels. A stack far below the floor has a registration or order error.</p>
+<p>Two more checks belong in every project:</p>
+<ul>
+<li><strong>Pixel softness.</strong> Recomposed gradients were 7 to 21% lower than the original. Crystal 1 lost about 23% of its distinct colours. Expect the game art to be softer than the picture, and do not chase the difference with sharpening.</li>
+<li><strong>Hash match.</strong> Every derived file must match the hash of its raw source. Our QA reported every listed raw file matching its recorded hash.</li>
+</ul>
+<blockquote>
+<p><strong>What can go wrong.</strong> Three real defects came out of our QA:</p>
+<ol>
+<li><strong>A stale QA result.</strong> The stored ground-floor terrain value was 0.998, but the current script gave 0.013 for the same surface. The stored file was older than the script. Rerun the QA script every time you change it, and do not trust a stored result.</li>
+<li><strong>A plate that did not match its declared composite.</strong> The plate differed from the composite of its five declared layers at 2,096 pixels, with a maximum difference of 254 out of 255. Rebuild derived images from the manifest and compare them, rather than keeping an old copy.</li>
+<li><strong>Manifest status left at pending.</strong> All 17 manifest entries still read <code>pending</code> after QA, because nobody updated them. Set a status only after a reviewer has looked at the file.</li>
+</ol>
+</blockquote>
+<p>Next: find the walkable surfaces in the terrain layer in chapter 05.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="03-split-into-layers.html"><span>Previous</span>Split into layers: Ming Layer, buckets and sprites</a>
+    <a class="pn next" href="05-terrain-and-collision.html"><span>Next</span>Terrain and collision: measure the walkable tops, then validate</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

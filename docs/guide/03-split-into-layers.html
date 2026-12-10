@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split into layers: Ming Layer, buckets and sprites · Image to Game guide</title>
+<meta name="description" content="Decomposing the chosen picture into semantic layers and sprites with Ming Image 0.2 Design-Layer, bucket 512 against 1024, the layer order trap, bounding-box crops, and the no-code route.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html" aria-current="page"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html" selected>03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 03</p>
+      <h1>Split into layers: Ming Layer, buckets and sprites</h1>
+      <p class="lead">Decomposing the chosen picture into semantic layers and sprites with Ming Image 0.2 Design-Layer, bucket 512 against 1024, the layer order trap, bounding-box crops, and the no-code route.</p>
+      <figure class="fig"><img src="../media/03-layers-exploded.jpg" alt="The five scene-1 layers drawn apart and offset, back to front: sky, far mountains, midground ruins, terrain floor, and foreground foliage, each labelled." width="1400" height="798" loading="lazy" decoding="async"></figure>
+      <p>The layer model takes a flat picture and returns transparent RGBA layers. It does not know what a platform or an explorer is. It returns plates, ordered from front to back, and you decide what each one is. That is the whole job of this chapter: get clean plates out, then give them meaning.</p>
+<p>The model is <code>inclusionAI/Ming-Image-0.2-Design-Layer</code>, revision <code>8cee63bf…</code>. Settings for every run in this guide: 12 steps, CFG 2.0, seed 42, bf16, eager attention.</p>
+<p><img src="../media/03-layers-exploded.jpg" alt="The five scene layers pulled apart in an exploded view" width="1400" height="798" loading="lazy" decoding="async"></p>
+<h2 id="two-ways-in">Two ways in</h2>
+<p><strong>The no-code route: Ming Layer Studio.</strong> The Studio is a browser editor for layers. Its live site is <a href="https://vcruz305.github.io/ming-layer-studio/">https://vcruz305.github.io/ming-layer-studio/</a>. Demo mode needs no GPU and no endpoint: pick a demo from the picker, then edit, vectorize and export its layers. The three bundled demos are <code>western-set</code>, <code>product-ad</code> and <code>retro-scene</code>. To decompose your own image, connect the Studio to a bridge running the layer model:</p>
+<pre><code class="language-bash">python3 bridge/ming_bridge.py --model layer \
+  --model-path /path/to/Ming-Image-0.2-Design-Layer \
+  --ming-repo /path/to/Ming-Image \
+  --port 8091
+</code></pre>
+<p>Serve the app from the same origin with <code>--static dist</code> (from the Studio&#39;s build step) so the browser needs no CORS setup. Connecting the hosted site straight to a local loopback endpoint is <strong>not verified</strong>. Use the same-origin route.</p>
+<p><strong>The command-line route.</strong> The tools in this repository do the same request, then run the clean-up steps from chapter 04:</p>
+<pre><code class="language-bash">python3 -m tools decompose \
+  --url http://localhost:8091 \
+  --image examples/relic-zero/relic-zero-original.png \
+  --layers 5 --bucket 1024 \
+  --out work/scene1/layers
+</code></pre>
+<p>The command writes <code>composite.png</code>, then <code>layer_01.png</code> (front-most) to <code>layer_05.png</code> (back-most), and <code>manifest.json</code>. The manifest records the prompt, the model and the <code>source_sha256</code>, and a <code>sha256</code> for each output file. <code>--url</code> defaults to <code>$MING_LAYER_URL</code>, <code>--wait SECONDS</code> waits for the bridge to report <code>role=layer</code> first, and <code>MING_API_KEY</code> must be set.</p>
+<p>The command writes <code>composite.png</code>, then <code>layer_01.png</code> (front-most) to <code>layer_05.png</code> (back-most), and <code>manifest.json</code>. The manifest holds the source hash, the parameters, the server time and a size and hash for each file. <code>--url</code> defaults to <code>$MING_LAYER_URL</code>, <code>--wait 600</code> waits for the bridge to report role <code>layer</code>, and <code>MING_API_KEY</code> must be set.</p>
+<h2 id="bucket-512-or-1024">Bucket 512 or 1024</h2>
+<p>The <code>resolution</code> field selects a bucket, 512 or 1024. It is not a maximum side length. The 1024 runs in our project produced sides of 1152, 1200 and 1664 px, so do not expect the output to match the bucket name.</p>
+<p>What we measured:</p>
+<table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Bucket</th>
+<th>Layers</th>
+<th>Output</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bridge, retro-scene source</td>
+<td>512</td>
+<td>5</td>
+<td>682 x 384 working size</td>
+<td>91.1 s</td>
+</tr>
+<tr>
+<td>Bridge, bounding-box product ad, 2 boxes + background</td>
+<td>512</td>
+<td>3</td>
+<td>576 x 432 working size</td>
+<td>57.8 s</td>
+</tr>
+<tr>
+<td>Game scene 1, semantic</td>
+<td>1024</td>
+<td>8 returned, 5 used</td>
+<td>1280 x 720</td>
+<td>994.6 s</td>
+</tr>
+<tr>
+<td>Studio western-set, semantic</td>
+<td>1024</td>
+<td>7</td>
+<td>1280 x 720</td>
+<td>816.2 s</td>
+</tr>
+<tr>
+<td>Game sections 2 and 3, semantic</td>
+<td>1024</td>
+<td>5 each</td>
+<td>1280 x 720</td>
+<td>about 530 s each</td>
+</tr>
+</tbody></table>
+<p>For a game, use <strong>1024</strong>. The 512 output is 682 x 384, which is too small to register against a 2560 x 1440 scene without visible softness. The 512 bucket is useful for quick checks and for small crops, such as the crystals and the orb drone in our project.</p>
+<p>The game scene&#39;s run returned 8 layers. We used 5 and disabled 3 grouped layers that would have rendered objects twice.</p>
+<h2 id="layer-order-is-a-trap">Layer order is a trap</h2>
+<p>The bridge returns a composite frame first, then the layers <strong>front to back</strong>. <code>decompose</code> keeps that order on disk: <code>layer_01.png</code> is the front-most layer and <code>layer_05.png</code> the back-most. Do not assume the files run back to front.</p>
+<p>Check the order by compositing. Paint the layers back to front (<code>layer_05.png</code> first, <code>layer_01.png</code> last), then compare the result with the original. If it does not match, the order is wrong for your run.</p>
+<h2 id="what-comes-back">What comes back</h2>
+<p>The model returns images only. It does not return names, bounding boxes or meanings. You name each layer by looking at it. Our section 2 layers came back with platforms split across two model layers, so one platform had to be assembled from two plates.</p>
+<p>Expect three things:</p>
+<ul>
+<li><strong>Plates, not objects.</strong> A layer holds whatever the model put on that plane, including some pixels of a neighbour.</li>
+<li><strong>Hidden pixels are invented.</strong> The region behind a character or a rock is completed by the model. It is a plausible guess, not a recovered photograph. Mark these layers as inferred in your manifest.</li>
+<li><strong>Alpha has residue.</strong> Low-alpha noise covers most of the canvas. Chapter 04 deals with it.</li>
+</ul>
+<h2 id="sprites-come-from-crops">Sprites come from crops</h2>
+<p>Scene layers are big plates. Sprites are small objects you want to animate or collide with, such as the explorer, enemies and collectibles. Get them by cropping the scene around each object and decomposing the crop with a bounding-box prompt.</p>
+<p>The bounding-box prompt names each target with a box in normalised coordinates. The project&#39;s convention maps a pixel edge <code>v</code> in a <code>W</code>-wide crop to <code>round(999 * v / (W - 1))</code>, clamped to 0 to 999. The model input was:</p>
+<pre><code class="language-text">Decompose this image into 3 layers with the following specifications:
+Number of layers: 3
+Layer 1: The foreground element at bbox [458, 220, 867, 798] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: Wireless noise-cancelling headphones.
+Layer 2: The foreground element at bbox [49, 148, 506, 381] ...
+Layer 3: The remaining background.
+</code></pre>
+<p>That example is from the Studio&#39;s bridge documentation, not from our game. For the explorer we cropped a 396 x 490 window at source position (332, 742) and decomposed it at bucket 1024. The explorer came back as its own layer with a transparent background.</p>
+<p>Prefer crops that are one object each. Crops with two actors in them make the model&#39;s job harder, and the project kept each actor in its own crop.</p>
+<pre><code class="language-bash">The crop of the player is not shipped (the bounding-box prompt file below is). Cut the crop yourself from the source, in any image editor or with Pillow, and save it as `work/scene1/crops/crop_player.png`. Then run decompose on it with the bounding-box prompt, which is kept as text in `examples/relic-zero/scene1/prompts/bbox_crop_player.txt`:
+
+```bash
+python3 -m tools decompose \
+  --url http://localhost:8091 \
+  --image work/scene1/crops/crop_player.png \
+  --layers 2 --bucket 1024 \
+  --prompt &quot;$(cat examples/relic-zero/scene1/prompts/bbox_crop_player.txt)&quot; \
+  --out work/scene1/sprites/player
+</code></pre>
+<p>The explorer window above is the crop the project used. The crop file is not shipped, so cut your own.</p>
+<p>Sprites come back at the crop&#39;s model resolution, then get scaled back to source pixels. For our sprites the scale factors were 0.24 to 0.47, so a sprite is smaller than its model output. Scene layers go the other way: 1280 x 720 model output scaled 2x to 2560 x 1440, with no added detail.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> The crawler sprite was the weakest reconstruction: its recomposition scored 20.29 dB PSNR, against 27.55 to 31.13 dB for the other sprites. Check every sprite against the source at 100% zoom before you rely on it.</p>
+<p>Two runs were not used: a full-scene bounding-box run and a waterfall crop. The waterfall crop was not included in the game, so the waterfall stays inside the midground layer. Expect some objects to stay in the wrong plane.</p>
+<p>The bridge&#39;s layer runs are slow. The 1024 scene run took 994.6 s. Do not start a second job until the first has written its output directory.</p>
+</blockquote>
+<p>Next: clean up the layers and check them in chapter 04.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="02-generate.html"><span>Previous</span>Generate: candidates, sizes and picking one</a>
+    <a class="pn next" href="04-clean-the-assets.html"><span>Next</span>Clean the assets: alpha, trims, registration and QA</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Decompose this image into 2 layers with the following specifications:
+
+Number of layers: 2
+Layer 1: The foreground element at bbox [167, 167, 832, 832] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The purple-glowing carved stone ring.
+Layer 2: The remaining background.

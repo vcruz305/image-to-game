@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image to Game: this whole game was one image</title>
+<meta name="description" content="Relic Zero is a browser platformer built from one AI-generated image. Watch the film, play it, and follow the guide to build your own.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="index.html#play">Play</a>
+    <a href="guide/index.html">Guide</a>
+    <a href="index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-h" class="hero-line">This whole game was <span class="amber">one</span> image.</h1>
+      <p class="hero-sub">Relic Zero is a small browser platformer. Ming Image 0.2 Design drew one side-scrolling scene, Ming Layer cut it into layers, and a guide shows how to make the same kind of game from your own image.</p>
+      <div class="cta">
+        <a class="btn btn-red" href="#play">Play it</a>
+        <a class="btn btn-line" href="guide/index.html">Build your own</a>
+      </div>
+    </div>
+    <figure class="hero-frame">
+      <video class="hero-film" autoplay muted loop playsinline preload="metadata" controls
+        poster="media/relic-zero-film-poster.jpg"
+        aria-label="43-second film: gameplay, the one image it came from, its layers, the three scenes, the hero frames, and the full run.">
+        <source src="media/relic-zero-film.mp4" type="video/mp4">
+      </video>
+      <figcaption>The launch film, made with HyperFrames (43 s, silent).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pipeline section" aria-labelledby="pipe-h">
+  <h2 id="pipe-h">From one image to a playable level</h2>
+  <p class="lead">Every picture below comes from the same pipeline. Each one links to the chapter that makes it.</p>
+  <ol class="strip">
+      <li class="cell">
+        <p class="cell-num">Step 1</p>
+        <figure class="cell-fig"><img src="media/relic-zero-original.webp" alt="The single generated image: a jungle temple ruin at dusk, with waterfalls and a stone path." width="1280" height="720" loading="lazy" decoding="async"></figure>
+        <p class="cell-cap">One prompt, one image from Ming Image 0.2 Design.</p>
+        <p class="cell-link"><a href="guide/02-generate.html">Generate the scene &rarr;</a></p>
+      </li>
+      <li class="cell">
+        <p class="cell-num">Step 2</p>
+        <div class="exploded" role="img" aria-label="The scene split into five layers: sky, far mountains, midground ruins, terrain and foreground."><img src="media/layer-sky.webp" alt="" style="--i:0" loading="lazy" decoding="async"><img src="media/layer-far.webp" alt="" style="--i:1" loading="lazy" decoding="async"><img src="media/layer-mid.webp" alt="" style="--i:2" loading="lazy" decoding="async"><img src="media/layer-terrain.webp" alt="" style="--i:3" loading="lazy" decoding="async"><img src="media/layer-fore.webp" alt="" style="--i:4" loading="lazy" decoding="async"></div>
+        <p class="cell-cap">Ming Layer cuts the image into five transparent layers.</p>
+        <p class="cell-link"><a href="guide/03-split-into-layers.html">Split into layers &rarr;</a></p>
+      </li>
+      <li class="cell">
+        <p class="cell-num">Step 3</p>
+        <div class="stack"><img src="media/scene1-jungle-ruins.webp" alt="Scene 1: jungle ruins with a crystal relic and a crawler enemy." width="586" height="336" loading="lazy" decoding="async"><img src="media/scene2-waterfall-ruins.webp" alt="Scene 2: waterfall ruins over a turquoise pool." width="590" height="336" loading="lazy" decoding="async"><img src="media/scene3-temple-summit.webp" alt="Scene 3: temple summit with a purple door." width="592" height="336" loading="lazy" decoding="async"></div>
+        <p class="cell-cap">Two more scenes, joined into one 7680 px level.</p>
+        <p class="cell-link"><a href="guide/08-grow-the-world.html">Grow the world &rarr;</a></p>
+      </li>
+      <li class="cell">
+        <p class="cell-num">Step 4</p>
+        <figure class="cell-fig"><img src="media/hero-frames.webp" alt="Side-view sprite sheets of the hero: run, idle, jump, fall, land, hurt, win." width="982" height="880" loading="lazy" decoding="async"></figure>
+        <p class="cell-cap">The hero, animated from side-view sprite sheets.</p>
+        <p class="cell-link"><a href="guide/07-animate-the-hero.html">Animate the hero &rarr;</a></p>
+      </li>
+      <li class="cell">
+        <p class="cell-num">Step 5</p>
+        <figure class="cell-fig"><img src="media/gameplay-frame.webp" alt="Relic Zero in play: the hero on the jungle floor." width="1280" height="720" loading="lazy" decoding="async"></figure>
+        <p class="cell-cap">The same assets, running in a Canvas 2D engine.</p>
+        <p class="cell-link"><a href="guide/06-the-engine.html">Build the engine &rarr;</a></p>
+      </li>
+  </ol>
+</section>
+
+<section id="play" class="play section" aria-labelledby="play-h">
+  <h2 id="play-h">Play</h2>
+  <p class="lead">The game runs right here in your browser. Click to start, then use the keys.</p>
+  <div class="player" data-src="play/index.html">
+    <button class="player-poster" type="button" aria-label="Start Relic Zero in this page">
+      <img src="media/gameplay-frame.webp" alt="Relic Zero in play: the hero on the jungle floor." width="1280" height="720" loading="lazy" decoding="async">
+      <span class="btn btn-red">Click to play</span>
+    </button>
+    <noscript><p><a href="play/index.html">Open the game</a></p></noscript>
+  </div>
+  <p class="keys"><b>A/D</b> or <b>&larr;/&rarr;</b> move &middot; <b>Space/W/&uarr;</b> jump &middot; land on guardians to disable them &middot; <b>Esc</b> pause &middot; <b>R</b> restart &middot; <b>M</b> mute.
+  <a href="play/index.html">Open the game full page</a>.</p>
+</section>
+
+<section class="build section" aria-labelledby="build-h">
+  <h2 id="build-h">Build your own</h2>
+  <p class="lead">The guide walks through the same tools with your own image: one prompt, one generated scene, the layer split, cleanup, terrain, the engine, an animated hero, more scenes, and a shipped package with a launch film.</p>
+  <p><a class="btn btn-line" href="guide/index.html">Open the guide</a></p>
+</section>
+
+<section id="credits" class="credits section" aria-labelledby="credits-h">
+  <h2 id="credits-h">Licence and credits</h2>
+  <p>Code and artwork are MIT. The artwork was generated locally with the Ming models
+  (inclusionAI/Ming-Image-0.2-Design and its Layer variant, both MIT). No model weights are distributed.
+  The guide text and the film are part of the same project.</p>
+  <details><summary>MIT licence (code)</summary><pre class="licence">MIT License
+
+Copyright (c) 2026 Victor Cruz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</pre></details>
+  <details><summary>Artwork licence</summary><div class="prose licence-md"><p>Decision (2026-12-08, Victor): the generated artwork is released under the
+<strong>same MIT terms</strong> as the code. See <code>LICENSE</code> (MIT, Copyright (c) 2026 Victor
+Cruz).</p>
+<p>What this covers:</p>
+<ul>
+<li>All Ming-generated artwork in this project: the extracted layers and
+sprites, the canonical assets (layers, sprites, rig parts, fx masks),
+backgrounds and layers, and the original source PNG
+(<code>examples/relic-zero/relic-zero-original.png</code>).</li>
+<li>Everything under <code>assets/</code> and <code>examples/relic-zero/</code>, and the artwork files
+copied into the game builds (<code>game/dist/</code>, <code>game/dist-test/</code>).</li>
+</ul>
+<p>Provenance: the artwork was generated <strong>locally</strong> with the models
+<code>inclusionAI/Ming-Image-0.2-Design</code> (scene generation) and
+<code>inclusionAI/Ming-Image-0.2-Design-Layer</code> (RGBA layer decomposition). Both
+model cards state <code>license: mit</code> in their front matter; the Ming-Image
+inference code is MIT (see <code>game/release/NOTICES.md</code>). No third-party
+artwork is included. No model weights are distributed.</p>
+</div></details>
+</section>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

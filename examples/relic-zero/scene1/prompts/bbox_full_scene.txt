@@ -1,0 +1,11 @@
+Decompose this image into 8 layers with the following specifications:
+
+Number of layers: 8
+Layer 1: The foreground element at bbox [155, 572, 258, 798] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The full-body red-scarfed explorer.
+Layer 2: The foreground element at bbox [731, 703, 806, 802] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The bronze wheeled crawler robot with a glowing purple core.
+Layer 3: The foreground element at bbox [419, 529, 449, 572] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The glowing cyan crystal with its sparkles.
+Layer 4: The foreground element at bbox [628, 434, 655, 476] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The glowing cyan crystal with its sparkles.
+Layer 5: The foreground element at bbox [805, 529, 833, 571] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The glowing cyan crystal with its sparkles.
+Layer 6: The foreground element at bbox [502, 309, 550, 398] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The round bronze orb drone with one cyan eye.
+Layer 7: The foreground element at bbox [343, 161, 405, 271] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The purple-glowing carved stone ring.
+Layer 8: The remaining background.

@@ -1,0 +1,45 @@
+<template>
+  <style>
+
+  #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .t { z-index: 10; position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.01em;
+       color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; text-transform: uppercase; }
+  .t.sc { text-transform: none; }
+  .t80 { font-size: 80px; }
+  .w { display: inline-block; }
+  .acc { color: #F2A93B; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .cap { z-index: 10; position: absolute; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; }
+
+
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+
+    <video id="s1-foot" class="clip full" src="assets/hook_T0.mp4" muted playsinline data-start="0" data-duration="3" data-track-index="0"></video>
+    <div id="s1-line" class="clip t" data-start="0" data-duration="3" style="left:96px; top:160px;">THIS WHOLE <span class="acc">GAME</span></div>
+
+  </div>
+  <script>
+
+  const tl = gsap.timeline({ paused: true });
+  const INK = '#FFF6E8', DARK = '#1A120C', AMB = '#F2A93B', GREY = '#8A8A8A';
+  function build(id, parts) {
+    const el = document.getElementById(id);
+    el.innerHTML = parts.map(p => '<span class="w ' + (p[1] || '') + '">' + p[0] + '</span>').join(' ');
+    return Array.from(el.querySelectorAll('.w'));
+  }
+  // E1 per word: blur 6->0 + opacity 0->1, 0.13 s, 0.067 s apart, no translate
+  function E1(ws, t, s) { tl.fromTo(ws, { filter: 'blur(6px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.13, stagger: s || 0.067, ease: 'power2.out' }, t); }
+  // E2 whole line: blur 8->0 (+opacity) in 0.18 s
+  function E2(el, t) { tl.fromTo(el, { filter: 'blur(8px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.18, ease: 'power2.out' }, t); }
+  // E3 per word colour grey -> final colour, 0.08 s apart, no move
+  function E3(ws, t, to, s) { tl.fromTo(ws, { color: GREY }, { color: to, duration: 0.12, stagger: s || 0.08, ease: 'none' }, t); }
+  // exits: blur-out + fade 0.15 s, word by word 0.04 s apart
+  function XW(ws, t) { tl.to(ws, { filter: 'blur(8px)', opacity: 0, duration: 0.15, stagger: 0.04, ease: 'power3.in' }, t); }
+  function XE(el, t) { tl.to(el, { filter: 'blur(8px)', opacity: 0, duration: 0.15, ease: 'power3.in' }, t); }
+
+  // S1: footage plays from T0 via the <video>; the line is landed at frame 0 (no entrance).
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

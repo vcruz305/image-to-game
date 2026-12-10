@@ -1,0 +1,5 @@
+Decompose this image into 2 layers with the following specifications:
+
+Number of layers: 2
+Layer 1: The foreground element at bbox [166, 167, 832, 832] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The bronze wheeled crawler robot with a glowing purple core.
+Layer 2: The remaining background.

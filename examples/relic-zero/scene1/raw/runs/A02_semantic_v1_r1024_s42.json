@@ -1,0 +1,106 @@
+{
+ "run_id": "A02_semantic_v1_r1024_s42",
+ "task": "layer-decompose",
+ "model": "<model-dir>/Ming-Image-0.2-Design-Layer",
+ "input_image": "examples/relic-zero/relic-zero-original.png",
+ "input_sha256": "8799ac0924b2b14a61474c06b809ce579ff8bfb234356ddee003cab1cea2f8e0",
+ "prompt_file": "examples/relic-zero/scene1/prompts/scene_semantic_v1.txt",
+ "prompt_sha256": "b44cbf3bad7a15fa4a0396f79ce05fa7a464bec0fadd58495674bc590b328c2a",
+ "num_layers_parsed": 8,
+ "resolution_bucket": 1024,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T01:50:31-0800",
+ "generate_s": 994.6,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_03.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_04.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_05.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_06.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_07.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_08.png",
+   "size": [
+    1280,
+    720
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 9,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 18.98,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 4.4
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 78.59,
+  "max_reserved_gib": 96.2
+ },
+ "finished": "2026-12-08T02:07:07-0800"
+}

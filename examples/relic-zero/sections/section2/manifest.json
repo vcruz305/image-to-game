@@ -1,0 +1,97 @@
+{
+  "section": 2,
+  "canvas": [
+    2560,
+    1440
+  ],
+  "source_png": "source.png",
+  "prompt_file": "examples/relic-zero/sections/section2/prompts/section2_r1_source.txt (Design prompt, round 1, chosen candidate); JSON layer spec: examples/relic-zero/sections/section2/prompts/section2.json",
+  "method": {
+    "layer_method": "auto (semantic), 5 layers, resolution bucket 1024, steps 12, cfg 2.0, seed 42",
+    "upscale": "premultiplied-alpha Lanczos from working size [1280, 720] to 2560x1440"
+  },
+  "model_revisions": {
+    "design": "3538f4c311cf8f5256d631ddb7f47793f741aa2e",
+    "layer": "8cee63bf56703672f8a3a3b0a92fb34b9424d1ec"
+  },
+  "server": {
+    "server_ms": 532797,
+    "wall_s": 533.9,
+    "working_size": [
+      1280,
+      720
+    ],
+    "resolution_bucket": 1024,
+    "layer_count": 5,
+    "layer_order": "front-to-back"
+  },
+  "names_note": "The Layer bridge returns images only (no names). Names were assigned by visual inspection of each decomposed layer; z_order_back_to_front follows the model order (model index 1 = front-most).",
+  "layers": [
+    {
+      "file": "layers/layer_z4_model1.png",
+      "model_index": 1,
+      "z_order_back_to_front": 4,
+      "name": "Causeway ground segments with the pit gap (front-most)",
+      "bbox_alpha_gt64_px": [
+        0,
+        1104,
+        2560,
+        1440
+      ],
+      "alpha_gt64_fraction": 0.163
+    },
+    {
+      "file": "layers/layer_z3_model2.png",
+      "model_index": 2,
+      "z_order_back_to_front": 3,
+      "name": "Water channel and right-edge temple ledge with foliage",
+      "bbox_alpha_gt64_px": [
+        177,
+        749,
+        2560,
+        1440
+      ],
+      "alpha_gt64_fraction": 0.1169
+    },
+    {
+      "file": "layers/layer_z2_model3.png",
+      "model_index": 3,
+      "z_order_back_to_front": 2,
+      "name": "Floating moss slabs, right half, and background waterfall",
+      "bbox_alpha_gt64_px": [
+        1118,
+        551,
+        2560,
+        1036
+      ],
+      "alpha_gt64_fraction": 0.0478
+    },
+    {
+      "file": "layers/layer_z1_model4.png",
+      "model_index": 4,
+      "z_order_back_to_front": 1,
+      "name": "Left hanging vines/foliage and two left floating slabs",
+      "bbox_alpha_gt64_px": [
+        0,
+        0,
+        2560,
+        1260
+      ],
+      "alpha_gt64_fraction": 0.1109
+    },
+    {
+      "file": "layers/layer_z0_model5.png",
+      "model_index": 5,
+      "z_order_back_to_front": 0,
+      "name": "Background: sky, mountains, trees, ruins, waterfalls (full canvas)",
+      "bbox_alpha_gt64_px": [
+        0,
+        0,
+        2560,
+        1440
+      ],
+      "alpha_gt64_fraction": 1.0
+    }
+  ],
+  "generated_utc": "2026-12-09T21:04:28.902059Z"
+}

@@ -1,0 +1,473 @@
+{
+  "level_id": "relic-zero-expedition",
+  "contract_version": "1.0.0",
+  "notes": "All coordinates are source pixels of examples/relic-zero/relic-zero-original.png (2560x1440, top-left origin). Collision geometry is code-defined from the terrain annotations (not shipped); it is not rendered.",
+  "world": {
+    "w": 2560,
+    "h": 1440,
+    "bounds_x": [
+      52,
+      2508
+    ],
+    "kill_y": 1600
+  },
+  "viewport": {
+    "w": 1920,
+    "h": 1080
+  },
+  "camera": {
+    "x_range": [
+      0,
+      640
+    ],
+    "y_range": [
+      200,
+      360
+    ],
+    "reference": [
+      640,
+      360
+    ],
+    "reference_note": "All layers coincide exactly with the source registration when the camera is at the reference (640,360): right/bottom, i.e. while the explorer stands at the exit door.",
+    "follow": {
+      "lead_frac": 0.4,
+      "look_ahead_px": 140,
+      "foot_to_top_px": 790,
+      "smooth_x": 4.0,
+      "smooth_y": 3.0
+    },
+    "title_pan": {
+      "center": 320,
+      "amp": 320,
+      "speed": 0.16
+    }
+  },
+  "layers": [
+    {
+      "id": "backfill",
+      "file": "scene1/derived/backfill.png",
+      "parallax": 0.6,
+      "derived": true
+    },
+    {
+      "id": "z0_sky",
+      "file": "scene1/layers/z0_sky.png",
+      "parallax": 0.6
+    },
+    {
+      "id": "z1_far_mountains",
+      "file": "scene1/layers/z1_far_mountains.png",
+      "parallax": 0.72
+    },
+    {
+      "id": "z2_midground_ruins",
+      "file": "scene1/layers/z2_midground_ruins.png",
+      "parallax": 0.86
+    },
+    {
+      "id": "z3_terrain",
+      "file": "scene1/layers/z3_terrain.png",
+      "parallax": 1.0
+    },
+    {
+      "id": "z9_foreground",
+      "file": "scene1/layers/z9_foreground.png",
+      "parallax": 1.0,
+      "front": true,
+      "note": "1.0: a factor != 1 exposes the border-clipped fern/boulder edges at camera extremes"
+    }
+  ],
+  "sprites": {
+    "player_explorer": {
+      "file": "scene1/sprites/player_explorer.png",
+      "pivot": [
+        182,
+        330
+      ]
+    },
+    "enemy_crawler": {
+      "file": "scene1/sprites/enemy_crawler.png",
+      "pivot": [
+        130,
+        146
+      ]
+    },
+    "enemy_orb_drone": {
+      "file": "scene1/sprites/enemy_orb_drone.png",
+      "pivot": [
+        66,
+        71
+      ]
+    },
+    "relic_crystal_1": {
+      "file": "scene1/sprites/relic_crystal_1.png",
+      "pivot": [
+        41,
+        34
+      ]
+    },
+    "relic_crystal_2": {
+      "file": "scene1/sprites/relic_crystal_2.png",
+      "pivot": [
+        40,
+        33
+      ]
+    },
+    "relic_crystal_3": {
+      "file": "scene1/sprites/relic_crystal_3.png",
+      "pivot": [
+        40,
+        34
+      ]
+    },
+    "artifact_ring": {
+      "file": "scene1/sprites/artifact_ring.png",
+      "pivot": [
+        85,
+        85
+      ]
+    }
+  },
+  "surfaces": [
+    {
+      "id": "ground_floor",
+      "kind": "solid_top",
+      "x0": 0,
+      "x1": 2560,
+      "y": 1150
+    },
+    {
+      "id": "platform_1",
+      "kind": "one_way",
+      "x0": 934,
+      "x1": 1304,
+      "y": 834
+    },
+    {
+      "id": "platform_2",
+      "kind": "one_way",
+      "x0": 1459,
+      "x1": 1824,
+      "y": 696
+    },
+    {
+      "id": "platform_3",
+      "kind": "one_way",
+      "x0": 1923,
+      "x1": 2291,
+      "y": 836
+    }
+  ],
+  "player": {
+    "sprite": "player_explorer",
+    "player_render": "rig",
+    "spawn": [
+      576,
+      1150
+    ],
+    "render_offset_y": 1,
+    "facing": 1,
+    "box": {
+      "half_w": 50,
+      "h": 290
+    },
+    "hp": 3,
+    "rig": {
+      "note": "Selective part rig from Ming Layer run C01. RZ-C3: pelvis is static (drawn between leg_back and torso); leg_back/leg_front each hinge at their own hip (pivot_local_px) during the run/air clips. The rigid 'legs' part is kept only as the fallback when the split parts are missing (then drawn, no pelvis). The whole-body pose transform is applied on top.",
+      "anchor_rest_source_px": [
+        576,
+        1151
+      ],
+      "back_to_front": [
+        "leg_back",
+        "pelvis",
+        "torso",
+        "head",
+        "scarf",
+        "arm_front",
+        "backpack",
+        "leg_front"
+      ],
+      "parts": {
+        "backpack": {
+          "file": "scene1/rig/backpack.png",
+          "placement": [
+            492,
+            906
+          ]
+        },
+        "arm_front": {
+          "file": "scene1/rig/arm_front.png",
+          "placement": [
+            583,
+            916
+          ]
+        },
+        "scarf": {
+          "file": "scene1/rig/scarf.png",
+          "placement": [
+            392,
+            887
+          ]
+        },
+        "head": {
+          "file": "scene1/rig/head.png",
+          "placement": [
+            522,
+            820
+          ]
+        },
+        "torso": {
+          "file": "scene1/rig/torso.png",
+          "placement": [
+            497,
+            891
+          ]
+        },
+        "legs": {
+          "file": "scene1/rig/legs.png",
+          "placement": [
+            494,
+            1002
+          ]
+        },
+        "leg_front": {
+          "file": "scene1/rig/leg_front.png",
+          "placement": [
+            494,
+            1002
+          ],
+          "pivot_local_px": [
+            115.39,
+            61
+          ]
+        },
+        "leg_back": {
+          "file": "scene1/rig/leg_back.png",
+          "placement": [
+            494,
+            1002
+          ],
+          "pivot_local_px": [
+            51.58,
+            61
+          ]
+        },
+        "pelvis": {
+          "file": "scene1/rig/pelvis.png",
+          "placement": [
+            494,
+            1002
+          ],
+          "pivot_local_px": [
+            82,
+            8
+          ]
+        }
+      },
+      "joints": {
+        "neck": [
+          582,
+          913
+        ],
+        "shoulder": [
+          624,
+          926
+        ],
+        "hip": [
+          576,
+          1010
+        ],
+        "scarf_knot": [
+          608,
+          905
+        ],
+        "pack_strap": [
+          540,
+          912
+        ]
+      },
+      "stride": {
+        "note": "pelvis is static. leg_back/leg_front replace the rigid 'legs' part when present; each rotates about its own pivot_local_px (its hip). 'legs' is kept as the fallback when split assets are missing.",
+        "amplitude_deg": 18
+      }
+    }
+  },
+  "tuning": {
+    "gravity": 3600,
+    "max_fall": 2200,
+    "run_max": 640,
+    "accel_ground": 5200,
+    "decel_ground": 6400,
+    "accel_air": 3400,
+    "decel_air": 1600,
+    "jump_v": 1650,
+    "jump_cut_v": 700,
+    "coyote_s": 0.1,
+    "buffer_s": 0.12,
+    "stomp_bounce_v": 1150,
+    "hurt_knock_vx": 460,
+    "hurt_knock_vy": 720,
+    "hurt_lock_s": 0.3,
+    "invuln_s": 1.2,
+    "support_frac": 0.7
+  },
+  "enemies": [
+    {
+      "id": "enemy_crawler",
+      "kind": "crawler",
+      "sprite": "enemy_crawler",
+      "spawn": [
+        1999,
+        1150
+      ],
+      "render_offset_y": 5,
+      "box": {
+        "half_w": 86,
+        "h": 128
+      },
+      "patrol": [
+        1420,
+        2330
+      ],
+      "speed": 150,
+      "turn_pause_s": 0.45,
+      "dir": -1,
+      "stompable": true,
+      "charge_speed": 330,
+      "detect_px": 420,
+      "windup_s": 0.45,
+      "windup_back_px": 3
+    },
+    {
+      "id": "enemy_orb_drone",
+      "kind": "drone",
+      "sprite": "enemy_orb_drone",
+      "center": [
+        1347,
+        512
+      ],
+      "box": {
+        "half_w": 50,
+        "half_h": 54
+      },
+      "stompable": true,
+      "patrol_x": [
+        1150,
+        1900
+      ],
+      "patrol_speed": 210,
+      "cruise_y": 260,
+      "rise_speed": 160,
+      "bob_px": 14,
+      "bob_period_s": 1.6,
+      "stomp_margin_px": 34,
+      "detect_px": 230,
+      "alert_s": 0.55,
+      "dive_speed": 820,
+      "dive_max_y": 1040,
+      "recover_speed": 320,
+      "cooldown_s": 1.4,
+      "dive_target_above_foot": 80,
+      "stun_s": 1.5
+    }
+  ],
+  "relics": [
+    {
+      "id": "relic_crystal_1",
+      "sprite": "relic_crystal_1",
+      "center": [
+        1111,
+        791
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      }
+    },
+    {
+      "id": "relic_crystal_2",
+      "sprite": "relic_crystal_2",
+      "center": [
+        1644,
+        653
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      }
+    },
+    {
+      "id": "relic_crystal_3",
+      "sprite": "relic_crystal_3",
+      "center": [
+        2098,
+        792
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      }
+    }
+  ],
+  "props": [
+    {
+      "id": "artifact_ring",
+      "sprite": "artifact_ring",
+      "center": [
+        958,
+        313
+      ],
+      "layer_parallax": 0.86
+    }
+  ],
+  "door": {
+    "id": "temple_door_right",
+    "rect": [
+      2395,
+      840,
+      2490,
+      1152
+    ],
+    "requires": 3,
+    "glow_rect": [
+      2400,
+      845,
+      2485,
+      1095
+    ],
+    "layer_parallax": 0.86
+  },
+  "env_fx": [
+    {
+      "id": "waterfall_left",
+      "kind": "water_streaks",
+      "layer_parallax": 0.86
+    },
+    {
+      "id": "waterfall_right",
+      "kind": "water_streaks",
+      "layer_parallax": 0.86
+    },
+    {
+      "id": "sun_glow",
+      "kind": "glow",
+      "center": [
+        2120,
+        190
+      ],
+      "radius": 190,
+      "color": [
+        255,
+        236,
+        170
+      ],
+      "layer_parallax": 0.6
+    }
+  ],
+  "objective": "Collect the 3 relic crystals, then enter the glowing temple door.",
+  "fx_manifest": "scene1/fx/fx.json",
+  "enemies_note": "Orb drone starts at its exact source position (1347,512), rises to cruise height, patrols, and when the explorer comes near it telegraphs (alert) then dives at the explorer's position and climbs back. Crawler patrols the floor in front of the exit and charges when the explorer is on the floor nearby. Both can be stomped from above; side contact costs 1 of 3 hearts.",
+  "parallax_note": "Factors chosen by tools/ (coverage check, see the guide): zero uncovered pixels over the whole camera range with the derived backfill; without it up to 2.06% of the viewport would be empty.",
+  "source_image": "scene1/source/relic-zero-original.png"
+}

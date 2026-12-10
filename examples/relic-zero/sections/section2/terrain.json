@@ -1,0 +1,125 @@
+{
+  "section": "",
+  "canvas": [
+    2560,
+    1440
+  ],
+  "method": "Re-measured 2026-12-09 with the section-3 method on source.png luminance: per surface, every 2nd column in [x0+6, x1-6] is scanned in a +-22 px window around the previous y_top; a hit is the first row with luminance>=100 that sits directly below a dark (<50) outline row within 8 px (the lit face top under the black rim). y_top = median of hits. uncertainty_px=2 (flat_frac_within_2px is the share of hits inside +-2 px of y_top). spread_p10_p90_px is the 10-90 percentile width; the p5-p95 width used by section 3 is 13-16 px on P1,P2,P5,G1,G2 because 20-25% of columns hit moss tufts or shadow and sit 5-20 px off the face. Those outlier columns are excluded by the median, so these surfaces are flat to +-1 px. Pits from water-coloured columns on probe row 1140 (unchanged).",
+  "walkable_surfaces": [
+    {
+      "id": "G1",
+      "kind": "ground",
+      "x0": 0,
+      "x1": 1254,
+      "y_top": 1112,
+      "uncertainty_px": 2.0,
+      "n_hits": "568/622",
+      "spread_p10_p90_px": 8,
+      "flat_frac_within_2px": 0.83
+    },
+    {
+      "id": "G2",
+      "kind": "ground",
+      "x0": 1386,
+      "x1": 2559,
+      "y_top": 1112,
+      "uncertainty_px": 2.0,
+      "n_hits": "519/581",
+      "spread_p10_p90_px": 10,
+      "flat_frac_within_2px": 0.76
+    },
+    {
+      "id": "P1",
+      "kind": "platform",
+      "x0": 138,
+      "x1": 582,
+      "y_top": 841,
+      "uncertainty_px": 2.0,
+      "n_hits": "197/217",
+      "spread_p10_p90_px": 9,
+      "flat_frac_within_2px": 0.76
+    },
+    {
+      "id": "P2",
+      "kind": "platform",
+      "x0": 596,
+      "x1": 1046,
+      "y_top": 948,
+      "uncertainty_px": 2.0,
+      "n_hits": "200/220",
+      "spread_p10_p90_px": 9,
+      "flat_frac_within_2px": 0.73
+    },
+    {
+      "id": "P3",
+      "kind": "platform",
+      "x0": 1130,
+      "x1": 1590,
+      "y_top": 841,
+      "uncertainty_px": 2.0,
+      "n_hits": "197/225",
+      "spread_p10_p90_px": 10,
+      "flat_frac_within_2px": 0.79
+    },
+    {
+      "id": "P4",
+      "kind": "platform",
+      "x0": 1594,
+      "x1": 2054,
+      "y_top": 655,
+      "uncertainty_px": 2.0,
+      "n_hits": "198/225",
+      "spread_p10_p90_px": 7,
+      "flat_frac_within_2px": 0.83
+    },
+    {
+      "id": "P5",
+      "kind": "platform",
+      "x0": 1722,
+      "x1": 2166,
+      "y_top": 920,
+      "uncertainty_px": 2.0,
+      "n_hits": "186/217",
+      "spread_p10_p90_px": 11,
+      "flat_frac_within_2px": 0.73
+    },
+    {
+      "id": "P6",
+      "kind": "platform",
+      "x0": 2148,
+      "x1": 2559,
+      "y_top": 559,
+      "uncertainty_px": 2.0,
+      "n_hits": "166/200",
+      "spread_p10_p90_px": 6,
+      "flat_frac_within_2px": 0.77
+    },
+    {
+      "id": "P7",
+      "kind": "platform",
+      "x0": 2234,
+      "x1": 2557,
+      "y_top": 757,
+      "uncertainty_px": 2.0,
+      "n_hits": "129/156",
+      "spread_p10_p90_px": 11,
+      "flat_frac_within_2px": 0.72
+    }
+  ],
+  "pits": [
+    {
+      "x0": 1255,
+      "x1": 1385,
+      "width_px": 131,
+      "width_frac": 0.051,
+      "uncertainty_px": 3
+    }
+  ],
+  "notes": [
+    "Section 2 ground G1/G2 top 1112 (section 3 ground 1193; section 1 ground 1150 -> 38 px step up at seam 1, (source repo, not shipped: the level design notes) DESIGN).",
+    "Re-measure 2026-12-09: P2 949->948, P3 842->841, P5 915->920 (old value was ~5 px above the visible top), P6 560->559, P7 760->757 (old value was ~3 px below the visible top).",
+    "Pit 131 px wide (local 1255..1385), centred at x~1320 (0.516 of width).",
+    "7 floating slabs (spec: 4). P6 top y=559 (0.388) is above the 0.45-0.65 band. P2 top y=948 (0.658).",
+    "Reachability (jump rise <= 288 px) holds for every slab from the ground or a neighbouring slab."
+  ]
+}

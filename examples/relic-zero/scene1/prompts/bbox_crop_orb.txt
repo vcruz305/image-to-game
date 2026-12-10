@@ -1,0 +1,5 @@
+Decompose this image into 2 layers with the following specifications:
+
+Number of layers: 2
+Layer 1: The foreground element at bbox [188, 189, 811, 810] (normalized 0-999 coordinates on a 1000x1000 scale, xyxy); target: The round bronze orb drone with one cyan eye.
+Layer 2: The remaining background.

@@ -1,0 +1,58 @@
+{
+ "run_id": "B01_player_r1024_s42",
+ "task": "layer-decompose",
+ "model": "<model-dir>/Ming-Image-0.2-Design-Layer",
+ "input_image": "(source repo, not shipped: crop_player.png)",
+ "input_sha256": "c2d27f8b931edf49a589ed651dde2966df455bcd37236ed2b2c434da0a1a9c01",
+ "prompt_file": "examples/relic-zero/scene1/prompts/bbox_crop_player.txt",
+ "prompt_sha256": "c21210e18e1f4ecf2c447b0d6b343b0e5e2939553edeaa71756552b42f5c3666",
+ "num_layers_parsed": 2,
+ "resolution_bucket": 1024,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T01:45:45-0800",
+ "generate_s": 285.2,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    931,
+    1152
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    931,
+    1152
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    931,
+    1152
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 3,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 52.89,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 0.0
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 59.17,
+  "max_reserved_gib": 62.89
+ },
+ "finished": "2026-12-08T01:50:31-0800"
+}

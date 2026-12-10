@@ -1,0 +1,228 @@
+{
+ "build": "release",
+ "build_hash": "a9b4a8feefd85348988befec5c06b7f424ad6c586300f9bfe9d8c418236b1cd9",
+ "total_bytes": 25151855,
+ "file_count": 55,
+ "files": {
+  "assets/player/atlas.json": {
+   "sha256": "ece9c452a14758b3cf324737a23690714275f7ef03055d56e00a2b7c68ccf3c1",
+   "bytes": 5818
+  },
+  "assets/player/atlas.png": {
+   "sha256": "af1507c85f739f26cc434f3f08d78792ce43c826838461be572f0467bc9c9636",
+   "bytes": 822854
+  },
+  "assets/scene1/derived/backfill.png": {
+   "sha256": "165c1a6212d8ef49b30d2f1593aad3d0b33c652e09bc95cd2569be97ca532af5",
+   "bytes": 1269670
+  },
+  "assets/scene1/fx/fx.json": {
+   "sha256": "c5c9ca3468ba318df47b3f579122edac5f1f2ae97b12a537e286b7d892503413",
+   "bytes": 971
+  },
+  "assets/scene1/fx/waterfall_left_mask.png": {
+   "sha256": "b384c0342e8bd46ac4e98e8f56afd84fcc572e523200c96335643c09d29b1364",
+   "bytes": 437
+  },
+  "assets/scene1/fx/waterfall_right_mask.png": {
+   "sha256": "2a0f5f0566bc5a17ca7538420f6e36cec842de0e01cbc0bc619162cf6f89b409",
+   "bytes": 1947
+  },
+  "assets/scene1/layers/z0_sky.png": {
+   "sha256": "108218adf6df8e1cc6295e25b740e95ec73b4660556397899de35bf3bba33c33",
+   "bytes": 929406
+  },
+  "assets/scene1/layers/z1_far_mountains.png": {
+   "sha256": "de4d7227b32ee0f6cf4c194b8e7df356790cbdaedc521edc3b2c043d0f26bf98",
+   "bytes": 1102538
+  },
+  "assets/scene1/layers/z2_midground_ruins.png": {
+   "sha256": "a350e5639360b53395be749d810d80e980ab7f4c32d31fd51ee458b0ebc7d779",
+   "bytes": 2236552
+  },
+  "assets/scene1/layers/z3_terrain.png": {
+   "sha256": "173756a2d0098530b829ee7de3c7e5e571268f6c92e7eb54bbcc8d0153299db1",
+   "bytes": 1150500
+  },
+  "assets/scene1/layers/z9_foreground.png": {
+   "sha256": "d259dd8b9d4ac8deeb531dee521bf5ebc3340c84c5a1e504a1f4aceaf4500291",
+   "bytes": 278845
+  },
+  "assets/scene1/rig/arm_front.png": {
+   "sha256": "ce97bfb44df4bcac2d63447f7ef67d7db7e3981ebc7414926caf60fbe7d4c3db",
+   "bytes": 13141
+  },
+  "assets/scene1/rig/backpack.png": {
+   "sha256": "373fb92a8478bb5ee1a59cb0b3b20bee923dd88819c31b9e30adcf11f3068bfb",
+   "bytes": 14315
+  },
+  "assets/scene1/rig/head.png": {
+   "sha256": "1e29ed0e475ab717f9cb951c280dffe34b87ddcf87ab1c5b3fa15176e47e238f",
+   "bytes": 14554
+  },
+  "assets/scene1/rig/leg_back.png": {
+   "sha256": "555d26d4b571f2c5adaf36a9f74bbb5328c802a51ef5eb06cb3c5aa226447e13",
+   "bytes": 8550
+  },
+  "assets/scene1/rig/leg_front.png": {
+   "sha256": "ad515ebb454768babce16b3b0bb963ccab8553e52ab46536165f286d7b547d5f",
+   "bytes": 9505
+  },
+  "assets/scene1/rig/legs.png": {
+   "sha256": "c193e4095d151cb3daa6d5349632e80d4d021d7666404c73e2c0ddb4622192d7",
+   "bytes": 25079
+  },
+  "assets/scene1/rig/pelvis.png": {
+   "sha256": "d1e6ec1fc0b8c369a2746fdb176b4d256c75c7765a14470720e42f85bffdee91",
+   "bytes": 9573
+  },
+  "assets/scene1/rig/scarf.png": {
+   "sha256": "10bec4e4928809fa0b30a7770453f6021ffa4081ce6cd431079ee983c9229d92",
+   "bytes": 26072
+  },
+  "assets/scene1/rig/torso.png": {
+   "sha256": "928fe5ea95e9347c40f78ea0213839b49024ce5f95ad0b5a3fc54f1712c55a99",
+   "bytes": 23838
+  },
+  "assets/scene1/source/relic-zero-original.png": {
+   "sha256": "8799ac0924b2b14a61474c06b809ce579ff8bfb234356ddee003cab1cea2f8e0",
+   "bytes": 5204075
+  },
+  "assets/scene1/sprites/artifact_ring.png": {
+   "sha256": "f66dc92b163567d90f2546c0af6dfaab19959376dafd1750fd2eaf7ea35367d4",
+   "bytes": 40105
+  },
+  "assets/scene1/sprites/enemy_crawler.png": {
+   "sha256": "0353d19d68e7205132be2efdf97b9946060d29f7ed94af35075c8da5121f2cea",
+   "bytes": 38312
+  },
+  "assets/scene1/sprites/enemy_orb_drone.png": {
+   "sha256": "78a92bd591c1473de5441f89bd5c10595629e11aa71c08d12ae1001f2bed5d7d",
+   "bytes": 23677
+  },
+  "assets/scene1/sprites/player_explorer.png": {
+   "sha256": "d5effb39d0866907a8323d83713a3217690648d041c4ebb442f8372f3c66fee3",
+   "bytes": 81369
+  },
+  "assets/scene1/sprites/relic_crystal_1.png": {
+   "sha256": "a2cdf1223dc475b516a32f1fb30bfeeeb050a5d25eedd0e9fb6445dfc42d7849",
+   "bytes": 7963
+  },
+  "assets/scene1/sprites/relic_crystal_2.png": {
+   "sha256": "df7f8cfe4f32c129e989f22050591c6929d84ce26f7c632d9093b3c5c7d5b8ad",
+   "bytes": 7582
+  },
+  "assets/scene1/sprites/relic_crystal_3.png": {
+   "sha256": "b9265bffd18113ae29e0426052317874842e84cf293f3e2ef7989a3d7dbedf13",
+   "bytes": 8204
+  },
+  "assets/scene2/01_bg_sky_far_mid.png": {
+   "sha256": "c2a43b2eca4561d9a4197a63a7486c1bd5bf7ed7572e16f66f1dfbf7af3db570",
+   "bytes": 3319111
+  },
+  "assets/scene2/02_terrain.png": {
+   "sha256": "f19c3399b2cc32e1e398e134bba0e172d8ef06671d24965b76223beea700d469",
+   "bytes": 1977754
+  },
+  "assets/scene2/03_foreground_vines.png": {
+   "sha256": "ea655a740716d645ec6689472a6a3ee48f6ba330df716b2bf7f7ca8894bb3ae7",
+   "bytes": 160393
+  },
+  "assets/scene3/01_bg_sky_far_mid.png": {
+   "sha256": "ff252ac6f1ca79c06ffbeec2caef98760a43306cb0c9f68b193d866ca166c67a",
+   "bytes": 3015936
+  },
+  "assets/scene3/02_terrain.png": {
+   "sha256": "e63742cf391157d012318f25c268a4dec4135c9196a2528c7fba2390e8c5d1ee",
+   "bytes": 2396909
+  },
+  "assets/scene3/03_foreground_tree.png": {
+   "sha256": "b7c2e3fac065e7eb76b53ea88ad1d475a9f1eb7a47c57781067c0f336c7398f7",
+   "bytes": 354701
+  },
+  "assets/seams/seam1_occluder.png": {
+   "sha256": "9d34933313b59a401b3fe21ca601fd92ab489e4bd3b6dafe10eb06bfadf34d2f",
+   "bytes": 214416
+  },
+  "assets/seams/seam1_riser.png": {
+   "sha256": "797a48a163c247579958f1de77b29c6dbbf067887dec296a4fbcdbee0eda58c7",
+   "bytes": 929
+  },
+  "assets/seams/seam2_occluder.png": {
+   "sha256": "5a6233e86ec7fcdce5901b0f042848dd63d61d541f4ebe4e6f61a536f57f6346",
+   "bytes": 203320
+  },
+  "assets/seams/seam2_riser.png": {
+   "sha256": "45a9446e9de002cae51bc6f97d259cc777aa07220609ba8b06609b5941c09d53",
+   "bytes": 1941
+  },
+  "index.html": {
+   "sha256": "1c46207aaca3a26365ec5d9e21b2492c50037cb4f8c4c6d8100538cb8cd43d59",
+   "bytes": 4920
+  },
+  "levels/relic-zero-world.level.json": {
+   "sha256": "0c24138014233a180aee3601210b27a2ed23a92487dbf64b3b622cdedb44b16b",
+   "bytes": 27363
+  },
+  "levels/relic-zero.level.json": {
+   "sha256": "7204853bda15184b130304e10597153502f7524e1707d803377a71ccd46dbd35",
+   "bytes": 10159
+  },
+  "src/audio/sfx.js": {
+   "sha256": "1694dc54dac78609e50d9232bfa79ac52255a81b00e0082d2c8692ee8a93a7ee",
+   "bytes": 14874
+  },
+  "src/buildflags.js": {
+   "sha256": "94873e6edf76fca671b278acfa6be461dc4cd9ff1645f73be924b41fc4863e48",
+   "bytes": 89
+  },
+  "src/core/input.js": {
+   "sha256": "cd641fa91bd1f042ce660f53315ce9dc705de25ab24f91f0565d63b8b782231b",
+   "bytes": 3131
+  },
+  "src/core/loop.js": {
+   "sha256": "8c42ebee3fb36500a1b94e72574e6dce76334b7dee6b4e7f5353e641b5a4e975",
+   "bytes": 1179
+  },
+  "src/core/rng.js": {
+   "sha256": "0d9cc1053203a2341eabbc38a241f3ba058e9df05899d1e0301176c62e0c0bef",
+   "bytes": 385
+  },
+  "src/game/level.js": {
+   "sha256": "acf74f61d8afd84a9e4f721a768dc93b23f01cb6cefe777b990f760de73cf0f8",
+   "bytes": 2198
+  },
+  "src/game/physics.js": {
+   "sha256": "5abb05ace4141d07f47838891f32a828ef7dc4069025101616f8ba94c6441fbc",
+   "bytes": 3479
+  },
+  "src/game/sim.js": {
+   "sha256": "5003efb9cc1db44b74d11f19e250b852942b7a4a82029c314bc105c34c3c955e",
+   "bytes": 21485
+  },
+  "src/main.js": {
+   "sha256": "5f07d468e9e8cb3e88fe13946d65296578f6b8c67283fc9f396b40cb54dc88c1",
+   "bytes": 5874
+  },
+  "src/render/anim.js": {
+   "sha256": "377e17e4bfbc0ce7ebde606e3e80529968868b4aa71b9d2f4841e79b8e4f03e1",
+   "bytes": 11328
+  },
+  "src/render/assets.js": {
+   "sha256": "edccd01b55d72f8defea35930015b2bfab502af801e0d896ba840c027ff177f3",
+   "bytes": 966
+  },
+  "src/render/renderer.js": {
+   "sha256": "83a74e4ba73e95fcc1b5f94745d2daae2df44267ce5964b391251cfc9b10a136",
+   "bytes": 29709
+  },
+  "src/ui/ui.js": {
+   "sha256": "f7cff3b3d185d14eb64c9b646717c42ae36ccfe94b7a6336e08b470b5e40f988",
+   "bytes": 7052
+  },
+  "styles.css": {
+   "sha256": "1680c38110c532397fa8adb40543eab4f584d3e7ec21378695834eb2f4a31e95",
+   "bytes": 6802
+  }
+ }
+}

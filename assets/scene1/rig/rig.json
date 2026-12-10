@@ -1,0 +1,336 @@
+{
+  "run_id": "C01_rig_explorer_v1_r1024_s42",
+  "prompt": "examples/relic-zero/scene1/prompts/rig_explorer_v1.txt",
+  "crop": "crop_player",
+  "crop_rect_source_px": [
+    332,
+    742,
+    728,
+    1232
+  ],
+  "back_to_front": [
+    "leg_back",
+    "pelvis",
+    "torso",
+    "head",
+    "scarf",
+    "arm_front",
+    "backpack",
+    "leg_front"
+  ],
+  "parts": {
+    "backpack": {
+      "file": "rig/backpack.png",
+      "sha256": "373fb92a8478bb5ee1a59cb0b3b20bee923dd88819c31b9e30adcf11f3068bfb",
+      "size_px": [
+        95,
+        112
+      ],
+      "placement_source_px": [
+        492,
+        906
+      ],
+      "raw_file": "examples/relic-zero/scene1/raw/C01_rig_explorer_v1_r1024_s42/layer_01.png",
+      "raw_sha256": "f2a8a4df818004de389fdb7394ceb4e4d62541e1d66cf841cbfdeedd34587d78",
+      "transforms": [
+        "alpha_floor<4 (23289 px)",
+        {
+          "native_size_px": [
+            931,
+            1152
+          ],
+          "scaled_to_px": [
+            396,
+            490
+          ],
+          "scale_x": 0.4253490870032223,
+          "scale_y": 0.4253472222222222,
+          "offset_source_px": [
+            332,
+            742
+          ],
+          "resample": "lanczos"
+        },
+        "trim alpha bbox +2px"
+      ]
+    },
+    "arm_front": {
+      "file": "rig/arm_front.png",
+      "sha256": "ce97bfb44df4bcac2d63447f7ef67d7db7e3981ebc7414926caf60fbe7d4c3db",
+      "size_px": [
+        81,
+        140
+      ],
+      "placement_source_px": [
+        583,
+        916
+      ],
+      "raw_file": "examples/relic-zero/scene1/raw/C01_rig_explorer_v1_r1024_s42/layer_02.png",
+      "raw_sha256": "39350e5ac6892412094bc30ad5dca10da54c52d71e0953e703c6dd95d7f6143b",
+      "transforms": [
+        "alpha_floor<4 (18404 px)",
+        {
+          "native_size_px": [
+            931,
+            1152
+          ],
+          "scaled_to_px": [
+            396,
+            490
+          ],
+          "scale_x": 0.4253490870032223,
+          "scale_y": 0.4253472222222222,
+          "offset_source_px": [
+            332,
+            742
+          ],
+          "resample": "lanczos"
+        },
+        "trim alpha bbox +2px"
+      ]
+    },
+    "scarf": {
+      "file": "rig/scarf.png",
+      "sha256": "10bec4e4928809fa0b30a7770453f6021ffa4081ce6cd431079ee983c9229d92",
+      "size_px": [
+        238,
+        165
+      ],
+      "placement_source_px": [
+        392,
+        887
+      ],
+      "raw_file": "examples/relic-zero/scene1/raw/C01_rig_explorer_v1_r1024_s42/layer_03.png",
+      "raw_sha256": "023832cf23401fe4adcd6426c50882b7afb8bfb40b45efbc7061871e562b0014",
+      "transforms": [
+        "alpha_floor<4 (28997 px)",
+        {
+          "native_size_px": [
+            931,
+            1152
+          ],
+          "scaled_to_px": [
+            396,
+            490
+          ],
+          "scale_x": 0.4253490870032223,
+          "scale_y": 0.4253472222222222,
+          "offset_source_px": [
+            332,
+            742
+          ],
+          "resample": "lanczos"
+        },
+        "trim alpha bbox +2px"
+      ]
+    },
+    "head": {
+      "file": "rig/head.png",
+      "sha256": "1e29ed0e475ab717f9cb951c280dffe34b87ddcf87ab1c5b3fa15176e47e238f",
+      "size_px": [
+        119,
+        99
+      ],
+      "placement_source_px": [
+        522,
+        820
+      ],
+      "raw_file": "examples/relic-zero/scene1/raw/C01_rig_explorer_v1_r1024_s42/layer_04.png",
+      "raw_sha256": "e5425f886e759f942a8c2b164a1b87370e763fc4a195799c6b97924356a9ace5",
+      "transforms": [
+        "alpha_floor<4 (17870 px)",
+        {
+          "native_size_px": [
+            931,
+            1152
+          ],
+          "scaled_to_px": [
+            396,
+            490
+          ],
+          "scale_x": 0.4253490870032223,
+          "scale_y": 0.4253472222222222,
+          "offset_source_px": [
+            332,
+            742
+          ],
+          "resample": "lanczos"
+        },
+        "trim alpha bbox +2px"
+      ]
+    },
+    "torso": {
+      "file": "rig/torso.png",
+      "sha256": "928fe5ea95e9347c40f78ea0213839b49024ce5f95ad0b5a3fc54f1712c55a99",
+      "size_px": [
+        132,
+        158
+      ],
+      "placement_source_px": [
+        497,
+        891
+      ],
+      "raw_file": "examples/relic-zero/scene1/raw/C01_rig_explorer_v1_r1024_s42/layer_05.png",
+      "raw_sha256": "4326279b2744f2543328b67697dfb4f5c9d32c87cf85444800eb0516a39628df",
+      "transforms": [
+        "alpha_floor<4 (20149 px)",
+        {
+          "native_size_px": [
+            931,
+            1152
+          ],
+          "scaled_to_px": [
+            396,
+            490
+          ],
+          "scale_x": 0.4253490870032223,
+          "scale_y": 0.4253472222222222,
+          "offset_source_px": [
+            332,
+            742
+          ],
+          "resample": "lanczos"
+        },
+        "trim alpha bbox +2px"
+      ]
+    },
+    "legs": {
+      "file": "rig/legs.png",
+      "sha256": "c193e4095d151cb3daa6d5349632e80d4d021d7666404c73e2c0ddb4622192d7",
+      "size_px": [
+        163,
+        154
+      ],
+      "placement_source_px": [
+        494,
+        1002
+      ],
+      "raw_file": "examples/relic-zero/scene1/raw/C01_rig_explorer_v1_r1024_s42/layer_06.png",
+      "raw_sha256": "8f9ad6c7d0bb605af742becde8942af314b36646baa0e9c1a84690482b7a0465",
+      "transforms": [
+        "alpha_floor<4 (27119 px)",
+        {
+          "native_size_px": [
+            931,
+            1152
+          ],
+          "scaled_to_px": [
+            396,
+            490
+          ],
+          "scale_x": 0.4253490870032223,
+          "scale_y": 0.4253472222222222,
+          "offset_source_px": [
+            332,
+            742
+          ],
+          "resample": "lanczos"
+        },
+        "trim alpha bbox +2px"
+      ]
+    },
+    "leg_front": {
+      "file": "rig/leg_front.png",
+      "sha256": "ad515ebb454768babce16b3b0bb963ccab8553e52ab46536165f286d7b547d5f",
+      "size_px": [
+        163,
+        154
+      ],
+      "placement_source_px": [
+        494,
+        1002
+      ],
+      "pivot_local_px": [
+        115.39,
+        61
+      ],
+      "split_column_local_px": 82,
+      "split_row_local_px": 61,
+      "derived_from": "assets/scene1/rig/legs.png via tools/rig.py",
+      "note": "right/near leg; hinged at its own hip (rows >= split_row-3)"
+    },
+    "leg_back": {
+      "file": "rig/leg_back.png",
+      "sha256": "555d26d4b571f2c5adaf36a9f74bbb5328c802a51ef5eb06cb3c5aa226447e13",
+      "size_px": [
+        163,
+        154
+      ],
+      "placement_source_px": [
+        494,
+        1002
+      ],
+      "pivot_local_px": [
+        51.58,
+        61
+      ],
+      "split_column_local_px": 82,
+      "split_row_local_px": 61,
+      "derived_from": "assets/scene1/rig/legs.png via tools/rig.py",
+      "note": "left/far leg, darkened ~12%; hinged at its own hip (rows >= split_row-3)"
+    },
+    "pelvis": {
+      "file": "rig/pelvis.png",
+      "sha256": "d1e6ec1fc0b8c369a2746fdb176b4d256c75c7765a14470720e42f85bffdee91",
+      "size_px": [
+        163,
+        154
+      ],
+      "placement_source_px": [
+        494,
+        1002
+      ],
+      "pivot_local_px": [
+        82,
+        8
+      ],
+      "split_column_local_px": 82,
+      "split_row_local_px": 61,
+      "derived_from": "assets/scene1/rig/legs.png via tools/rig.py",
+      "note": "static both-hip band (legs.png rows < split_row+3); never rotated; pivot = waist centre"
+    }
+  },
+  "joints_source_px": {
+    "neck": [
+      582,
+      913
+    ],
+    "shoulder": [
+      624,
+      926
+    ],
+    "hip": [
+      576,
+      1010
+    ],
+    "scarf_knot": [
+      608,
+      905
+    ],
+    "pack_strap": [
+      540,
+      912
+    ]
+  },
+  "joint_method": "proposed from part alpha bboxes (head bottom-centre, arm top, legs top, scarf right end, pack top) and checked visually in rig_qa.png",
+  "player_sprite_placement_source_px": [
+    394,
+    821
+  ],
+  "player_pivot_local_px": [
+    182,
+    330
+  ],
+  "qa": {
+    "rig_vs_source_rgb_mae_in_sprite_footprint": 3.555,
+    "whole_sprite_vs_source_rgb_mae_same_mask": 2.889,
+    "alpha_iou_rig_vs_sprite_ge128": 0.9958,
+    "alpha_mae_rig_vs_sprite": 0.0037,
+    "mask": "registered whole-body sprite alpha >= 128"
+  },
+  "hidden_region_inferred": "Parts include model-inferred pixels where other parts overlapped in the source (e.g. torso behind backpack/arm). Not ground truth.",
+  "stride": {
+    "note": "pelvis is static. leg_back/leg_front replace the rigid 'legs' part when present; each rotates about its own pivot_local_px (its hip). 'legs' is kept as the fallback when split assets are missing.",
+    "amplitude_deg": 18
+  }
+}

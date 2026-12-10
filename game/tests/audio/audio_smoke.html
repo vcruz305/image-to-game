@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AUDIO_SMOKE pending</title>
+</head>
+<body>
+<pre id="result">pending</pre>
+<script type="module">
+// Smoke test for src/audio/sfx.js. Writes JSON to document.title and <pre id="result">.
+const out = { page: 'audio_smoke', ok: false, errors: [], checks: {}, notes: {} };
+const errors = out.errors;
+const fail = (where, e) => errors.push(where + ': ' + ((e && (e.stack || e.message)) || String(e)));
+window.addEventListener('error', (e) => fail('window.error', e.error || e.message));
+window.addEventListener('unhandledrejection', (e) => fail('unhandledrejection', e.reason));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const TYPES = ['start', 'jump', 'land', 'collect', 'unlock', 'damage', 'stomp', 'win', 'lose', 'restart', 'pause', 'resume'];
+
+function finish() {
+  out.ok = errors.length === 0 && Object.values(out.checks).length > 0 && Object.values(out.checks).every((v) => v === true);
+  document.title = 'AUDIO_SMOKE ' + JSON.stringify(out);
+  document.getElementById('result').textContent = JSON.stringify(out, null, 2);
+}
+
+async function run() {
+  const mod = await import('../../src/audio/sfx.js');
+  out.checks.exportIsFunction = typeof mod.createAudio === 'function';
+  const hasCtor = !!(window.AudioContext || window.webkitAudioContext);
+  out.checks.webAudioPresent = hasCtor;
+
+  const a = mod.createAudio();
+  out.checks.apiShape = ['unlock', 'play', 'setMuted', 'isMuted', 'ambient'].every((k) => typeof a[k] === 'function');
+  out.notes.initialStats = a.stats();
+
+  // unlock from a (headless, flag-permitted) gesture; must be safe to call repeatedly
+  const u1 = await a.unlock();
+  const u2 = await a.unlock();
+  const u3 = await a.unlock();
+  out.notes.unlockResults = [u1, u2, u3];
+  out.checks.unlockRunning = u1 === true && u2 === true && u3 === true;
+  out.checks.stateRunning = a.stats().state === 'running';
+
+  // play every type once, spaced so each is admitted
+  const beforeEach = a.stats().admitted;
+  for (const t of TYPES) {
+    try { a.play(t, { x: 0, y: 0, id: 'smoke' }); } catch (e) { fail('play ' + t, e); }
+    await sleep(120);
+  }
+  out.checks.allTypesAdmitted = a.stats().admitted - beforeEach === TYPES.length;
+  // unknown types must be ignored silently
+  const beforeUnknown = a.stats().admitted;
+  try { a.play('nope'); a.play(undefined); a.play(42); a.play('constructor'); } catch (e) { fail('play unknown', e); }
+  out.checks.unknownIgnored = a.stats().admitted === beforeUnknown;
+
+  // 200 rapid sounds across all types, then a 200-call burst of a single type
+  const beforeRapid = a.stats();
+  try {
+    for (let i = 0; i < 200; i++) a.play(TYPES[i % TYPES.length], { id: i });
+  } catch (e) { fail('rapid mixed', e); }
+  const afterRapid = a.stats();
+  out.notes.rapidMixed = { admittedDelta: afterRapid.admitted - beforeRapid.admitted, droppedDelta: afterRapid.dropped - beforeRapid.dropped, liveVoices: afterRapid.liveVoices };
+  out.checks.rapidMixedAccounted = (afterRapid.admitted - beforeRapid.admitted) + (afterRapid.dropped - beforeRapid.dropped) === 200;
+  out.checks.rapidMixedRateLimited = afterRapid.admitted - beforeRapid.admitted <= TYPES.length * 6 && afterRapid.dropped - beforeRapid.dropped > 0;
+  try {
+    for (let i = 0; i < 200; i++) a.play('collect', { id: i });
+  } catch (e) { fail('rapid single', e); }
+  const afterSingle = a.stats();
+  out.notes.rapidSingleType = { admittedDelta: afterSingle.admitted - afterRapid.admitted, liveVoices: afterSingle.liveVoices };
+  out.checks.singleTypeCapped = afterSingle.admitted - afterRapid.admitted <= 6;
+
+  // wait for voices to drain (each sound < 1.2 s); no nodes may be left behind
+  let waited = 0;
+  while (a.stats().liveVoices > 0 && waited < 4000) { await sleep(100); waited += 100; }
+  out.notes.drainWaitMs = waited;
+  out.checks.voicesDrained = a.stats().liveVoices === 0;
+
+  // mute: ramps master to 0, play() does nothing while muted
+  a.setMuted(true);
+  out.checks.isMutedTrue = a.isMuted() === true;
+  const beforeMute = a.stats().admitted;
+  for (let i = 0; i < 3; i++) a.play('collect');
+  a.play('win');
+  out.checks.mutedPlayIgnored = a.stats().admitted === beforeMute;
+  await sleep(100);
+  // Informational only: setTargetAtTime ramps on the audio clock, which does not advance in this headless env.
+  out.notes.masterGainAfterMuteReadback = a.stats().masterGain;
+  out.notes.audioClockAdvancedSeconds = a.stats().time;
+  a.setMuted(false);
+  out.checks.isMutedFalse = a.isMuted() === false;
+  a.play('jump');
+  out.checks.unmutedPlayWorks = a.stats().admitted === beforeMute + 1;
+  await sleep(200);
+
+  // ambient on/off
+  a.ambient(true);
+  await sleep(300);
+  out.checks.ambientOn = a.stats().ambient === true;
+  a.ambient(false);
+  await sleep(100);
+  out.checks.ambientOff = a.stats().ambient === false;
+  // ambient + mute interaction: muting stops the loop; unmuting restores it
+  a.ambient(true);
+  await sleep(100);
+  a.setMuted(true);
+  out.checks.ambientStopsOnMute = a.stats().ambient === false;
+  a.setMuted(false);
+  await sleep(100);
+  out.checks.ambientResumesOnUnmute = a.stats().ambient === true;
+  a.ambient(false);
+  await sleep(500);
+  out.checks.ambientFinallyOff = a.stats().ambient === false;
+
+  out.checks.masterGainWithinLimit = a.stats().masterGain <= 0.5;
+  out.checks.noErrorsCounted = a.stats().errors === 0;
+  out.notes.finalStats = a.stats();
+  out.notes.userAgent = navigator.userAgent;
+}
+
+run().catch((e) => fail('run', e)).finally(finish);
+</script>
+</body>
+</html>

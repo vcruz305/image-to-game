@@ -1,0 +1,71 @@
+<template>
+  <style>
+
+  #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .t { z-index: 10; position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.01em;
+       color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; text-transform: uppercase; }
+  .t.sc { text-transform: none; }
+  .t80 { font-size: 80px; }
+  .w { display: inline-block; }
+  .acc { color: #F2A93B; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .cap { z-index: 10; position: absolute; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; }
+
+
+  #s2-freeze { z-index: 1; }
+  #s2-pull { position: absolute; left: 0; top: 0; width: 3200px; height: 1440px; transform-origin: 0 0; z-index: 1; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+
+    <img id="s2-freeze" class="clip full" src="assets/bake/freeze.png" data-start="0" data-duration="3.2" data-track-index="0" />
+    <img id="s2-pull" class="clip" src="assets/bake/pull.png" data-start="0.1" data-duration="3.1" data-track-index="1" />
+    <div id="s2-line1" class="clip t" data-start="0" data-duration="2.95" style="left:96px; top:160px;">THIS WHOLE <span class="acc">GAME</span></div>
+    <div id="s2-line2" class="clip t" data-start="1.1" data-duration="2.1" style="left:96px; top:270px;">WAS ONE <span class="acc">IMAGE.</span></div>
+    <div id="s2-cap" class="clip cap" data-start="1.6" data-duration="1.35" style="left:96px; top:966px; font-size:40px;">Ming Image 0.2 Design · one 2560 x 1440 picture</div>
+
+  </div>
+  <script>
+
+  const tl = gsap.timeline({ paused: true });
+  const INK = '#FFF6E8', DARK = '#1A120C', AMB = '#F2A93B', GREY = '#8A8A8A';
+  function build(id, parts) {
+    const el = document.getElementById(id);
+    el.innerHTML = parts.map(p => '<span class="w ' + (p[1] || '') + '">' + p[0] + '</span>').join(' ');
+    return Array.from(el.querySelectorAll('.w'));
+  }
+  // E1 per word: blur 6->0 + opacity 0->1, 0.13 s, 0.067 s apart, no translate
+  function E1(ws, t, s) { tl.fromTo(ws, { filter: 'blur(6px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.13, stagger: s || 0.067, ease: 'power2.out' }, t); }
+  // E2 whole line: blur 8->0 (+opacity) in 0.18 s
+  function E2(el, t) { tl.fromTo(el, { filter: 'blur(8px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.18, ease: 'power2.out' }, t); }
+  // E3 per word colour grey -> final colour, 0.08 s apart, no move
+  function E3(ws, t, to, s) { tl.fromTo(ws, { color: GREY }, { color: to, duration: 0.12, stagger: s || 0.08, ease: 'none' }, t); }
+  // exits: blur-out + fade 0.15 s, word by word 0.04 s apart
+  function XW(ws, t) { tl.to(ws, { filter: 'blur(8px)', opacity: 0, duration: 0.15, stagger: 0.04, ease: 'power3.in' }, t); }
+  function XE(el, t) { tl.to(el, { filter: 'blur(8px)', opacity: 0, duration: 0.15, ease: 'power3.in' }, t); }
+
+
+  const pull = document.getElementById('s2-pull');
+  const freeze = document.getElementById('s2-freeze');
+  // MATCH rectangle of the strip (x0=796, y0=223, 1920x1080) placed 1:1 on the frame
+  gsap.set(pull, { x: -796, y: -223, scale: 1, transformOrigin: '0 0' });
+  // 3.10-3.40 match dissolve: crossfade only
+  tl.fromTo(pull, { opacity: 0 }, { opacity: 1, duration: 0.30, ease: 'power2.inOut' }, 0.10);
+  tl.to(freeze, { opacity: 0, duration: 0.30, ease: 'power2.inOut' }, 0.10);
+  // 3.45-4.45 camera pulls back to image1 fitted to 1920x1080 (strip scale 0.75 at the origin)
+  tl.to(pull, { x: 0, y: 0, scale: 0.75, duration: 1.0, ease: 'power2.inOut' }, 0.45);
+  // line 1 is the S1 line, still landed; exits 5.95-6.15 film (local 2.95-3.15)
+  XW(build('s2-line1', [['THIS',''],['WHOLE',''],['GAME','acc']]), 2.95);
+  // 4.10 line 2 (E2), IMAGE amber
+  build('s2-line2', [['WAS',''],['ONE',''],['IMAGE.','acc']]);
+  E2(document.getElementById('s2-line2'), 1.10);
+  XE(document.getElementById('s2-line2'), 2.95);
+  // 4.60 caption: E3 per word grey -> ink
+  const cw = build('s2-cap', [['Ming',''],['Image',''],['0.2',''],['Design',''],['·',''],['one',''],['2560',''],['x',''],['1440',''],['picture','']]);
+  E3(cw, 1.60, INK, 0.08);
+  XW(cw, 2.95);
+
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

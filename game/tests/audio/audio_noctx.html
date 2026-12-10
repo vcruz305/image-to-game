@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AUDIO_NOCTX pending</title>
+</head>
+<body>
+<pre id="result">pending</pre>
+<script type="module">
+// No-AudioContext path: createAudio must return a silent no-op object without throwing.
+// Case A: both constructors deleted. Case B: constructor present but throws on construction.
+const out = { page: 'audio_noctx', ok: false, errors: [], checks: {}, notes: {} };
+const fail = (where, e) => out.errors.push(where + ': ' + ((e && (e.stack || e.message)) || String(e)));
+window.addEventListener('error', (e) => fail('window.error', e.error || e.message));
+window.addEventListener('unhandledrejection', (e) => fail('unhandledrejection', e.reason));
+
+function finish() {
+  out.ok = out.errors.length === 0 && Object.values(out.checks).length > 0 && Object.values(out.checks).every((v) => v === true);
+  document.title = 'AUDIO_NOCTX ' + JSON.stringify(out);
+  document.getElementById('result').textContent = JSON.stringify(out, null, 2);
+}
+
+async function exerciseNoop(label, a) {
+  const shape = ['unlock', 'play', 'setMuted', 'isMuted', 'ambient', 'stats'].every((k) => typeof a[k] === 'function');
+  out.checks[label + '.apiShape'] = shape;
+  let threw = false;
+  try {
+    const r = await a.unlock();
+    out.checks[label + '.unlockFalse'] = r === false;
+    a.play('jump'); a.play('win'); a.play('bogus');
+    a.setMuted(true);
+    out.checks[label + '.mutedTracked'] = a.isMuted() === true;
+    a.setMuted(false);
+    out.checks[label + '.unmutedTracked'] = a.isMuted() === false;
+    a.ambient(true); a.ambient(false);
+    out.checks[label + '.stateUnavailable'] = a.stats().state === 'unavailable';
+  } catch (e) { threw = true; fail(label, e); }
+  out.checks[label + '.noThrow'] = !threw;
+}
+
+async function run() {
+  const mod = await import('../../src/audio/sfx.js');
+
+  // Case A: no AudioContext at all
+  delete window.AudioContext;
+  delete window.webkitAudioContext;
+  out.notes.caseA_ctorsRemoved = typeof window.AudioContext === 'undefined' && typeof window.webkitAudioContext === 'undefined';
+  out.checks.caseA_ctorsRemoved = out.notes.caseA_ctorsRemoved;
+  let a;
+  try { a = mod.createAudio(); } catch (e) { fail('caseA createAudio', e); }
+  if (a) await exerciseNoop('caseA', a);
+
+  // Case B: constructor exists but throws
+  window.AudioContext = function ThrowingAudioContext() { throw new Error('simulated construction failure'); };
+  let b;
+  try { b = mod.createAudio(); } catch (e) { fail('caseB createAudio', e); }
+  if (b) await exerciseNoop('caseB', b);
+  out.notes.caseB_createAudioNoThrow = !!b;
+  out.checks.caseB_createAudioNoThrow = !!b;
+
+  // Case C: options object not provided
+  delete window.AudioContext;
+  let c;
+  try { c = mod.createAudio(undefined); } catch (e) { fail('caseC createAudio', e); }
+  if (c) await exerciseNoop('caseC', c);
+  out.checks.caseC_noArgs = !!c;
+
+  finish();
+}
+
+run().catch((e) => { fail('run', e); finish(); });
+</script>
+</body>
+</html>

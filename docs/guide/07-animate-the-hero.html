@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animate the hero: why the rig failed and what replaced it · Image to Game guide</title>
+<meta name="description" content="Why a rigid six-part rig could not give a real run cycle from a three-quarter back view, how side-view sprite sheets from Ming Design replaced it, keying, normalisation, the 26-frame atlas, and the known limits.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html" aria-current="page"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html" selected>07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 07</p>
+      <h1>Animate the hero: why the rig failed and what replaced it</h1>
+      <p class="lead">Why a rigid six-part rig could not give a real run cycle from a three-quarter back view, how side-view sprite sheets from Ming Design replaced it, keying, normalisation, the 26-frame atlas, and the known limits.</p>
+      <figure class="fig"><img src="../media/07-hero-sheet.webp" alt="The packed hero sprite atlas: 26 side-view frames in 8 columns, showing run, idle, jump, fall, land, hurt and win poses on a transparent background." width="2608" height="1376" loading="lazy" decoding="async"></figure>
+      <p>The hero is the picture&#39;s most visible object, and he is the hardest thing to animate. The layer model gives you one still explorer. Animating him means you need him in several poses, each drawn the same way, with the feet on the same line.</p>
+<p>We tried two approaches. The first, a rig cut from the picture, gave us motion but no running. The second, side-view sprite sheets from the design model, gave us frames. This chapter explains both, and why the second one is the one that shipped.</p>
+<h2 id="the-first-try-a-rig-from-the-picture">The first try: a rig from the picture</h2>
+<p>Scene 1&#39;s explorer was a three-quarter view from behind, with his scarf trailing. We cut him into six parts from a 396 x 490 crop (<code>python -m tools rig --help</code> lists the split): backpack, front arm, scarf, head, torso and legs. The parts recomposed to the whole sprite with an alpha IoU of 0.9958 and an RGB mean error of 3.56, against 2.89 for the whole sprite on the same mask. So the cut was good.</p>
+<p>The rig could move the arm about the shoulder, swing the scarf about its knot, tilt the head a little and bob the backpack. It could not make a stride. The legs were one rigid part, so the run was a bob, a tilt and an arm swing, not a leg cycle. The rig also had a limit that the cut itself caused: the torso behind the backpack and arm was partly invented by the model, so pose changes exposed guessed pixels.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> A rigid rig cut from a three-quarter back view cannot give a leg cycle, so the run reads as a bob and a tilt. When the arm was raised far, as in the win pose, a 5 to 8 px wedge of background opened at the shoulder. Clip-boundary pops of 0.2 to 0.35 radians were softened by smoothing the pose at render time, not removed.</p>
+</blockquote>
+<h2 id="the-second-try-side-view-sprite-sheets">The second try: side-view sprite sheets</h2>
+<p>The fix was to ask the design model for what we needed: the same character, in side view, in each frame of each animation. One sheet per animation, one character per cell, a flat background we could key out.</p>
+<p>The shared character block was the same in every sheet. It named the character&#39;s outfit, the palette, and the view:</p>
+<pre><code class="language-text">the same young male explorer character in every frame: messy brown hair, ... a long flowing RED scarf
+trailing behind him, ... a small compact teal backpack ... SIDE VIEW, the character faces RIGHT,
+full body from head to boots, the face in profile clearly visible, not from behind, not three-quarter view.
+sprite sheet, all frames the same size, evenly spaced with equal gaps, the feet on the same ground line
+in every frame ... flat solid magenta #FF00FF background.
+</code></pre>
+<p>Each animation then added its own frame list. The run sheet asked for eight frames: heel strike, down, passing and push-off for each leg, with the arms opposite the legs. Generate each sheet at its own size: the run sheet at 2048 x 1024 (two rows of four), the idle sheet at 2048 x 512, and the others to match. Use 12 steps and CFG 1.0. Each 2048 px sheet took 23 to 25 s on the server.</p>
+<pre><code class="language-bash">mkdir -p work/hero/sheets
+# 1. the job list: one job per sheet, with the prompts and sizes from build_jobs.py
+python3 examples/relic-zero/hero/prompts/build_jobs.py magenta work/hero/jobs.json 11 12 13
+# 2. the prompt of one job (run8, seed 12), written to a file, and its size
+python3 -c &quot;import json; j=json.load(open(&#39;work/hero/jobs.json&#39;)); x=next(x for x in j if x[&#39;name&#39;]==&#39;run8_magenta&#39; and x[&#39;seed&#39;]==12); open(&#39;work/hero/run8_s12.txt&#39;,&#39;w&#39;).write(x[&#39;prompt&#39;]); print(x[&#39;size&#39;])&quot;
+# 3. send it to the design bridge (the run8 sheet is 2048x1024)
+python3 -m tools generate --url http://localhost:8092 \
+  --prompt-file work/hero/run8_s12.txt \
+  --size 2048x1024 --seed 12 \
+  --out work/hero/sheets/run8_magenta_s12.png --meta work/hero/gen_meta.jsonl
+</code></pre>
+<p><code>build_jobs.py</code> writes one job per sheet (<code>idle4</code>, <code>run8</code>, <code>run8r</code>, <code>jump4</code>, <code>fall3</code>, <code>land3</code>, <code>hurt3</code>, <code>win4</code>) at the size each sheet needs. The fall and win sheets were regenerated with <code>examples/relic-zero/hero/prompts/build_redo.py OUT.json</code>, which adds a strict side-profile block to the prompt.</p>
+<p>The fall and win sheets were regenerated with <code>examples/relic-zero/hero/prompts/build_redo.py</code>, which adds a strict side-profile block to the prompt.</p>
+<p>Generate more candidates than you need. We made 27 sheets and kept one per animation. A sheet was rejected when any cell showed the back or a front view, which happened often.</p>
+<table>
+<thead>
+<tr>
+<th>Animation</th>
+<th align="right">Cells</th>
+<th align="right">Kept seed</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>run</td>
+<td align="right">8 (2 x 4)</td>
+<td align="right">12</td>
+<td>Face visible in all eight cells.</td>
+</tr>
+<tr>
+<td>idle</td>
+<td align="right">4</td>
+<td align="right">12</td>
+<td>One back-view cell in another seed was rejected.</td>
+</tr>
+<tr>
+<td>jump</td>
+<td align="right">4</td>
+<td align="right">11</td>
+<td>Clear leap in side view.</td>
+</tr>
+<tr>
+<td>land</td>
+<td align="right">3</td>
+<td align="right">12</td>
+<td>One back-view cell in another seed was rejected.</td>
+</tr>
+<tr>
+<td>hurt</td>
+<td align="right">3</td>
+<td align="right">11</td>
+<td>Clear recoil.</td>
+</tr>
+<tr>
+<td>fall</td>
+<td align="right">3 (2 kept)</td>
+<td align="right">11</td>
+<td>Cell 3 was a back view in every fall sheet, so only cells 1 and 2 are used.</td>
+</tr>
+<tr>
+<td>win</td>
+<td align="right">4</td>
+<td align="right">24</td>
+<td>Frame 3 holds the scarf over the head.</td>
+</tr>
+</tbody></table>
+<h2 id="keying-and-normalising">Keying and normalising</h2>
+<p>A sheet is only useful once the background is gone and each figure sits on the same line.</p>
+<ol>
+<li><strong>Key the magenta.</strong> Mark pixels in a colour class around #FF00FF (the generated background drifted to about (255, 20, 175)). Remove the mask pixels connected to the border, then clear enclosed background-class pixels. Reduce magenta spill on the edges. Set alpha below 4 to 0.</li>
+<li><strong>Split neighbours.</strong> A scarf or hand can touch the next cell&#39;s figure. Label connected components. Give each cell its largest component in its centre box, and split any shared component by nearest centroid.</li>
+<li><strong>Scale once.</strong> Take the median standing height of the idle frames (466 px in the source), and scale every frame by the same factor (0.7017), so the figure is 327 px tall. One scale for every frame is what keeps the size consistent.</li>
+<li><strong>Place the feet.</strong> On grounded frames, put each frame&#39;s lowest foot pixel on the baseline, because the design model drifted cell heights by up to 40 px. On airborne frames, share one ground line across the sheet, so the frames rise above the baseline.</li>
+<li><strong>Centre horizontally.</strong> Put the centre of each frame&#39;s bounding box on the canvas centre.</li>
+</ol>
+<p>Every frame lands on a 326 x 344 canvas with the feet at y 337. The pivot is the feet centre, (163, 337).</p>
+<p><code>atlas slice</code> does the keying and the normalising. The code is in <code>tools/atlas.py</code>: <code>key_cell</code> removes the magenta background, <code>cell_images</code> cuts the sheet&#39;s rows and columns, and <code>slice_sheets</code> writes each kept cell. It reads the spec in <code>examples/relic-zero/hero/config.json</code>, which names each sheet, its rows and columns, the cells to keep, mirrored cells and frame rates:</p>
+<pre><code class="language-bash">python3 -m tools atlas slice --config examples/relic-zero/hero/config.json --out work/hero/slices
+</code></pre>
+<p>It writes <code>work/hero/slices/frames/&lt;anim&gt;_&lt;NN&gt;.png</code>, each 326 x 344. On the shipped sheets it writes 26 frames.</p>
+<h2 id="pack-the-atlas">Pack the atlas</h2>
+<p>Pack the 26 frames into one atlas, 8 columns wide (four rows of 326 x 344 px). The atlas is 2608 x 1376 px. Record each frame&#39;s rectangle, the frame list for each animation, the frame rate and the pivot in <code>atlas.json</code>.</p>
+<p>The 26 frames break down as run 8, idle 4, jump 4, fall 2, land 3, hurt 2 and win 3.</p>
+<pre><code class="language-bash">python3 -m tools atlas pack --config examples/relic-zero/hero/config.json \
+  --frames work/hero/slices/frames --out assets/player
+</code></pre>
+<p>This writes <code>assets/player/atlas.png</code> and <code>atlas.json</code>. The frame size and the columns come from the config. The pivot, <code>(163, 337)</code>, is <code>PIVOT</code> in <code>tools/atlas.py</code>. Run on the shipped frames in <code>examples/relic-zero/hero/frames</code>, the command reproduces <code>assets/player/atlas.png</code> byte for byte. <code>atlas.json</code> matches except for its <code>source_fixes</code> value.</p>
+<p><img src="../media/07-hero-sheet.webp" alt="The packed hero atlas: 26 frames in 8 columns" width="2608" height="1376" loading="lazy" decoding="async"></p>
+<h2 id="play-the-cycle">Play the cycle</h2>
+<p>The engine draws one frame at a time from the atlas, mirrored when the hero faces left, with the mirror applied to the rotations too. The run cycle is driven by distance, not time. <code>atlasFrame</code> in <code>game/src/render/anim.js</code> picks the run frame from the distance travelled, with one 8-frame loop every 440 px (<code>RUN_CYCLE_PX</code>). At full run speed (640 px/s) that is about 11.6 frames per second. The run frame changes only while the hero moves.</p>
+<p>Keep the collision box fixed per character, and never take it from the frame.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>Fall has two frames.</strong> The third fall cell was a back view in every attempt.</li>
+<li><strong>Grounded frames lose the body bob.</strong> Snapping each frame to the baseline removes the design model&#39;s small bob, so the flight phase of the run reads weaker than the sheet.</li>
+<li><strong>Jump frame 1 is a standing pose.</strong> It is a crouch start, not a deep crouch.</li>
+<li><strong>Win frame 3 hides the face.</strong> The scarf over the head covers part of it.</li>
+<li><strong>The art is not on a pixel grid.</strong> Scaling by 0.70 gives uneven pixels, and the palette is not enforced. &quot;Crisp 16-bit&quot; is an approximation. A later pass could snap to a grid and quantise the palette.</li>
+</ul>
+<blockquote>
+<p><strong>What can go wrong.</strong> The design model drew each cell at a different height. Within one sheet, the figures drifted by up to 40 px, and a hero placed by his bounding box would bob against the floor. Snapping each grounded frame&#39;s own foot to the baseline fixed it. Do not judge a sheet by one frame: play the loop at speed, then check the feet line in every frame against a guide drawn across the atlas.</p>
+</blockquote>
+<p>Next: the level grows past one picture, in chapter 08.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="06-the-engine.html"><span>Previous</span>The engine: loop, physics, parallax, enemies and tests</a>
+    <a class="pn next" href="08-grow-the-world.html"><span>Next</span>Grow the world: more scenes, seams and a 7680 px level</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

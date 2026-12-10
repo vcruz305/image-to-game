@@ -1,0 +1,17 @@
+{"method": "Moss-cap edge search (refine_terrain.py) seeded from 1:1 grid crops of rows 1000-1300 and a 3.2x grid view; stair tops that the moss search cannot lock are listed as visual estimates (+-10 px) in terrain.json notes.",
+ "surfaces": [
+  {"id":"G1","x0":0,"x1":1270,"y_approx":1184,"kind":"ground"},
+  {"id":"G2","x0":1290,"x1":2559,"y_approx":1184,"kind":"ground"},
+  {"id":"F1","x0":1328,"x1":1776,"y_approx":500,"kind":"platform"},
+  {"id":"F2","x0":1082,"x1":1360,"y_approx":778,"kind":"platform"},
+  {"id":"S_a","x0":370,"x1":470,"y_approx":1140,"kind":"platform"},
+  {"id":"S_b","x0":505,"x1":630,"y_approx":1100,"kind":"platform"},
+  {"id":"S_c","x0":840,"x1":1080,"y_approx":1140,"kind":"platform"},
+  {"id":"S_d","x0":1055,"x1":1190,"y_approx":1088,"kind":"platform"},
+  {"id":"S_e","x0":1190,"x1":1280,"y_approx":1010,"kind":"platform"},
+  {"id":"S_f","x0":1740,"x1":1830,"y_approx":1062,"kind":"platform"},
+  {"id":"S_g","x0":1850,"x1":1950,"y_approx":1062,"kind":"platform"},
+  {"id":"S_h","x0":1980,"x1":2100,"y_approx":1078,"kind":"platform"},
+  {"id":"S_i","x0":2200,"x1":2330,"y_approx":1080,"kind":"platform"}
+ ],
+ "ground_band": [1150, 1220], "pit_probe_y": 1200}

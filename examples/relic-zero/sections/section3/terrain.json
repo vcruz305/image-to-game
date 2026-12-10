@@ -1,0 +1,687 @@
+{
+ "method": "Edge rows measured from source.png pixels (not layer alpha). Stone/moss top = first row where luminance>=100 that sits below >=1 row of dark outline (<50) within 8 px, i.e. the lit face top under the black block outline. Per surface: every 2nd column in [x0+6,x1-6] scanned in a +-12 px window (platforms +-22, ground +-6); y_top = median; spread_px = p95-p5 of hits (a surface is flat when spread<=6). Outline-top (black rim) sits ~8 px above the face top on stairs/platforms; the face top is the visible walkable edge. Reachability: jump up <=300 px rise and <=420 px horizontal edge gap, checked independently (a combined arc was not modelled, so the limits are not simultaneous). Falls are free. Ground top 1193 (old 1174).",
+ "canvas": [
+  2560,
+  1440
+ ],
+ "ground_y": 1193,
+ "door": {
+  "id": "door",
+  "x0": 2194,
+  "x1": 2452,
+  "threshold_y": 1079,
+  "note": "Purple door x-extent from source colour. Threshold = DA top (player stands on DA at x 2194-2452). Door top ~590 is a visual estimate."
+ },
+ "walkable_surfaces": [
+  {
+   "id": "T0",
+   "kind": "stair",
+   "x0": 847,
+   "x1": 1045,
+   "y_top": 1145,
+   "spread_px": 1,
+   "columns_hit": "92/94",
+   "note": "bottom-left tread"
+  },
+  {
+   "id": "T1",
+   "kind": "stair",
+   "x0": 1060,
+   "x1": 1183,
+   "y_top": 1089,
+   "spread_px": 0,
+   "columns_hit": "56/56",
+   "note": ""
+  },
+  {
+   "id": "T2",
+   "kind": "stair",
+   "x0": 1197,
+   "x1": 1311,
+   "y_top": 1014,
+   "spread_px": 1,
+   "columns_hit": "52/52",
+   "note": ""
+  },
+  {
+   "id": "T3",
+   "kind": "stair",
+   "x0": 1322,
+   "x1": 1430,
+   "y_top": 946,
+   "spread_px": 1,
+   "columns_hit": "43/49",
+   "note": ""
+  },
+  {
+   "id": "T4",
+   "kind": "stair",
+   "x0": 1442,
+   "x1": 1545,
+   "y_top": 872,
+   "spread_px": 1,
+   "columns_hit": "46/46",
+   "note": ""
+  },
+  {
+   "id": "T5",
+   "kind": "stair",
+   "x0": 1556,
+   "x1": 1697,
+   "y_top": 798,
+   "spread_px": 1,
+   "columns_hit": "65/65",
+   "note": ""
+  },
+  {
+   "id": "T6",
+   "kind": "stair",
+   "x0": 1710,
+   "x1": 1788,
+   "y_top": 696,
+   "spread_px": 2,
+   "columns_hit": "32/34",
+   "note": ""
+  },
+  {
+   "id": "T7",
+   "kind": "stair",
+   "x0": 1801,
+   "x1": 1873,
+   "y_top": 640,
+   "spread_px": 0,
+   "columns_hit": "31/31",
+   "note": ""
+  },
+  {
+   "id": "T8",
+   "kind": "stair",
+   "x0": 1900,
+   "x1": 1939,
+   "y_top": 562,
+   "spread_px": 2,
+   "columns_hit": "13/14",
+   "note": "short tread"
+  },
+  {
+   "id": "T9",
+   "kind": "stair",
+   "x0": 1963,
+   "x1": 2019,
+   "y_top": 439,
+   "spread_px": 3,
+   "columns_hit": "23/23",
+   "note": "upper tread (tower corner at x>=2023 excluded)"
+  },
+  {
+   "id": "SF",
+   "kind": "stair",
+   "x0": 1744,
+   "x1": 1806,
+   "y_top": 1064,
+   "spread_px": 2,
+   "columns_hit": "26/26",
+   "note": "separate block in front of stair wall"
+  },
+  {
+   "id": "SG",
+   "kind": "stair",
+   "x0": 1854,
+   "x1": 1946,
+   "y_top": 1062,
+   "spread_px": 3,
+   "columns_hit": "41/41",
+   "note": "separate block in front of stair wall"
+  },
+  {
+   "id": "DA",
+   "kind": "door_terrace",
+   "x0": 2098,
+   "x1": 2457,
+   "y_top": 1079,
+   "spread_px": 2,
+   "columns_hit": "162/174",
+   "note": "door-front step; door threshold"
+  },
+  {
+   "id": "DB",
+   "kind": "door_terrace",
+   "x0": 2063,
+   "x1": 2450,
+   "y_top": 1118,
+   "spread_px": 5,
+   "columns_hit": "156/188",
+   "note": "terrace below door step terrace top, 2 px noise from moss"
+  },
+  {
+   "id": "DC",
+   "kind": "door_terrace",
+   "x0": 2048,
+   "x1": 2423,
+   "y_top": 1156,
+   "spread_px": 3,
+   "columns_hit": "154/182",
+   "note": "lowest terrace before ground"
+  },
+  {
+   "id": "DR",
+   "kind": "door_terrace",
+   "x0": 2462,
+   "x1": 2560,
+   "y_top": 1079,
+   "spread_px": 8,
+   "columns_hit": "30/44",
+   "note": "right-hand ledge; foliage overlaps (low confidence) foliage overlaps; low confidence"
+  },
+  {
+   "id": "PA",
+   "kind": "platform",
+   "x0": 1085,
+   "x1": 1420,
+   "y_top": 782,
+   "spread_px": 3,
+   "columns_hit": "145/162",
+   "note": "floating moss platform, left-centre (right corner x>1420 drops)"
+  },
+  {
+   "id": "PB",
+   "kind": "platform",
+   "x0": 1340,
+   "x1": 1760,
+   "y_top": 499,
+   "spread_px": 3,
+   "columns_hit": "188/205",
+   "note": "floating moss platform, upper (right corner x>1760 drops)"
+  },
+  {
+   "id": "GL",
+   "kind": "ground",
+   "x0": 0,
+   "x1": 2559,
+   "y_top": 1193,
+   "spread_px": 4,
+   "columns_hit": "854/1274",
+   "note": "ground band; lit top 1193-1194 wherever detectable (x 400-2120); no pit ground face; no pit"
+  },
+    {"id": "BLK", "kind": "block_top", "x0": 0, "x1": 207, "y_top": 967, "spread_px": 4, "columns_hit": "48/92", "note": "RZ-P3 stone block top (lit face, same method as above). Side faces are solid too: level solids[s3_BLK] (x 0..207, y 967..1193). Measured from source.png in the RZ-P3 pass."}
+ ],
+ "reachability": [
+  {
+   "id": "T0",
+   "status": "reachable",
+   "via": "GL (rise 48, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "GL",
+     "rise": 48,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "T1",
+   "status": "reachable",
+   "via": "T0 (rise 56, gap 15)",
+   "jump_predecessors": [
+    {
+     "from_": "T0",
+     "rise": 56,
+     "gap": 15
+    },
+    {
+     "from_": "GL",
+     "rise": 104,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "T2",
+   "status": "reachable",
+   "via": "T0 (rise 131, gap 152)",
+   "jump_predecessors": [
+    {
+     "from_": "T0",
+     "rise": 131,
+     "gap": 152
+    },
+    {
+     "from_": "T1",
+     "rise": 75,
+     "gap": 14
+    },
+    {
+     "from_": "GL",
+     "rise": 179,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "T3",
+   "status": "reachable",
+   "via": "T0 (rise 199, gap 277)",
+   "jump_predecessors": [
+    {
+     "from_": "T0",
+     "rise": 199,
+     "gap": 277
+    },
+    {
+     "from_": "T1",
+     "rise": 143,
+     "gap": 139
+    },
+    {
+     "from_": "T2",
+     "rise": 68,
+     "gap": 11
+    },
+    {
+     "from_": "SF",
+     "rise": 118,
+     "gap": 314
+    },
+    {
+     "from_": "GL",
+     "rise": 247,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "T4",
+   "status": "reachable",
+   "via": "T0 (rise 273, gap 397)",
+   "jump_predecessors": [
+    {
+     "from_": "T0",
+     "rise": 273,
+     "gap": 397
+    },
+    {
+     "from_": "T1",
+     "rise": 217,
+     "gap": 259
+    },
+    {
+     "from_": "T2",
+     "rise": 142,
+     "gap": 131
+    },
+    {
+     "from_": "T3",
+     "rise": 74,
+     "gap": 12
+    },
+    {
+     "from_": "SF",
+     "rise": 192,
+     "gap": 199
+    },
+    {
+     "from_": "SG",
+     "rise": 190,
+     "gap": 309
+    }
+   ]
+  },
+  {
+   "id": "T5",
+   "status": "reachable",
+   "via": "T1 (rise 291, gap 373)",
+   "jump_predecessors": [
+    {
+     "from_": "T1",
+     "rise": 291,
+     "gap": 373
+    },
+    {
+     "from_": "T2",
+     "rise": 216,
+     "gap": 245
+    },
+    {
+     "from_": "T3",
+     "rise": 148,
+     "gap": 126
+    },
+    {
+     "from_": "T4",
+     "rise": 74,
+     "gap": 11
+    },
+    {
+     "from_": "SF",
+     "rise": 266,
+     "gap": 47
+    },
+    {
+     "from_": "SG",
+     "rise": 264,
+     "gap": 157
+    },
+    {
+     "from_": "DA",
+     "rise": 281,
+     "gap": 401
+    }
+   ]
+  },
+  {
+   "id": "T6",
+   "status": "reachable",
+   "via": "T3 (rise 250, gap 280)",
+   "jump_predecessors": [
+    {
+     "from_": "T3",
+     "rise": 250,
+     "gap": 280
+    },
+    {
+     "from_": "T4",
+     "rise": 176,
+     "gap": 165
+    },
+    {
+     "from_": "T5",
+     "rise": 102,
+     "gap": 13
+    },
+    {
+     "from_": "PA",
+     "rise": 86,
+     "gap": 290
+    }
+   ]
+  },
+  {
+   "id": "T7",
+   "status": "reachable",
+   "via": "T4 (rise 232, gap 256)",
+   "jump_predecessors": [
+    {
+     "from_": "T4",
+     "rise": 232,
+     "gap": 256
+    },
+    {
+     "from_": "T5",
+     "rise": 158,
+     "gap": 104
+    },
+    {
+     "from_": "T6",
+     "rise": 56,
+     "gap": 13
+    },
+    {
+     "from_": "PA",
+     "rise": 142,
+     "gap": 381
+    }
+   ]
+  },
+  {
+   "id": "T8",
+   "status": "reachable",
+   "via": "T5 (rise 236, gap 203)",
+   "jump_predecessors": [
+    {
+     "from_": "T5",
+     "rise": 236,
+     "gap": 203
+    },
+    {
+     "from_": "T6",
+     "rise": 134,
+     "gap": 112
+    },
+    {
+     "from_": "T7",
+     "rise": 78,
+     "gap": 27
+    }
+   ]
+  },
+  {
+   "id": "T9",
+   "status": "reachable",
+   "via": "T6 (rise 257, gap 175)",
+   "jump_predecessors": [
+    {
+     "from_": "T6",
+     "rise": 257,
+     "gap": 175
+    },
+    {
+     "from_": "T7",
+     "rise": 201,
+     "gap": 90
+    },
+    {
+     "from_": "T8",
+     "rise": 123,
+     "gap": 24
+    },
+    {
+     "from_": "PB",
+     "rise": 60,
+     "gap": 203
+    }
+   ]
+  },
+  {
+   "id": "SF",
+   "status": "reachable",
+   "via": "GL (rise 129, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "DA",
+     "rise": 15,
+     "gap": 292
+    },
+    {
+     "from_": "DB",
+     "rise": 54,
+     "gap": 257
+    },
+    {
+     "from_": "DC",
+     "rise": 92,
+     "gap": 242
+    },
+    {
+     "from_": "GL",
+     "rise": 129,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "SG",
+   "status": "reachable",
+   "via": "SF (rise 2, gap 48)",
+   "jump_predecessors": [
+    {
+     "from_": "SF",
+     "rise": 2,
+     "gap": 48
+    },
+    {
+     "from_": "DA",
+     "rise": 17,
+     "gap": 152
+    },
+    {
+     "from_": "DB",
+     "rise": 56,
+     "gap": 117
+    },
+    {
+     "from_": "DC",
+     "rise": 94,
+     "gap": 102
+    },
+    {
+     "from_": "GL",
+     "rise": 131,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "DA",
+   "status": "reachable",
+   "via": "GL (rise 114, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "DB",
+     "rise": 39,
+     "gap": 0
+    },
+    {
+     "from_": "DC",
+     "rise": 77,
+     "gap": 0
+    },
+    {
+     "from_": "DR",
+     "rise": 0,
+     "gap": 5
+    },
+    {
+     "from_": "GL",
+     "rise": 114,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "DB",
+   "status": "reachable",
+   "via": "GL (rise 75, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "DC",
+     "rise": 38,
+     "gap": 0
+    },
+    {
+     "from_": "GL",
+     "rise": 75,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "DC",
+   "status": "reachable",
+   "via": "GL (rise 37, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "GL",
+     "rise": 37,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "DR",
+   "status": "reachable",
+   "via": "DA (rise 0, gap 5)",
+   "jump_predecessors": [
+    {
+     "from_": "DA",
+     "rise": 0,
+     "gap": 5
+    },
+    {
+     "from_": "DB",
+     "rise": 39,
+     "gap": 12
+    },
+    {
+     "from_": "DC",
+     "rise": 77,
+     "gap": 39
+    },
+    {
+     "from_": "GL",
+     "rise": 114,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "PA",
+   "status": "reachable",
+   "via": "T2 (rise 232, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "T2",
+     "rise": 232,
+     "gap": 0
+    },
+    {
+     "from_": "T3",
+     "rise": 164,
+     "gap": 0
+    },
+    {
+     "from_": "T4",
+     "rise": 90,
+     "gap": 22
+    },
+    {
+     "from_": "T5",
+     "rise": 16,
+     "gap": 136
+    },
+    {
+     "from_": "SF",
+     "rise": 282,
+     "gap": 324
+    }
+   ]
+  },
+  {
+   "id": "PB",
+   "status": "reachable",
+   "via": "T5 (rise 299, gap 0)",
+   "jump_predecessors": [
+    {
+     "from_": "T5",
+     "rise": 299,
+     "gap": 0
+    },
+    {
+     "from_": "T6",
+     "rise": 197,
+     "gap": 0
+    },
+    {
+     "from_": "T7",
+     "rise": 141,
+     "gap": 41
+    },
+    {
+     "from_": "T8",
+     "rise": 63,
+     "gap": 140
+    },
+    {
+     "from_": "PA",
+     "rise": 283,
+     "gap": 0
+    }
+   ]
+  },
+  {
+   "id": "GL",
+   "status": "reachable",
+   "via": "ground",
+   "jump_predecessors": []
+  }
+ ]
+}

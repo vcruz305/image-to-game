@@ -1,0 +1,204 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 × 1440 px",
+    "ambient_lighting": "Warm amber industrial glow from lamps and furnaces, hazy warm atmosphere in the distance, turquoise accent lights on characters and cores.",
+    "image_style": "Highly detailed illustrated steampunk 2D platformer with mechanical environmental storytelling, exceptionally polished commercial illustration. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: enormous factory interior wall with tall arched industrial windows glowing amber through haze.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas.",
+      "color_specs": [
+        "#3A2618",
+        "#6B4A2E",
+        "#FFB347"
+      ]
+    },
+    {
+      "description": "Distant towering machinery, copper pipes and enormous suspended mechanical structures fading into warm haze.",
+      "coordinates": "cx: 0.500, cy: 0.400, w: 1.000, h: 0.600",
+      "hierarchy_and_relation": "In front of the back wall, behind the midground machinery.",
+      "color_specs": [
+        "#5A3A24",
+        "#8A5A34",
+        "#C9A14A"
+      ]
+    },
+    {
+      "description": "Independently animatable large rotating brass gear in the midground.",
+      "coordinates": "cx: 0.400, cy: 0.320, w: 0.180, h: 0.320",
+      "hierarchy_and_relation": "Midground; behind the gameplay plane, above the left half of the scene.",
+      "color_specs": [
+        "#C9A14A",
+        "#B8733A",
+        "#5A3A24"
+      ]
+    },
+    {
+      "description": "Independently animatable second rotating brass gear meshing with a smaller gear.",
+      "coordinates": "cx: 0.800, cy: 0.260, w: 0.140, h: 0.250",
+      "hierarchy_and_relation": "Midground; behind the gameplay plane, upper right.",
+      "color_specs": [
+        "#C9A14A",
+        "#B8733A",
+        "#5A3A24"
+      ]
+    },
+    {
+      "description": "Independently animatable mechanical piston pumping up and down inside a copper housing.",
+      "coordinates": "cx: 0.600, cy: 0.560, w: 0.050, h: 0.250",
+      "hierarchy_and_relation": "Midground; behind platform 2, clear of characters.",
+      "color_specs": [
+        "#B8733A",
+        "#8A8A8A",
+        "#3A2618"
+      ]
+    },
+    {
+      "description": "Suspended chains hanging from the ceiling with a swinging hanging lamp casting amber light.",
+      "coordinates": "cx: 0.530, cy: 0.120, w: 0.040, h: 0.240",
+      "hierarchy_and_relation": "Gameplay plane top edge, above the gap between platform 1 and platform 2.",
+      "color_specs": [
+        "#4A4A4A",
+        "#FFB347",
+        "#B8733A"
+      ]
+    },
+    {
+      "description": "Continuous traversable riveted iron catwalk floor with brass trim and grated sections.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; continuous traversable ground spanning the full canvas width; its flat top edge at 78.5% canvas height is the walking surface for the protagonist and ground enemies; sits in front of all scenery layers.",
+      "color_specs": [
+        "#3A2618",
+        "#5A3A24",
+        "#B8733A",
+        "#C9A14A"
+      ]
+    },
+    {
+      "description": "Independently animatable steam vent with a pressure valve wheel on the floor, releasing a puff of white steam.",
+      "coordinates": "cx: 0.560, cy: 0.735, w: 0.060, h: 0.100",
+      "hierarchy_and_relation": "Gameplay plane; stands on the floor between platform 1 and platform 2.",
+      "color_specs": [
+        "#B8733A",
+        "#2FB5A8",
+        "#F2EDE4"
+      ]
+    },
+    {
+      "description": "Elevated riveted metal catwalk platform with brass railings.",
+      "coordinates": "cx: 0.455, cy: 0.637, w: 0.135, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 1 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#5A3A24",
+        "#B8733A",
+        "#C9A14A",
+        "#2FB5A8"
+      ]
+    },
+    {
+      "description": "Elevated industrial platform on chains with a turquoise pressure gauge.",
+      "coordinates": "cx: 0.660, cy: 0.522, w: 0.125, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 2 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#5A3A24",
+        "#B8733A",
+        "#C9A14A",
+        "#2FB5A8"
+      ]
+    },
+    {
+      "description": "Elevated copper catwalk with hanging chains beneath.",
+      "coordinates": "cx: 0.865, cy: 0.612, w: 0.140, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 3 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#5A3A24",
+        "#B8733A",
+        "#C9A14A",
+        "#2FB5A8"
+      ]
+    },
+    {
+      "description": "Glowing collectible mechanical core 1: small brass sphere with a turquoise glowing center.",
+      "coordinates": "cx: 0.455, cy: 0.555, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 1 of 3, hovering just above the centre of elevated platform 1; does not touch any character.",
+      "color_specs": [
+        "#2FB5A8",
+        "#BFF5EE",
+        "#C9A14A"
+      ]
+    },
+    {
+      "description": "Glowing collectible mechanical core 2: small brass sphere with a turquoise glowing center.",
+      "coordinates": "cx: 0.660, cy: 0.440, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 2 of 3, hovering just above the centre of elevated platform 2; does not touch any character.",
+      "color_specs": [
+        "#2FB5A8",
+        "#BFF5EE",
+        "#C9A14A"
+      ]
+    },
+    {
+      "description": "Glowing collectible mechanical core 3: small brass sphere with a turquoise glowing center.",
+      "coordinates": "cx: 0.865, cy: 0.530, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 3 of 3, hovering just above the centre of elevated platform 3; does not touch any character.",
+      "color_specs": [
+        "#2FB5A8",
+        "#BFF5EE",
+        "#C9A14A"
+      ]
+    },
+    {
+      "description": "Playable protagonist: full-body mechanical adventurer in a distinctive copper-and-teal armored outfit with goggles and a wrench on the back, standing facing right.",
+      "coordinates": "cx: 0.250, cy: 0.700, w: 0.060, h: 0.170",
+      "hierarchy_and_relation": "Gameplay plane, frontmost character; the playable protagonist stands with both feet on the top edge of the continuous ground at about 25% of the canvas width, full body visible, facing right, with an open unobstructed path to the right; no object overlaps the character.",
+      "color_specs": [
+        "#B8733A",
+        "#2FB5A8",
+        "#3A2618",
+        "#F2EDE4"
+      ]
+    },
+    {
+      "description": "Robotic enemy 1: hovering clockwork automaton with a brass propeller and a single red eye, facing left.",
+      "coordinates": "cx: 0.555, cy: 0.340, w: 0.060, h: 0.090",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above the gap between platform 1 and platform 2.",
+      "color_specs": [
+        "#C9A14A",
+        "#FF4A2F",
+        "#5A3A24"
+      ]
+    },
+    {
+      "description": "Robotic enemy 2: stocky walking iron robot with steam pipes and red glowing eyes, facing left.",
+      "coordinates": "cx: 0.790, cy: 0.730, w: 0.060, h: 0.110",
+      "hierarchy_and_relation": "Gameplay plane; stands on the floor ahead of the protagonist, below and left of platform 3; no overlap.",
+      "color_specs": [
+        "#4A4A4A",
+        "#FF4A2F",
+        "#B8733A"
+      ]
+    },
+    {
+      "description": "Foreground decorative machinery: dark cogs and pipes framing the bottom-left corner.",
+      "coordinates": "cx: 0.060, cy: 0.920, w: 0.120, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-left corner only.",
+      "color_specs": [
+        "#1E140C",
+        "#3A2618",
+        "#B8733A"
+      ]
+    },
+    {
+      "description": "Foreground decorative machinery: dark pressure tank and pipe elbow framing the bottom-right corner.",
+      "coordinates": "cx: 0.945, cy: 0.920, w: 0.110, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-right corner only.",
+      "color_specs": [
+        "#1E140C",
+        "#3A2618",
+        "#C9A14A"
+      ]
+    }
+  ]
+}

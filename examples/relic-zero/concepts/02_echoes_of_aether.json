@@ -1,0 +1,192 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 × 1440 px",
+    "ambient_lighting": "Warm golden sunlight from the upper left, soft turquoise atmospheric perspective that lightens with distance, gentle rim light on characters and ledges.",
+    "image_style": "Beautiful hand-painted fantasy adventure platformer with painterly textures, magical atmospheric depth and exceptionally rich environmental artwork. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: pale turquoise sky with soft golden sunlight and luminous cloud banks.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas.",
+      "color_specs": [
+        "#A8E6E0",
+        "#D9F3EE",
+        "#FFE3A1"
+      ]
+    },
+    {
+      "description": "Distant depth plane: enormous floating mountain formations with hanging roots, hazy and pale.",
+      "coordinates": "cx: 0.500, cy: 0.380, w: 1.000, h: 0.460",
+      "hierarchy_and_relation": "In front of the sky, behind the sea of clouds and temples.",
+      "color_specs": [
+        "#7FB9B5",
+        "#A6CFC8",
+        "#E8DDBA"
+      ]
+    },
+    {
+      "description": "Vast sea of clouds stretching to the horizon below the islands.",
+      "coordinates": "cx: 0.500, cy: 0.740, w: 1.000, h: 0.300",
+      "hierarchy_and_relation": "Behind the midground and gameplay plane; visible through the gaps.",
+      "color_specs": [
+        "#F4F1E6",
+        "#D8ECE8",
+        "#FFE7B0"
+      ]
+    },
+    {
+      "description": "Midground scenery: mysterious suspended temples on smaller floating islands linked by ancient stone bridges.",
+      "coordinates": "cx: 0.500, cy: 0.450, w: 1.000, h: 0.340",
+      "hierarchy_and_relation": "In front of the distant mountains, behind the gameplay plane.",
+      "color_specs": [
+        "#9A9486",
+        "#6E8F7E",
+        "#2E8B57",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Independently animatable waterfall: a bright waterfall pouring off a midground island and descending into the clouds with mist.",
+      "coordinates": "cx: 0.735, cy: 0.520, w: 0.055, h: 0.420",
+      "hierarchy_and_relation": "Midground; behind platform 2 and platform 3, not touching characters.",
+      "color_specs": [
+        "#E8FBFF",
+        "#9FDCE8",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "description": "Independently animatable hanging vines draping from a stone arch at the top of the canvas, free to sway.",
+      "coordinates": "cx: 0.560, cy: 0.120, w: 0.120, h: 0.240",
+      "hierarchy_and_relation": "Gameplay plane top edge, above the gap between platform 1 and platform 2.",
+      "color_specs": [
+        "#2E8B57",
+        "#4CAF6E",
+        "#1E5E3A"
+      ]
+    },
+    {
+      "description": "Continuous traversable ground of moss-covered ancient stone ruins: carved paving slabs, broken columns stumps, lush emerald moss on the walking surface.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; continuous traversable ground spanning the full canvas width; its flat top edge at 78.5% canvas height is the walking surface for the protagonist and ground enemies; sits in front of all scenery layers.",
+      "color_specs": [
+        "#9A9486",
+        "#6F6A60",
+        "#4CAF6E",
+        "#2E8B57"
+      ]
+    },
+    {
+      "description": "Suspended wooden rope platform hanging from two ropes, free to sway gently.",
+      "coordinates": "cx: 0.660, cy: 0.420, w: 0.125, h: 0.180",
+      "hierarchy_and_relation": "Owns elevated platform 2 and its ropes; ropes rise to the top edge; no character overlap.",
+      "color_specs": [
+        "#8B5A2B",
+        "#C49A6C",
+        "#5A3B1E"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone ledge carved with ancient patterns.",
+      "coordinates": "cx: 0.455, cy: 0.637, w: 0.135, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 1 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#9A9486",
+        "#4CAF6E",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Elevated ruined temple ledge with a broken column and moss.",
+      "coordinates": "cx: 0.865, cy: 0.612, w: 0.140, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 3 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#9A9486",
+        "#4CAF6E",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Glowing collectible crystal 1: small faceted turquoise crystal with a golden glow.",
+      "coordinates": "cx: 0.455, cy: 0.555, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 1 of 3, hovering just above the centre of elevated platform 1; does not touch any character.",
+      "color_specs": [
+        "#5FD3C8",
+        "#E8FFFB",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Glowing collectible crystal 2: small faceted turquoise crystal with a golden glow.",
+      "coordinates": "cx: 0.660, cy: 0.440, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 2 of 3, hovering just above the centre of elevated platform 2; does not touch any character.",
+      "color_specs": [
+        "#5FD3C8",
+        "#E8FFFB",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Glowing collectible crystal 3: small faceted turquoise crystal with a golden glow.",
+      "coordinates": "cx: 0.865, cy: 0.530, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 3 of 3, hovering just above the centre of elevated platform 3; does not touch any character.",
+      "color_specs": [
+        "#5FD3C8",
+        "#E8FFFB",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Playable protagonist: small full-body adventurer with a flowing teal scarf, leather equipment and a distinctive light cream cloak, standing facing right.",
+      "coordinates": "cx: 0.250, cy: 0.700, w: 0.060, h: 0.170",
+      "hierarchy_and_relation": "Gameplay plane, frontmost character; the playable protagonist stands with both feet on the top edge of the continuous ground at about 25% of the canvas width, full body visible, facing right, with an open unobstructed path to the right; no object overlaps the character.",
+      "color_specs": [
+        "#138A8A",
+        "#EDE6D6",
+        "#8B5A2B",
+        "#3A2A1E"
+      ]
+    },
+    {
+      "description": "Floating magical guardian 1: a hovering stone mask spirit with glowing turquoise runes and drifting stone fragments, facing left.",
+      "coordinates": "cx: 0.550, cy: 0.330, w: 0.060, h: 0.090",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above the gap between platform 1 and platform 2; no overlap.",
+      "color_specs": [
+        "#7D7A70",
+        "#5FD3C8",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Floating magical guardian 2: a winged golden wisp creature with a lantern-like core, facing left.",
+      "coordinates": "cx: 0.860, cy: 0.360, w: 0.055, h: 0.085",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above platform 3; no overlap.",
+      "color_specs": [
+        "#F5C66B",
+        "#FFE3A1",
+        "#5FD3C8"
+      ]
+    },
+    {
+      "description": "Foreground vegetation: dark lush ferns and flowers framing the bottom-left corner.",
+      "coordinates": "cx: 0.060, cy: 0.920, w: 0.120, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-left corner only, does not cover the protagonist.",
+      "color_specs": [
+        "#1E5E3A",
+        "#2E8B57",
+        "#F5C66B"
+      ]
+    },
+    {
+      "description": "Foreground vegetation: dark leaves and a mossy rock framing the bottom-right corner.",
+      "coordinates": "cx: 0.950, cy: 0.920, w: 0.100, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-right corner only.",
+      "color_specs": [
+        "#1E5E3A",
+        "#2E8B57",
+        "#6F6A60"
+      ]
+    }
+  ]
+}

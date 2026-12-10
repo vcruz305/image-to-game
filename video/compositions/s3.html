@@ -1,0 +1,136 @@
+<template>
+  <style>
+
+  #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .t { z-index: 10; position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.01em;
+       color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; text-transform: uppercase; }
+  .t80 { font-size: 80px; }
+  .w { display: inline-block; }
+  .acc { color: #F2A93B; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .cap { z-index: 10; position: absolute; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; }
+
+  /* HF-4 parallax slide tray. Stage perspective 2400 px; rig = 0x0 box centred on screen (1010, 640).
+     Every sheet is a 1920x1080 plane centred on the rig origin; the rig carries rotation + scale 0.5,
+     each sheet carries translateZ in the rig's rotated frame (so Z spreads the sheets left-right). */
+  #s3-stage { position: absolute; inset: 0; perspective: 2400px; perspective-origin: 50% 45%; overflow: hidden; }
+  #s3-sky { opacity: 0; }
+  #s3-dim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #1A120C; opacity: 0; }
+  #s3-amber { background: #F2A93B; opacity: 0; }
+  #s3-rig { position: absolute; left: 1010px; top: 720px; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+  #s3-stack { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; opacity: 0; }
+  .pl { position: absolute; left: -960px; top: -540px; width: 1920px; height: 1080px; transform-style: preserve-3d; }
+  .pl > img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .ol { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; border: 3px solid #FFF6E8; opacity: 0; }
+  .lab { position: absolute; z-index: 10; width: 420px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 38px; line-height: 1;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+
+    <div id="s3-stage" class="clip" data-start="0" data-duration="5.2" data-track-index="0">
+      <img id="s3-sky" class="full" src="assets/bake/sky_bg.png" />
+      <div id="s3-dim" class="full"></div>
+      <div id="s3-amber" class="full"></div>
+      <div id="s3-rig">
+        <div id="s3-img1" class="pl"><img src="assets/source/original_2560.png" /></div>
+        <div id="s3-stack">
+          <div id="s3-z0" class="pl"><img src="assets/layers/z0_sky.png" /><div class="ol"></div></div>
+          <div id="s3-z1" class="pl"><img src="assets/layers/z1_far_mountains.png" /><div class="ol"></div></div>
+          <div id="s3-z2" class="pl"><img src="assets/layers/z2_midground_ruins.png" /><div class="ol"></div></div>
+          <div id="s3-z3" class="pl"><img src="assets/layers/z3_terrain.png" /><div class="ol"></div></div>
+          <div id="s3-z9" class="pl"><img src="assets/layers/z9_foreground.png" /><div class="ol"></div></div>
+          <div id="s3-sp" class="pl">
+            <img src="assets/sprites/registered/player_explorer_fullcanvas.png" />
+            <img src="assets/sprites/registered/enemy_orb_drone_fullcanvas.png" />
+            <img src="assets/sprites/registered/enemy_crawler_fullcanvas.png" />
+            <img src="assets/sprites/registered/relic_crystal_1_fullcanvas.png" />
+            <img src="assets/sprites/registered/relic_crystal_2_fullcanvas.png" />
+            <img src="assets/sprites/registered/relic_crystal_3_fullcanvas.png" />
+            <img src="assets/sprites/registered/artifact_ring_fullcanvas.png" />
+            <div class="ol"></div>
+          </div>
+        </div>
+      </div>
+      <!-- labels: flat 2D, centred above each sheet's projected top-edge centre (measured at 8.0 s, >= 24 px gap) -->
+      <div id="s3-lab-sky" class="lab" style="left:1183px; top:443px;">sky</div>
+      <div id="s3-lab-mtn" class="lab" style="left:1049px; top:423px;">mountains</div>
+      <div id="s3-lab-ruins" class="lab" style="left:902px; top:402px;">ruins</div>
+      <div id="s3-lab-terr" class="lab" style="left:737px; top:377px;">terrain</div>
+      <div id="s3-lab-fg" class="lab" style="left:554px; top:350px;">foreground</div>
+      <div id="s3-lab-sp" class="lab" style="left:346px; top:319px;">7 sprites</div>
+    </div>
+    <div id="s3-line1" class="clip t t80" data-start="1.0" data-duration="3.2" style="left:96px; top:96px;">MING LAYER SPLIT IT</div>
+    <div id="s3-line2" class="clip t t80" data-start="1.25" data-duration="2.9" style="left:96px; top:196px;">5 LAYERS + <span class="acc">7 SPRITES</span></div>
+
+  </div>
+  <script>
+
+  const tl = gsap.timeline({ paused: true });
+  const INK = '#FFF6E8', DARK = '#1A120C', AMB = '#F2A93B', GREY = '#8A8A8A';
+  function build(id, parts) {
+    const el = document.getElementById(id);
+    el.innerHTML = parts.map(p => '<span class="w ' + (p[1] || '') + '">' + p[0] + '</span>').join(' ');
+    return Array.from(el.querySelectorAll('.w'));
+  }
+  // E1 per word: blur 6->0 + opacity 0->1, 0.13 s, 0.067 s apart, no translate
+  function E1(ws, t, s) { tl.fromTo(ws, { filter: 'blur(6px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.13, stagger: s || 0.067, ease: 'power2.out' }, t); }
+  // E2 whole line: blur 8->0 (+opacity) in 0.18 s
+  function E2(el, t) { tl.fromTo(el, { filter: 'blur(8px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.18, ease: 'power2.out' }, t); }
+  // E3 per word colour grey -> final colour, 0.08 s apart, no move
+  function E3(ws, t, to, s) { tl.fromTo(ws, { color: GREY }, { color: to, duration: 0.12, stagger: s || 0.08, ease: 'none' }, t); }
+  // exits: blur-out + fade 0.15 s, word by word 0.04 s apart
+  function XW(ws, t) { tl.to(ws, { filter: 'blur(8px)', opacity: 0, duration: 0.15, stagger: 0.04, ease: 'power3.in' }, t); }
+  function XE(el, t) { tl.to(el, { filter: 'blur(8px)', opacity: 0, duration: 0.15, ease: 'power3.in' }, t); }
+
+  const rig = document.getElementById('s3-rig');
+  const stack = document.getElementById('s3-stack');
+  const SP = document.getElementById('s3-sp');
+  // Z scale factor applied to every SPEC Z value (SPEC values are in local px; see REVIEW.md HF-4 for the measured factor)
+  const ZF = 0.60;
+  const Z = { z0: -900, z1: -540, z2: -180, z3: 180, z9: 540, sp: 900 };
+  const SHEET = { z0: '#s3-z0', z1: '#s3-z1', z2: '#s3-z2', z3: '#s3-z3', z9: '#s3-z9', sp: '#s3-sp' };
+
+  // 6.20-6.90 image1 plane -> the tray pose: scale 0.5, rotateY -52, rotateX 6
+  tl.to(rig, { scale: 0.5, rotationY: -52, rotationX: 6, duration: 0.70, ease: 'power2.inOut' }, 0);
+  tl.to('#s3-sky', { opacity: 1, duration: 0.70, ease: 'power2.inOut' }, 0);
+  tl.to('#s3-dim', { opacity: 0.35, duration: 0.70, ease: 'power2.inOut' }, 0);
+  // 6.90 swap to the stack (same picture, same rig pose, sheets at z 0)
+  tl.set('#s3-img1', { opacity: 0 }, 0.70);
+  tl.set(stack, { opacity: 1 }, 0.70);
+  tl.to('#s3-stack .ol', { opacity: 0.7, duration: 0.10, ease: 'none' }, 0.70);
+  // 6.95-7.81 sheets separate along Z, pairs from the centre outwards (0.08 s apart), power4.out 0.7 s
+  [['z2', 0], ['z3', 0], ['z1', 1], ['z9', 1], ['z0', 2], ['sp', 2]].forEach(([k, g]) =>
+    tl.fromTo(SHEET[k], { z: 0 }, { z: Z[k] * ZF, duration: 0.70, ease: 'power4.out' }, 0.75 + g * 0.08));
+  // labels: E3 from 7.70, 0.06 s apart
+  const LABS = [['#s3-lab-sky', INK], ['#s3-lab-mtn', INK], ['#s3-lab-ruins', INK], ['#s3-lab-terr', INK], ['#s3-lab-fg', INK], ['#s3-lab-sp', AMB]];
+  LABS.forEach(([id, c], i) => {
+    tl.set(id, { opacity: 1 }, 1.50 + i * 0.06);
+    tl.fromTo(id, { color: GREY }, { color: c, duration: 0.12, ease: 'none' }, 1.50 + i * 0.06);
+  });
+  // chapter line E1 (7.20), second line with amber '7 SPRITES' (7.45)
+  E1(build('s3-line1', [['MING',''],['LAYER',''],['SPLIT',''],['IT','']]), 1.0, 0.067);
+  E1(build('s3-line2', [['5',''],['LAYERS',''],['+',''],['7','acc'],['SPRITES','acc']]), 1.25, 0.067);
+  // 8.30-8.90 sprite sheet lifts toward camera: z +250 and y -60, back.out(1.4) 0.6 s
+  tl.fromTo(SP, { z: Z.sp * ZF, y: 0 }, { z: (Z.sp + 250) * ZF, y: -60, duration: 0.6, ease: 'back.out(1.4)' }, 2.10);
+  // 8.90-10.70 orbit: rotateY -52 -> -44, linear
+  tl.to(rig, { rotationY: -44, duration: 1.8, ease: 'none' }, 2.70);
+  // 10.40 text exits
+  XW(document.querySelectorAll('#s3-line1 .w, #s3-line2 .w'), 4.20);
+  // labels: sky and mountains fade at 8.85 (their sheets drift > 30 px in the orbit, measured at 10.6 s);
+  // the sprite label fades at 8.30 (the lift would carry it up into the title block);
+  // ruins, terrain and foreground stay through the orbit (drift <= 30 px) and fade at 10.70 before the collapse.
+  ['#s3-lab-sky', '#s3-lab-mtn'].forEach(id => XE(document.querySelector(id), 2.55));
+  XE(document.querySelector('#s3-lab-sp'), 2.10);
+  ['#s3-lab-ruins', '#s3-lab-terr', '#s3-lab-fg'].forEach(id => XE(document.querySelector(id), 4.50));
+  // 10.70-11.40 collapse into the S4 left-third slot (centre 320,540; scale 1/3), power3.in 0.70
+  Object.values(SHEET).forEach(s => tl.to(s, { z: 0, duration: 0.70, ease: 'power3.in' }, 4.50));
+  tl.to(rig, { x: -690, y: -180, scale: 1 / 3, rotationX: 0, rotationY: 0, duration: 0.70, ease: 'power3.in' }, 4.50);
+  tl.to('#s3-stack .ol', { opacity: 0, duration: 0.70, ease: 'power3.in' }, 4.50);
+  // 11.00-11.40 ground floods to amber
+  tl.to('#s3-amber', { opacity: 1, duration: 0.4, ease: 'power2.inOut' }, 4.80);
+
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

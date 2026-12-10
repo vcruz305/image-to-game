@@ -1,0 +1,35 @@
+{
+  "note": "Masks clip a runtime (code-drawn) water streak effect. They are derived from bright pixels of the extracted midground layer and are never rendered as art.",
+  "items": {
+    "waterfall_left": {
+      "file": "scene1/fx/waterfall_left_mask.png",
+      "origin_source_px": [
+        475,
+        606
+      ],
+      "size_px": [
+        53,
+        299
+      ],
+      "layer": "z2_midground_ruins",
+      "rule": "alpha>128 & B>=R-5 & luma>150",
+      "mask_frac": 0.8378,
+      "sha256": "b384c0342e8bd46ac4e98e8f56afd84fcc572e523200c96335643c09d29b1364"
+    },
+    "waterfall_right": {
+      "file": "scene1/fx/waterfall_right_mask.png",
+      "origin_source_px": [
+        1760,
+        540
+      ],
+      "size_px": [
+        185,
+        530
+      ],
+      "layer": "z2_midground_ruins",
+      "rule": "alpha>128 & B>=R-5 & luma>150",
+      "mask_frac": 0.3065,
+      "sha256": "2a0f5f0566bc5a17ca7538420f6e36cec842de0e01cbc0bc619162cf6f89b409"
+    }
+  }
+}

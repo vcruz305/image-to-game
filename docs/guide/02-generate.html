@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generate: candidates, sizes and picking one · Image to Game guide</title>
+<meta name="description" content="Generating the scene and the two later sections with Ming Image 0.2 Design, the 2048 px size cap, seeds and candidates, the picking rules, and the timings we measured.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html" aria-current="page"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html" selected>02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html">09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 02</p>
+      <h1>Generate: candidates, sizes and picking one</h1>
+      <p class="lead">Generating the scene and the two later sections with Ming Image 0.2 Design, the 2048 px size cap, seeds and candidates, the picking rules, and the timings we measured.</p>
+      <figure class="fig"><img src="../media/02-candidates-section2.jpg" alt="Six candidate images for the second section, in a grid of two rows of three, each labelled with its round and seed. The chosen candidate is first." width="1800" height="776" loading="lazy" decoding="async"></figure>
+      <p>Generation is the step where most of your time goes into choosing, not computing. One call takes about 20 to 150 seconds, depending on the size. A project usually needs several candidates before one fits the layout you wrote in chapter 01.</p>
+<p>This chapter covers the three pictures in the game: scene 1 (the one the whole project started from) and sections 2 and 3, which you will need in chapter 08.</p>
+<h2 id="the-model-and-the-endpoint">The model and the endpoint</h2>
+<p>Generation uses <code>inclusionAI/Ming-Image-0.2-Design</code>. You do not need to write any server code. Run the bridge from the Ming Layer Studio project, which wraps the Ming inference code and serves an OpenAI-style route at <code>/v1/images/generations</code>:</p>
+<pre><code class="language-bash">python3 bridge/ming_bridge.py --model design \
+  --model-path /path/to/Ming-Image-0.2-Design \
+  --ming-repo /path/to/Ming-Image \
+  --port 8092
+</code></pre>
+<p>The flag reference is in the Layer Studio <code>docs/bridge.md</code>. Keep the bridge on loopback (its default, <code>--host 127.0.0.1</code>). Point the tools at <code>http://localhost:8092</code>, and set <code>MING_API_KEY</code> in the environment: <code>generate</code> and <code>decompose</code> read the key from there and fail if it is missing.</p>
+<p>The first load took 271.8 to 300.3 s in the recorded runs. Do not send jobs during the load. <code>GET /v1/health</code> reports the bridge&#39;s role and whether it is ready. <code>python -m tools generate --wait 600</code> polls it until the role is <code>design</code> before it sends the job, so use that flag on the first call.</p>
+<h2 id="settings-that-matter">Settings that matter</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value we used</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model</td>
+<td><code>inclusionAI/Ming-Image-0.2-Design</code>, revision <code>3538f4c…</code></td>
+<td>Pin the revision so a later checkout gives the same weights. Record the full hash in your project&#39;s provenance notes.</td>
+</tr>
+<tr>
+<td>Steps</td>
+<td>12</td>
+<td>The recorded runs used 12.</td>
+</tr>
+<tr>
+<td>CFG</td>
+<td>1.0</td>
+<td>The recorded runs used 1.0 for generation.</td>
+</tr>
+<tr>
+<td>Seed</td>
+<td>42 for scene 1; 42 and 123 for sections</td>
+<td>Seeds are the cheapest way to get a different composition.</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>bf16, eager attention</td>
+<td>Matches the recorded runs.</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>see below</td>
+<td>The bridge caps each side at 2048 px.</td>
+</tr>
+</tbody></table>
+<h2 id="the-size-cap">The size cap</h2>
+<p>Our first request for scene 2 asked for 2560 x 1440 and returned HTTP 400 at once. No GPU work was done. The bridge limits each side to 2048 px.</p>
+<p>So sections 2 and 3 were generated at <strong>2048 x 1152</strong> and upscaled with Lanczos to 2560 x 1440 afterwards. Scene 1 was generated at 2560 x 1440 through a local wrapper that did not have this cap, which is why its layer work started from native 2560 pixels.</p>
+<p>Use the size your endpoint accepts, then upscale. Do not assume the output is larger than what the model drew. The scene 2 and 3 layers have no more detail than the 2048 px source.</p>
+<p><code>--size</code> takes <code>WxH</code>, with each side at most 2048 (the default is 2048x1152). To reach 2560 x 1440 we generate at 2048 x 1152 and upscale afterwards with Pillow&#39;s Lanczos filter. That upscale is a separate step outside the tool:</p>
+<pre><code class="language-bash">python -m tools generate \
+  --url http://localhost:8092 \
+  --prompt-file examples/relic-zero/sections/section2/prompts/section2_r1_source.txt \
+  --size 2048x1152 --seed 42 --steps 12 --cfg 1.0 \
+  --out work/candidates/s2_r1_seed42_2048.png \
+  --meta work/candidates/design_meta.jsonl
+
+python3 -c &quot;from PIL import Image; Image.open(&#39;work/candidates/s2_r1_seed42_2048.png&#39;).resize((2560, 1440), Image.LANCZOS).save(&#39;work/candidates/s2_r1_seed42.png&#39;)&quot;
+</code></pre>
+<p>Each 2048 x 1152 item took 20.2 to 22.2 s on the server in round 1, and 20.8 to 22.5 s in round 2. Model load and the first call are the expensive part.</p>
+<h2 id="make-a-candidate-set">Make a candidate set</h2>
+<p>Make a candidate set, not one image. For section 2 we made six candidates in two rounds: seeds 42, 7 and 123 in round 1, and 211, 555 and 999 in round 2. For section 3 we made three in round 1. Nine candidates in all.</p>
+<p><img src="../media/02-candidates-section2.jpg" alt="Section 2 candidates on one sheet" width="1800" height="776" loading="lazy" decoding="async"></p>
+<p>Write the rejection reasons next to each file, so the next round can change the prompt in a targeted way. Round 2 was not a clear win: it got the slab count right on two seeds, but every round-2 causeway sat at about 0.67 to 0.69 of the height, which put the ground too far from scene 1.</p>
+<h2 id="how-we-picked">How we picked</h2>
+<p>Pick a candidate by checking the things your engine will depend on, not by eye alone.</p>
+<ol>
+<li><strong>Continuity with the previous scene.</strong> The walkable floor at the boundary should be close to the floor of the scene before. For section 2 we chose seed 42 because its causeway top sat at 0.772 of the height, the closest of the six section-2 candidates to scene 1&#39;s ground at 0.785. The step at the boundary was the smallest available.</li>
+<li><strong>A real walkable floor.</strong> Count the flat tops you can stand on. Seed 42 had a pit and flat tops, which is what the level needed.</li>
+<li><strong>No characters, text or HUD.</strong> Reject any candidate with a figure in it that you did not ask for.</li>
+<li><strong>Surfaces in a known band.</strong> Section 3&#39;s chosen seed 123 had two floating platforms, a stone stair and a door, and no characters.</li>
+</ol>
+<p>Section 3 was chosen for seed 123 because the other two round-1 seeds were worse: seed 42 had about four floating platforms and a cluttered stair, and seed 7 had its ground at about 0.83 of the height.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Neither chosen section matched its spec exactly. Section 2 had seven floating slabs where the spec asked for four, one slab top above the band, and a pit half as wide as planned. Section 3&#39;s ground sat at 0.822 of the height, not 0.785, and its stair had about seven tiers with uneven tops. We accepted both, and measured the real surfaces from the pixels instead of trusting the spec (chapters 05 and 08).</p>
+</blockquote>
+<h2 id="keep-the-record">Keep the record</h2>
+<p>For every candidate, save the prompt, the seed, the size and the server time. Pass <code>--meta work/candidates/design_meta.jsonl</code> to <code>generate</code>. Each call appends one JSON line with <code>file</code>, <code>seed</code>, <code>size</code> (as <code>[w, h]</code>), <code>steps</code>, <code>cfg</code>, <code>server_ms</code>, <code>wall_s</code> and <code>model</code>, and the tool also prints the same line. The hero run&#39;s log, <code>examples/relic-zero/hero/gen_meta.jsonl</code>, was written by an earlier version of the tool: its fields (<code>name</code>, <code>w</code>, <code>h</code>, <code>fake</code>) differ, so read it as a record, not as the current format. Keep the log with the candidate files, so anyone reproducing the run can see which seed produced which picture. <code>generate</code> saves PNGs with their metadata stripped; check the finished files with <code>python3 scripts/png_text_scan.py</code> before you publish them.</p>
+<p>Next: split the chosen picture into layers in chapter 03.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="01-the-prompt.html"><span>Previous</span>The prompt: a scene that splits into layers</a>
+    <a class="pn next" href="03-split-into-layers.html"><span>Next</span>Split into layers: Ming Layer, buckets and sprites</a>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

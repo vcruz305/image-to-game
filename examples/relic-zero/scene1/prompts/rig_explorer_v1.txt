@@ -1,0 +1,10 @@
+Decompose this image into 7 layers with the following specifications:
+
+Number of layers: 7
+Layer 1: Backpack. Teal backpack with glowing cyan panels and brown straps strapped on the explorer's back in the centre of the figure.
+Layer 2: Arm, Sleeve and Hand. The explorer's visible arm on the viewer's right: cyan armored shoulder pad, bare forearm, cyan gauntlet and clenched hand.
+Layer 3: Neckwear. Long red scarf wrapped at the neck and flowing back to the viewer's left behind the backpack.
+Layer 4: Head and Hair. Spiky brown hair over a small peach face in profile facing right with one dark eye.
+Layer 5: Topwear. Brown leather tunic with a belt and small pouches under the backpack and scarf.
+Layer 6: Legs and Footwear (Both). Two brown-trousered legs in a walking stance with dark brown boots standing on the floor.
+Layer 7: Background. Jungle scene with a pale blue waterfall, mossy stone ruins and green foliage behind, and a carved brown stone floor with a green grass lip below.

@@ -1,0 +1,13 @@
+{"method": "Seeds from a labelled grid view (approx +-20 px); y_top refined per surface by luminance-edge search (+-22 px) and cross-checked against the moss-green top edge; pits from water-coloured columns on probe row 1140.",
+ "surfaces": [
+  {"id":"G1","x0":0,"x1":1264,"y_approx":1110,"kind":"ground"},
+  {"id":"G2","x0":1376,"x1":2559,"y_approx":1110,"kind":"ground"},
+  {"id":"P1","x0":128,"x1":592,"y_approx":838,"kind":"platform"},
+  {"id":"P2","x0":586,"x1":1056,"y_approx":950,"kind":"platform"},
+  {"id":"P3","x0":1120,"x1":1600,"y_approx":838,"kind":"platform"},
+  {"id":"P4","x0":1584,"x1":2064,"y_approx":656,"kind":"platform"},
+  {"id":"P5","x0":1712,"x1":2176,"y_approx":912,"kind":"platform"},
+  {"id":"P6","x0":2138,"x1":2559,"y_approx":560,"kind":"platform"},
+  {"id":"P7","x0":2224,"x1":2559,"y_approx":758,"kind":"platform"}
+ ],
+ "ground_band": [1100, 1200], "pit_probe_y": 1140}

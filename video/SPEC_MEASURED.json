@@ -1,0 +1,29 @@
+{
+  "T0": 1.6333,
+  "T0_frame": 49,
+  "F_frame": 139,
+  "F_time": 4.6333,
+  "k": 1.5,
+  "x0": 796,
+  "y0": 223,
+  "w": 1920,
+  "h": 1080,
+  "residual_mad_over_255": 0.0976,
+  "ncc": 0.756,
+  "events": {
+    "gate_lift_s": 7.4,
+    "seam12_s": 6.4,
+    "seam23_s": 16.933,
+    "temple_door_s": 25.3,
+    "win_panel_s": 28.0,
+    "footage_end_s": 30.533
+  },
+  "method": {
+    "T0": "largest consecutive-frame luminance jump in frames 30-70 (title panel removal)",
+    "match": "FFT normalised cross-correlation of frame F (1/2 scale, k 1.48-1.52) on the 3-image strip (image1|image2|image3 at 2560 px each), refined at full res +-4 px (mean abs diff, HUD masked)",
+    "camera_track": "per-frame NCC on the strip at 1/4 scale, k=1.5, 2-D argmax",
+    "seams": "first frame where camera centre (x0+960) passes the seam with NCC>0.6",
+    "gate/door/win": "sampled contact sheets, read by eye (not measured)"
+  },
+  "strip_assumption": "image2 and image3 abut image1 at 2560 px pitch; NCC>0.9 from f216 on confirms it"
+}

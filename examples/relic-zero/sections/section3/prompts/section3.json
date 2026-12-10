@@ -1,0 +1,140 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 \u00d7 1440 px",
+    "ambient_lighting": "Dramatic golden sunrise from the upper right, warm amber light raking across ruins, teal shadows, purple accents on ancient technology.",
+    "image_style": "Exceptional premium 16-bit pixel-art adventure platformer, consistent pixel-art rendering with crisp pixel edges, limited rich palette, modern retro-inspired commercial quality. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No characters, no creatures, no enemies, no collectibles, no text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: golden sunrise sky with warm amber clouds, consistent with the earlier sections.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas.",
+      "color_specs": [
+        "#FFD27A",
+        "#F2A93B",
+        "#7FC8C0"
+      ]
+    },
+    {
+      "description": "Distant forest-covered mountains with misty waterfalls.",
+      "coordinates": "cx: 0.500, cy: 0.450, w: 1.000, h: 0.420",
+      "hierarchy_and_relation": "In front of the sky, behind the temple midground.",
+      "color_specs": [
+        "#3E7A6A",
+        "#5E9C86",
+        "#BFE3D8"
+      ]
+    },
+    {
+      "description": "Midground: giant jungle trees and ancient stone temple towers partly covered by vegetation.",
+      "coordinates": "cx: 0.500, cy: 0.520, w: 1.000, h: 0.480",
+      "hierarchy_and_relation": "In front of the mountains, behind the gameplay plane.",
+      "color_specs": [
+        "#2F7A3A",
+        "#14251A",
+        "#8A8270",
+        "#9B4DCA"
+      ]
+    },
+    {
+      "description": "Continuous temple floor of moss-covered stone with carved glyph tiles, flat top edge at 78.5% canvas height.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; continuous walking surface spanning the full width.",
+      "color_specs": [
+        "#8A8270",
+        "#5A5446",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Temple stair ledge 1 of 5: solid stone step with a clean flat walkable top at y=0.72, rising left to right.",
+      "coordinates": "cx: 0.240, cy: 0.752, w: 0.120, h: 0.065",
+      "hierarchy_and_relation": "Gameplay plane; stepped ledge 1 of 5 rising left to right, attached to the ground.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#5A5446"
+      ]
+    },
+    {
+      "description": "Temple stair ledge 2 of 5: solid stone step with a clean flat walkable top at y=0.65, rising left to right.",
+      "coordinates": "cx: 0.360, cy: 0.718, w: 0.120, h: 0.135",
+      "hierarchy_and_relation": "Gameplay plane; stepped ledge 2 of 5 rising left to right, attached to the ground.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#5A5446"
+      ]
+    },
+    {
+      "description": "Temple stair ledge 3 of 5: solid stone step with a clean flat walkable top at y=0.58, rising left to right.",
+      "coordinates": "cx: 0.480, cy: 0.682, w: 0.120, h: 0.205",
+      "hierarchy_and_relation": "Gameplay plane; stepped ledge 3 of 5 rising left to right, attached to the ground.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#5A5446"
+      ]
+    },
+    {
+      "description": "Temple stair ledge 4 of 5: solid stone step with a clean flat walkable top at y=0.52, rising left to right.",
+      "coordinates": "cx: 0.600, cy: 0.653, w: 0.120, h: 0.265",
+      "hierarchy_and_relation": "Gameplay plane; stepped ledge 4 of 5 rising left to right, attached to the ground.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#5A5446"
+      ]
+    },
+    {
+      "description": "Temple stair ledge 5 of 5: solid stone step with a clean flat walkable top at y=0.46, rising left to right.",
+      "coordinates": "cx: 0.720, cy: 0.623, w: 0.120, h: 0.325",
+      "hierarchy_and_relation": "Gameplay plane; stepped ledge 5 of 5 rising left to right, attached to the ground.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#5A5446"
+      ]
+    },
+    {
+      "description": "Floating moss-covered stone platform 1 of 2, clean flat walkable top edge.",
+      "coordinates": "cx: 0.130, cy: 0.622, w: 0.100, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; floats above the stairs with open gaps.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Floating moss-covered stone platform 2 of 2, clean flat walkable top edge.",
+      "coordinates": "cx: 0.570, cy: 0.383, w: 0.100, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; floats above the stairs with open gaps.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Large ancient mechanical temple door with purple glowing seams, standing on the ground line at the far right edge.",
+      "coordinates": "cx: 0.930, cy: 0.613, w: 0.100, h: 0.345",
+      "hierarchy_and_relation": "Behind the gameplay plane at the right edge, standing on the ground line (x 0.88 to 0.98).",
+      "color_specs": [
+        "#8A8270",
+        "#5A5446",
+        "#9B4DCA"
+      ]
+    },
+    {
+      "description": "Foreground stone fragments and leaves framing the bottom corners only.",
+      "coordinates": "cx: 0.060, cy: 0.930, w: 0.120, h: 0.140",
+      "hierarchy_and_relation": "Topmost foreground; bottom-left corner only.",
+      "color_specs": [
+        "#14251A",
+        "#2F7A3A"
+      ]
+    }
+  ]
+}

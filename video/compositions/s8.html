@@ -1,0 +1,214 @@
+<template>
+  <style>
+
+  #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .t { z-index: 10; position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.01em;
+       color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; text-transform: uppercase; }
+  .t.sc { text-transform: none; }
+  .t80 { font-size: 80px; }
+  .w { display: inline-block; }
+  .acc { color: #F2A93B; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .cap { z-index: 10; position: absolute; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; }
+
+
+  #s8-red { background: #D8352A; }
+  #s8-win { }
+  #s8-grid { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: grid;
+             grid-template-columns: repeat(16, 1fr); grid-template-rows: repeat(9, 1fr); }
+  #s8-grid .gc { background: #D8352A; }
+  .c1 { position: absolute; left: 96px; width: 1728px; text-align: center; font-family: 'Archivo Black', sans-serif; font-size: 120px;
+        line-height: 1.05; letter-spacing: -0.03em; color: #FFF6E8; white-space: nowrap; }
+  #s8-credit { position: absolute; left: 96px; width: 1728px; text-align: center; font-family: 'Inter', sans-serif; font-weight: 700;
+               font-size: 34px; line-height: 1.2; color: #FFE3D0; white-space: normal; top: 645px; }
+
+  </style>
+  <div id="root" data-composition-id="s8" data-width="1920" data-height="1080">
+
+    <div id="s8-red" class="full"></div>
+    <img id="s8-win" class="clip full" src="assets/bake/win.png" data-start="0" data-duration="0.6" data-track-index="0" />
+    <div id="s8-grid" class="clip" data-start="0" data-duration="3.4">
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+      <div class="gc"></div>
+    </div>
+    <div id="s8-l1" class="clip c1" data-start="0.6" data-duration="2.8" style="top:353px;">WHAT IMAGE SHOULD I</div>
+    <div id="s8-l2" class="clip c1" data-start="0.6" data-duration="2.8" style="top:479px;">TURN INTO A GAME NEXT?</div>
+    <div id="s8-credit" class="clip" data-start="1.4" data-duration="2.0">Images: Ming Image 0.2 Design + Ming Layer, run locally on one NVIDIA DGX Spark. Game code: an AI coding agent.</div>
+
+  </div>
+  <script>
+
+  const tl = gsap.timeline({ paused: true });
+  const INK = '#FFF6E8', DARK = '#1A120C', AMB = '#F2A93B', GREY = '#8A8A8A';
+  function build(id, parts) {
+    const el = document.getElementById(id);
+    el.innerHTML = parts.map(p => '<span class="w ' + (p[1] || '') + '">' + p[0] + '</span>').join(' ');
+    return Array.from(el.querySelectorAll('.w'));
+  }
+  // E1 per word: blur 6->0 + opacity 0->1, 0.13 s, 0.067 s apart, no translate
+  function E1(ws, t, s) { tl.fromTo(ws, { filter: 'blur(6px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.13, stagger: s || 0.067, ease: 'power2.out' }, t); }
+  // E2 whole line: blur 8->0 (+opacity) in 0.18 s
+  function E2(el, t) { tl.fromTo(el, { filter: 'blur(8px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.18, ease: 'power2.out' }, t); }
+  // E3 per word colour grey -> final colour, 0.08 s apart, no move
+  function E3(ws, t, to, s) { tl.fromTo(ws, { color: GREY }, { color: to, duration: 0.12, stagger: s || 0.08, ease: 'none' }, t); }
+  // exits: blur-out + fade 0.15 s, word by word 0.04 s apart
+  function XW(ws, t) { tl.to(ws, { filter: 'blur(8px)', opacity: 0, duration: 0.15, stagger: 0.04, ease: 'power3.in' }, t); }
+  function XE(el, t) { tl.to(el, { filter: 'blur(8px)', opacity: 0, duration: 0.15, ease: 'power3.in' }, t); }
+
+
+  // 0-0.6 s grid cells scale 0 -> 1 from the centre (cover the last win frame with red)
+  tl.fromTo('#s8-grid .gc', { scale: 0 }, { scale: 1, duration: 0.6, stagger: { amount: 0.6, from: 'center' }, ease: 'power2.inOut' }, 0);
+  tl.set('#s8-win', { opacity: 0 }, 0.6);
+  // +0.6 s two centred lines, E1 per word (no shadow)
+  E1(build('s8-l1', [['WHAT',''],['IMAGE',''],['SHOULD',''],['I','']]), 0.6, 0.067);
+  E1(build('s8-l2', [['TURN',''],['INTO',''],['A',''],['GAME',''],['NEXT?','']]), 0.9, 0.067);
+  // +1.4 s credit under it, E3 grey -> #FFE3D0
+  const cw = build('s8-credit', [['Images:',''],['Ming',''],['Image',''],['0.2',''],['Design',''],['+',''],['Ming',''],['Layer,',''],['run',''],['locally',''],['on',''],['one',''],['NVIDIA',''],['DGX',''],['Spark.',''],['Game',''],['code:',''],['an',''],['AI',''],['coding',''],['agent.','']]);
+  E3(cw, 1.4, '#FFE3D0', 0.03);
+
+    window.__timelines["s8"] = tl;
+  </script>
+</template>

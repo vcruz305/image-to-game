@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ship it: build, package, publish and cut the launch film · Image to Game guide</title>
+<meta name="description" content="Building the release, packaging it with checksums and a smoke test, publishing the static site to GitHub Pages, the licence question, and writing the launch film from a spec before rendering it.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="guide chapter">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html">Image to Game</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="../index.html#play">Play</a>
+    <a href="../guide/index.html">Guide</a>
+    <a href="../index.html#credits">Credits</a>
+  </nav>
+</header>
+<main id="main">
+
+<div class="guide-layout">
+  <aside class="guide-nav" aria-label="Chapters">
+    <p class="kicker"><a href="index.html">Guide</a></p>
+    <ol><li><a href="00-overview.html"><span class="num">00</span>Overview: what you build and what you need</a></li>
+<li><a href="01-the-prompt.html"><span class="num">01</span>The prompt: a scene that splits into layers</a></li>
+<li><a href="02-generate.html"><span class="num">02</span>Generate: candidates, sizes and picking one</a></li>
+<li><a href="03-split-into-layers.html"><span class="num">03</span>Split into layers: Ming Layer, buckets and sprites</a></li>
+<li><a href="04-clean-the-assets.html"><span class="num">04</span>Clean the assets: alpha, trims, registration and QA</a></li>
+<li><a href="05-terrain-and-collision.html"><span class="num">05</span>Terrain and collision: measure the walkable tops, then validate</a></li>
+<li><a href="06-the-engine.html"><span class="num">06</span>The engine: loop, physics, parallax, enemies and tests</a></li>
+<li><a href="07-animate-the-hero.html"><span class="num">07</span>Animate the hero: why the rig failed and what replaced it</a></li>
+<li><a href="08-grow-the-world.html"><span class="num">08</span>Grow the world: more scenes, seams and a 7680 px level</a></li>
+<li><a href="09-ship-it.html" aria-current="page"><span class="num">09</span>Ship it: build, package, publish and cut the launch film</a></li></ol>
+  </aside>
+  <div class="guide-main">
+    <label class="chapter-select-wrap">Chapter
+      <select class="chapter-select" aria-label="Choose a chapter"><option value="00-overview.html">00 Overview: what you build and what you need</option><option value="01-the-prompt.html">01 The prompt: a scene that splits into layers</option><option value="02-generate.html">02 Generate: candidates, sizes and picking one</option><option value="03-split-into-layers.html">03 Split into layers: Ming Layer, buckets and sprites</option><option value="04-clean-the-assets.html">04 Clean the assets: alpha, trims, registration and QA</option><option value="05-terrain-and-collision.html">05 Terrain and collision: measure the walkable tops, then validate</option><option value="06-the-engine.html">06 The engine: loop, physics, parallax, enemies and tests</option><option value="07-animate-the-hero.html">07 Animate the hero: why the rig failed and what replaced it</option><option value="08-grow-the-world.html">08 Grow the world: more scenes, seams and a 7680 px level</option><option value="09-ship-it.html" selected>09 Ship it: build, package, publish and cut the launch film</option></select>
+    </label>
+    <article class="prose">
+      <p class="kicker">Chapter 09</p>
+      <h1>Ship it: build, package, publish and cut the launch film</h1>
+      <p class="lead">Building the release, packaging it with checksums and a smoke test, publishing the static site to GitHub Pages, the licence question, and writing the launch film from a spec before rendering it.</p>
+      <figure class="fig"><img src="../media/09-launch-poster.jpg" alt="The launch film's poster frame: a gameplay still from Relic Zero with the film's headline on the image." width="1600" height="900" loading="lazy" decoding="async"></figure>
+      <p>A game is finished when someone else can open it, play it and check what it is made of. This chapter turns the working project into four things: a release build, a package with checksums, a static site that plays the game, and a short film that explains it. Each one is checked before the next.</p>
+<p>Nothing in this chapter publishes anything by itself. Every upload, push and post is a separate decision.</p>
+<h2 id="1-build-the-release">1. Build the release</h2>
+<p>The build copies the game&#39;s assets, checks each one against its recorded hash, and writes two folders. <code>game/dist/</code> is the release: no test adapter and no debug overlay. <code>game/dist-test/</code> adds a read-only test hook for the browser tests.</p>
+<pre><code class="language-bash">python3 game/build.py
+</code></pre>
+<p>The build writes a <code>BUILD.json</code> with <code>build</code>, <code>build_hash</code>, <code>total_bytes</code>, <code>file_count</code> and <code>files</code>. Record the <code>build_hash</code> in your release notes. Our release build had 55 files and 25,151,855 bytes, and the test build had 55 files and 25,151,853 bytes. The largest file is the 5.2 MB original picture, <code>assets/scene1/source/relic-zero-original.png</code>.</p>
+<p>Run the unit tests and the headless route before you package anything:</p>
+<pre><code class="language-bash">node --test game/tests/unit/
+node game/tests/sim_probe.mjs
+node game/tests/sim_probe.mjs --classic
+</code></pre>
+<p>The sim probe should report a win (<code>&quot;mode&quot;:&quot;won&quot;</code>). If it does not, a level or a physics change broke the reference route, and the package would ship a level nobody can finish.</p>
+<h2 id="2-package-with-checksums">2. Package with checksums</h2>
+<p>The packager writes the release archive, a checksum file and a smoke test. The smoke test extracts nothing into your repo: it unpacks the zip into a temporary folder and serves it over a local HTTP server.</p>
+<pre><code class="language-bash">python3 -m tools package game --dist game/dist --out dist-release
+python3 -m tools package checksums --files dist-release/image-to-game-playable.zip \
+  --out dist-release/SHA256SUMS.txt --base dist-release
+python3 -m tools package smoke --zip dist-release/image-to-game-playable.zip
+cd dist-release &amp;&amp; sha256sum -c SHA256SUMS.txt
+</code></pre>
+<p><code>package game</code> writes <code>image-to-game-playable.zip</code>, whose top folder is <code>image-to-game/</code>. <code>package source --root . --include LIST --out DIR</code> writes the source archive from a list of paths; it is a separate step. Our run of the game package wrote 60 files, 25,168,038 bytes uncompressed.</p>
+<p>The smoke test checks that each file in the zip fetches with HTTP 200 and matches its bytes, and that each reference in the pages resolves with HTTP 200. Our run reported <code>files_in_zip: 60</code>, <code>files_fetched_200_identical: 60</code>, <code>references_checked_unique: 54</code>, <code>references_http_200: 54</code>, <code>dynamic_fetch_or_import_unchecked: 3</code> and <code>failures: []</code>. The three dynamic references are not checked.</p>
+<p>The packager also printed one warning: <code>test adapter string in release build</code> at <code>src/main.js:129</code>. The adapter itself is behind <code>if (TEST_BUILD)</code>, and the release build sets <code>TEST_BUILD = false</code>, so it does not run. The string <code>__RELIC_ZERO_TEST__</code> is still in the release JavaScript. That is an open item; it is not fixed in this repository.</p>
+<p>Serve the extracted folder on loopback only, and open it in Chrome:</p>
+<pre><code class="language-bash">mkdir -p dist-release/run &amp;&amp; cd dist-release/run &amp;&amp; unzip -q ../image-to-game-playable.zip
+cd image-to-game
+python3 -m http.server 8731 --bind 127.0.0.1
+</code></pre>
+<p>Play it from the first screen to the win panel. A check that only reads the files is not enough: the first real playthrough is where a missing asset path shows up.</p>
+<h2 id="3-publish-the-site">3. Publish the site</h2>
+<p>The site is a static folder. It has a home page with the film and the pipeline strip, one page per chapter, and the playable game under <code>play/</code>. Every URL in it is relative, so the same folder works behind a local server and at a GitHub Pages address like <code>/&lt;repo&gt;/</code>. The game uses ES modules, so serve it over HTTP; do not open it from <code>file://</code>.</p>
+<p>The site generator reads the Markdown chapters and writes <code>docs/</code>. It reads the game from <code>GAME_DIST</code>, or from <code>game/dist</code> when the variable is unset:</p>
+<pre><code class="language-bash">cd site &amp;&amp; npm install &amp;&amp; cd ..
+python3 game/build.py
+node site/build.mjs
+node site/check_links.mjs
+</code></pre>
+<p><code>npm install</code> in <code>site/</code> installs the three build packages (<code>marked</code>, <code>yaml</code> and the Fontsource fonts). <code>check_links.mjs</code> checks the internal links and images in <code>docs/</code>.</p>
+<p>Before you publish, check three things:</p>
+<ul>
+<li><strong>No broken links.</strong> <code>check_links.mjs</code> must report no missing targets.</li>
+<li><strong>Text that matches the files.</strong> Each number in a chapter should match a report or a log line. Recheck the numbers when a build changes.</li>
+<li><strong>Size budgets.</strong> Keep the film at or below 12 MB, and each image at or below 400 KB. The published film is 7.1 MB, 1280 x 720, 30 fps, 43.4 s.</li>
+</ul>
+<p>To serve it from GitHub Pages, push the <code>docs/</code> folder to a branch and set Pages to publish from that folder. Do this only after the licence decision below.</p>
+<h2 id="4-settle-the-licence-first">4. Settle the licence first</h2>
+<p>The code is MIT (<code>LICENSE</code>). The artwork terms are in <code>ASSETS-LICENSE.md</code>, which says the generated artwork is under the same MIT terms. The model cards state their licence in their own files. Confirm the artwork licence file in your own repository before you publish, and treat that file, not any draft note, as the decision.</p>
+<p>Do not publish a game that uses someone else&#39;s art without checking its licence first. The asset notes state that no third-party artwork is included, and they list the model checkpoints and the inference code as the external inputs. Confirm that list against your own build before you publish.</p>
+<h2 id="5-cut-the-launch-film-spec-first">5. Cut the launch film, spec first</h2>
+<p>The launch film is a short piece that shows the one picture, the layers, the three images and the game. Write its spec before you build anything. A spec makes the film checkable, and it stops you padding a shot to fill a slot.</p>
+<p><img src="../media/09-launch-poster.jpg" alt="Poster frame from the launch cut, with the headline" width="1600" height="900" loading="lazy" decoding="async"></p>
+<p>Our spec is a single document, <code>video/SPEC.md</code>, with the look, the objects, the motion and the shot list. Its main settings:</p>
+<ul>
+<li><strong>Output:</strong> 1920 x 1080, 30 fps. The copy published on the site is 1280 x 720 at 30 fps and 43.4 s.</li>
+<li><strong>Sound:</strong> silent by decision. The spec says so, so nobody adds music late.</li>
+<li><strong>Every shot</strong> names its source picture or game frame. No empty background.</li>
+<li><strong>Banned:</strong> glow, gradients, glass cards, and any claim that the image model wrote the game code.</li>
+</ul>
+<p>The shot list has 8 shots (S1 to S8), each with its start and end in film time and frames at 30 fps.</p>
+<p>The film is built with HyperFrames, pinned to v0.10.30 in <code>video/package.json</code>. Run its scripts from <code>video/</code>:</p>
+<pre><code class="language-bash">cd video
+npm run check     # lint, runtime validation and layout inspection
+npm run render    # renders the composition to MP4
+</code></pre>
+<p>Check every shot against the spec before you render the whole film. Snapshot the frames the spec names, look at them, and write each problem as a P0, P1 or P2 line in <code>video/REVIEW.md</code>. Fix every P0 before you render again.</p>
+<blockquote>
+<p><strong>What can go wrong.</strong> Three things went wrong in our release process, and each one came from skipping a check.</p>
+<ul>
+<li><strong>A package checker that resolved paths the wrong way.</strong> The packager&#39;s reference check did not resolve level-relative asset paths against the game&#39;s asset folder. The check now passes on the extracted copy. Run the smoke test on an extracted copy in a fresh folder, never on the build folder.</li>
+<li><strong>A release warning that is easy to miss.</strong> The packager&#39;s test-adapter warning is printed, not an error, so the package is still written. Read the packager&#39;s output every time, and treat any warning as an item for the release notes.</li>
+<li><strong>Placeholder links in drafts.</strong> If a social draft holds the placeholder <code>REPLACE WITH VERIFIED PUBLIC URL AFTER APPROVAL</code>, replace it before a post goes out, and check that the link opens.</li>
+</ul>
+<p>A scripted run needs a label. Keep a note that says any cut made from a scripted run uses real capture with scripted key input, edited for length, and say where it was cut.</p>
+</blockquote>
+<h2 id="before-you-share-it">Before you share it</h2>
+<p>Check the package against the chapter list. Every command in these chapters should run from the repository without edits, and every number should match a file in <code>examples/</code>. If a number is not in a file, remove it or mark it as an estimate.</p>
+<p>You have now taken one picture to a shipped game. The next step is yours: use chapters 02 to 05 on your own image, and keep the same record of settings, seeds and hashes.</p>
+
+    </article>
+    <nav class="prevnext" aria-label="Chapter steps">
+    <a class="pn prev" href="08-grow-the-world.html"><span>Previous</span>Grow the world: more scenes, seams and a 7680 px level</a>
+    <span></span>
+  </nav>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <p>Relic Zero is a small browser platformer built from one image. Code and artwork: MIT. Artwork generated locally with Ming models. <a href="../index.html#credits">Licence and credits</a>.</p>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

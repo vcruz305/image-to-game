@@ -1,0 +1,60 @@
+[
+  {
+    "id": "seam1_riser",
+    "file": "seam1_riser.png",
+    "x_world": 2560,
+    "y_world": 1112,
+    "z": 10,
+    "parallax": 1.0,
+    "kind": "stone riser, 38 px up (s1 1150 -> s2 1112)",
+    "sha256": "797a48a163c247579958f1de77b29c6dbbf067887dec296a4fbcdbee0eda58c7",
+    "size_px": [
+      16,
+      38
+    ]
+  },
+  {
+    "id": "seam2_riser",
+    "file": "seam2_riser.png",
+    "x_world": 5120,
+    "y_world": 1112,
+    "z": 10,
+    "parallax": 1.0,
+    "kind": "stone drop face, 81 px down (s2 1112 -> s3 1193)",
+    "sha256": "45a9446e9de002cae51bc6f97d259cc777aa07220609ba8b06609b5941c09d53",
+    "size_px": [
+      16,
+      81
+    ]
+  },
+  {
+    "id": "seam1_occluder",
+    "file": "seam1_occluder.png",
+    "x_world": 2560,
+    "y_world": 0,
+    "z": 30,
+    "parallax": 1.0,
+    "kind": "full-height trunk occluder (recoloured variant), world 2440..2680, centred on 2560",
+    "sha256": "9d34933313b59a401b3fe21ca601fd92ab489e4bd3b6dafe10eb06bfadf34d2f",
+    "size_px": [
+      240,
+      1440
+    ],
+    "built_by": "tools/seams.py"
+  },
+  {
+    "id": "seam2_occluder",
+    "file": "seam2_occluder.png",
+    "x_world": 5120,
+    "y_world": 0,
+    "z": 30,
+    "parallax": 1.0,
+    "kind": "full-height trunk occluder, world 5000..5240, centred on 5120",
+    "sha256": "5a6233e86ec7fcdce5901b0f042848dd63d61d541f4ebe4e6f61a536f57f6346",
+    "size_px": [
+      240,
+      1440
+    ],
+    "built_by": "tools/seams.py"
+  }
+]

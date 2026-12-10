@@ -1,0 +1,58 @@
+{
+ "run_id": "B05_crystal2_r512_s42",
+ "task": "layer-decompose",
+ "model": "<model-dir>/Ming-Image-0.2-Design-Layer",
+ "input_image": "(source repo, not shipped: crop_crystal_2.png)",
+ "input_sha256": "d894abbe95c9fcdd5fd34ebbf17377587d7ba2e67819cd9140724d832153dcef",
+ "prompt_file": "examples/relic-zero/scene1/prompts/bbox_crop_crystal_2.txt",
+ "prompt_sha256": "411e82b1f79a7a847def952f1aa3ae081b8661b07662aa84439867d617443023",
+ "num_layers_parsed": 2,
+ "resolution_bucket": 512,
+ "steps": 12,
+ "cfg": 2.0,
+ "seed": 42,
+ "dtype": "bfloat16",
+ "attn_implementation": "eager",
+ "started": "2026-12-08T02:13:33-0800",
+ "generate_s": 51.9,
+ "ok": true,
+ "outputs": [
+  {
+   "file": "frame_00_composite.png",
+   "size": [
+    557,
+    480
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_01.png",
+   "size": [
+    557,
+    480
+   ],
+   "mode": "RGBA"
+  },
+  {
+   "file": "layer_02.png",
+   "size": [
+    557,
+    480
+   ],
+   "mode": "RGBA"
+  }
+ ],
+ "output_count": 3,
+ "host_memory": {
+  "method": "/proc/meminfo MemAvailable sampled every 0.2 s, system-wide",
+  "min_mem_available_gib": 64.66,
+  "mem_total_gib": 121.69,
+  "swap_growth_mib": 0.0
+ },
+ "cuda_memory": {
+  "method": "torch.cuda peak counters for this process during the job",
+  "max_allocated_gib": 49.6,
+  "max_reserved_gib": 51.21
+ },
+ "finished": "2026-12-08T02:14:25-0800"
+}

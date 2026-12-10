@@ -1,0 +1,1212 @@
+{
+  "level_id": "relic-zero-world-v1",
+  "contract_version": "1.1.0-proposed",
+  "notes": "PROPOSED (RZ-L). One horizontally scrolling world made of 3 sections of 2560x1440 each. ALL coordinates are WORLD pixels (x: 0..7680, y: 0..1440, top-left origin). Section N spans [offset_x, offset_x + 2560). Every entity carries 'section' (s1|s2|s3) so the validator can check bounds. Section 2 and 3 geometry is the examples/relic-zero/sections/sectionN/terrain.json shifted by offset_x; tools/validate (python -m tools validate) re-derives it and reports drift. Entries marked provisional or derived are NOT in terrain.json. NEW schema fields are listed in the level design notes (not shipped) section 5. Section 3 is the 2026-12-09 15:38 re-measure (ground 1193, 10 stair treads T0..T9, floating PA/PB, door threshold DA 1079).",
+  "world": {
+    "w": 7680,
+    "h": 1440,
+    "bounds_x": [
+      52,
+      7628
+    ],
+    "kill_y": 1600
+  },
+  "viewport": {
+    "w": 1920,
+    "h": 1080
+  },
+  "camera": {
+    "x_range": [
+      0,
+      5760
+    ],
+    "y_range": [
+      200,
+      360
+    ],
+    "reference": [
+      640,
+      360
+    ],
+    "reference_note": "x_range = world.w - viewport.w. reference is the section-1 registration point (camera at x=640 aligns section-1 layers with the source). Sections 2 and 3 use the same convention with reference x = offset_x + 640.",
+    "follow": {
+      "lead_frac": 0.4,
+      "look_ahead_px": 140,
+      "foot_to_top_px": 790,
+      "smooth_x": 4.0,
+      "smooth_y": 3.0
+    },
+    "title_pan": {
+      "center": 320,
+      "amp": 320,
+      "speed": 0.16
+    }
+  },
+  "sections": [
+    {
+      "id": "s1",
+      "name": "Expedition ground",
+      "offset_x": 0,
+      "w": 2560,
+      "source": "examples/relic-zero/relic-zero-original.png",
+      "ground_y": 1150,
+      "seam_blend_px": 0,
+      "layers": [
+        {
+          "id": "backfill",
+          "file": "scene1/derived/backfill.png",
+          "parallax": 0.6,
+          "derived": true
+        },
+        {
+          "id": "z0_sky",
+          "file": "scene1/layers/z0_sky.png",
+          "parallax": 0.6
+        },
+        {
+          "id": "z1_far_mountains",
+          "file": "scene1/layers/z1_far_mountains.png",
+          "parallax": 0.72
+        },
+        {
+          "id": "z2_midground_ruins",
+          "file": "scene1/layers/z2_midground_ruins.png",
+          "parallax": 0.86
+        },
+        {
+          "id": "z3_terrain",
+          "file": "scene1/layers/z3_terrain.png",
+          "parallax": 1.0
+        },
+        {
+          "id": "z9_foreground",
+          "file": "scene1/layers/z9_foreground.png",
+          "parallax": 1.0,
+          "front": true
+        }
+      ],
+      "objective": "Collect 3 relic crystals to open the gate.",
+      "objective_open": "The gate is open. Head east into the waterfall ruins."
+    },
+    {
+      "id": "s2",
+      "name": "Waterfall ruins (causeway with pit)",
+      "offset_x": 2560,
+      "w": 2560,
+      "source": "examples/relic-zero/sections/section2/source.png",
+      "ground_y": 1112,
+      "seam_blend_px": 0,
+      "layers": [
+        {
+          "id": "s2_bg",
+          "file": "scene2/01_bg_sky_far_mid.png",
+          "parallax": 1.0,
+          "z": 0,
+          "carries_collision": false,
+          "source_stack": "assets/scene2/stack.json",
+          "note": "RZ-S: parallax 1.0 (was 0.6) so this section's cut sits at the same world x as its terrain cut"
+        },
+        {
+          "id": "s2_terrain",
+          "file": "scene2/02_terrain.png",
+          "parallax": 1.0,
+          "z": 10,
+          "carries_collision": true,
+          "source_stack": "assets/scene2/stack.json",
+          "note": "RZ-S: no fade-in; the seam is hidden by the seam1_occluder"
+        },
+        {
+          "id": "seam1_riser",
+          "file": "seams/seam1_riser.png",
+          "parallax": 1.0,
+          "z": 10,
+          "piece": true,
+          "seam_id": "seam1_riser",
+          "x": 0,
+          "y": 1112,
+          "note": "stone riser 38 px: s1 1150 -> s2 G1 1112 (x 2560..2576)"
+        },
+        {
+          "id": "s2_vines",
+          "file": "scene2/03_foreground_vines.png",
+          "parallax": 1.0,
+          "z": 20,
+          "carries_collision": false,
+          "front": false,
+          "source_stack": "assets/scene2/stack.json",
+          "note": "RZ-P4: drawn behind actors (was front); no collision"
+        },
+        {
+          "id": "seam1_occluder",
+          "file": "seams/seam1_occluder.png",
+          "parallax": 1.0,
+          "z": 30,
+          "piece": true,
+          "seam_id": "seam1_occluder",
+          "x": -120,
+          "y": 0,
+          "front": true,
+          "occluder": true,
+          "note": "RZ-S: full-height trunk occluder centred on world 2560 (x 2440..2680). Drawn in front of the actors; fades to 35% while the explorer overlaps it. Visual only (no collision)."
+        }
+      ],
+      "objective": "Cross the waterfall ruins. Collect the 2 relics ahead; drones guard the pit."
+    },
+    {
+      "id": "s3",
+      "name": "Temple summit (stair climb to exit door)",
+      "offset_x": 5120,
+      "w": 2560,
+      "source": "examples/relic-zero/sections/section3/source.png",
+      "ground_y": 1193,
+      "seam_blend_px": 0,
+      "layers": [
+        {
+          "id": "s3_bg",
+          "file": "scene3/01_bg_sky_far_mid.png",
+          "parallax": 1.0,
+          "z": 0,
+          "carries_collision": false,
+          "source_stack": "assets/scene3/stack.json",
+          "note": "RZ-S: parallax 1.0 (was 0.6) so this section's cut sits at the same world x as its terrain cut"
+        },
+        {
+          "id": "s3_terrain",
+          "file": "scene3/02_terrain.png",
+          "parallax": 1.0,
+          "z": 10,
+          "carries_collision": true,
+          "source_stack": "assets/scene3/stack.json",
+          "note": "stone block at local x 0..207 is solid: see solids[s3_BLK]"
+        },
+        {
+          "id": "seam2_riser",
+          "file": "seams/seam2_riser.png",
+          "parallax": 1.0,
+          "z": 10,
+          "piece": true,
+          "seam_id": "seam2_riser",
+          "x": 0,
+          "y": 1112,
+          "note": "stone drop face 81 px: s2 G2 1112 -> s3 GL 1193 (x 5120..5136)"
+        },
+        {
+          "id": "s3_tree",
+          "file": "scene3/03_foreground_tree.png",
+          "parallax": 1.0,
+          "z": 20,
+          "carries_collision": false,
+          "front": false,
+          "source_stack": "assets/scene3/stack.json",
+          "note": "RZ-P4: drawn behind actors (was front); no collision"
+        },
+        {
+          "id": "seam2_occluder",
+          "file": "seams/seam2_occluder.png",
+          "parallax": 1.0,
+          "z": 30,
+          "piece": true,
+          "seam_id": "seam2_occluder",
+          "x": -120,
+          "y": 0,
+          "front": true,
+          "occluder": true,
+          "note": "RZ-S: full-height trunk occluder centred on world 5120 (x 5000..5240). Drawn in front of the actors; fades to 35% while the explorer overlaps it. Visual only (no collision)."
+        }
+      ],
+      "objective": "Climb the temple stair and collect the last 2 relics.",
+      "objective_open": "The relics are complete. Enter the glowing temple door."
+    }
+  ],
+  "checkpoints_policy": {
+    "on_death": "respawn_at_last_checkpoint",
+    "respawn_hp": 3,
+    "pit_fall_costs_heart": true,
+    "relics_persist": true,
+    "enemies_reset_from_checkpoint_section": true
+  },
+  "checkpoints": [
+    {
+      "id": "cp_s1_start",
+      "section": "s1",
+      "x": 576,
+      "y": 1150,
+      "note": "equals player.spawn"
+    },
+    {
+      "id": "cp_s2_start",
+      "section": "s2",
+      "x": 2710,
+      "y": 1112,
+      "note": "local x 150 on s2_G1"
+    },
+    {
+      "id": "cp_s3_start",
+      "section": "s3",
+      "x": 5400,
+      "y": 1193,
+      "note": "local x 280 on s3_GL, east of the stone block (RZ-P3)"
+    }
+  ],
+  "sprites": {
+    "player_explorer": {
+      "file": "scene1/sprites/player_explorer.png",
+      "pivot": [
+        182,
+        330
+      ]
+    },
+    "enemy_crawler": {
+      "file": "scene1/sprites/enemy_crawler.png",
+      "pivot": [
+        130,
+        146
+      ]
+    },
+    "enemy_orb_drone": {
+      "file": "scene1/sprites/enemy_orb_drone.png",
+      "pivot": [
+        66,
+        71
+      ]
+    },
+    "relic_crystal_1": {
+      "file": "scene1/sprites/relic_crystal_1.png",
+      "pivot": [
+        41,
+        34
+      ]
+    },
+    "relic_crystal_2": {
+      "file": "scene1/sprites/relic_crystal_2.png",
+      "pivot": [
+        40,
+        33
+      ]
+    },
+    "relic_crystal_3": {
+      "file": "scene1/sprites/relic_crystal_3.png",
+      "pivot": [
+        40,
+        34
+      ]
+    },
+    "artifact_ring": {
+      "file": "scene1/sprites/artifact_ring.png",
+      "pivot": [
+        85,
+        85
+      ]
+    }
+  },
+  "surfaces": [
+    {
+      "id": "s1_ground",
+      "section": "s1",
+      "kind": "solid_top",
+      "x0": 0,
+      "x1": 2560,
+      "y": 1150,
+      "src": "game ground_floor"
+    },
+    {
+      "id": "s1_p1",
+      "section": "s1",
+      "kind": "one_way",
+      "x0": 934,
+      "x1": 1304,
+      "y": 834,
+      "src": "game platform_1"
+    },
+    {
+      "id": "s1_p2",
+      "section": "s1",
+      "kind": "one_way",
+      "x0": 1459,
+      "x1": 1824,
+      "y": 696,
+      "src": "game platform_2"
+    },
+    {
+      "id": "s1_p3",
+      "section": "s1",
+      "kind": "one_way",
+      "x0": 1923,
+      "x1": 2291,
+      "y": 836,
+      "src": "game platform_3"
+    },
+    {
+      "id": "s2_G1",
+      "section": "s2",
+      "kind": "solid_top",
+      "x0": 2560,
+      "x1": 3814,
+      "y": 1112,
+      "src": "section2 terrain G1 (local 0..1254)"
+    },
+    {
+      "id": "s2_G2",
+      "section": "s2",
+      "kind": "solid_top",
+      "x0": 3946,
+      "x1": 5119,
+      "y": 1112,
+      "src": "section2 terrain G2 (local 1386..2559)"
+    },
+    {
+      "id": "s2_P1",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 2698,
+      "x1": 3142,
+      "y": 841,
+      "src": "section2 terrain P1 (optional, not on critical path)"
+    },
+    {
+      "id": "s2_P2",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 3156,
+      "x1": 3606,
+      "y": 948,
+      "src": "section2 terrain P2"
+    },
+    {
+      "id": "s2_P3",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 3690,
+      "x1": 4150,
+      "y": 841,
+      "src": "section2 terrain P3 (above pit)"
+    },
+    {
+      "id": "s2_P4",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 4154,
+      "x1": 4614,
+      "y": 655,
+      "src": "section2 terrain P4"
+    },
+    {
+      "id": "s2_P5",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 4282,
+      "x1": 4726,
+      "y": 920,
+      "src": "section2 terrain P5 (optional)"
+    },
+    {
+      "id": "s2_P6",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 4708,
+      "x1": 5119,
+      "y": 559,
+      "src": "section2 terrain P6"
+    },
+    {
+      "id": "s2_P7",
+      "section": "s2",
+      "kind": "one_way",
+      "x0": 4794,
+      "x1": 5117,
+      "y": 757,
+      "src": "section2 terrain P7 (optional)"
+    },
+    {
+      "id": "s3_GL",
+      "section": "s3",
+      "kind": "solid_top",
+      "x0": 5120,
+      "x1": 7679,
+      "y": 1193,
+      "src": "section3 terrain GL"
+    },
+    {
+      "id": "s3_BLK",
+      "section": "s3",
+      "kind": "solid_top",
+      "x0": 5120,
+      "x1": 5327,
+      "y": 967,
+      "src": "section3 terrain BLK (stone block top, measured 967)"
+    },
+    {
+      "id": "s3_T0",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 5967,
+      "x1": 6165,
+      "y": 1145,
+      "src": "section3 terrain T0"
+    },
+    {
+      "id": "s3_T1",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6180,
+      "x1": 6303,
+      "y": 1089,
+      "src": "section3 terrain T1"
+    },
+    {
+      "id": "s3_T2",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6317,
+      "x1": 6431,
+      "y": 1014,
+      "src": "section3 terrain T2"
+    },
+    {
+      "id": "s3_T3",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6442,
+      "x1": 6550,
+      "y": 946,
+      "src": "section3 terrain T3"
+    },
+    {
+      "id": "s3_T4",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6562,
+      "x1": 6665,
+      "y": 872,
+      "src": "section3 terrain T4"
+    },
+    {
+      "id": "s3_T5",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6676,
+      "x1": 6817,
+      "y": 798,
+      "src": "section3 terrain T5"
+    },
+    {
+      "id": "s3_T6",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6830,
+      "x1": 6908,
+      "y": 696,
+      "src": "section3 terrain T6"
+    },
+    {
+      "id": "s3_T7",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6921,
+      "x1": 6993,
+      "y": 640,
+      "src": "section3 terrain T7"
+    },
+    {
+      "id": "s3_T8",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 7020,
+      "x1": 7059,
+      "y": 562,
+      "src": "section3 terrain T8"
+    },
+    {
+      "id": "s3_T9",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 7083,
+      "x1": 7139,
+      "y": 439,
+      "src": "section3 terrain T9"
+    },
+    {
+      "id": "s3_SF",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6864,
+      "x1": 6926,
+      "y": 1064,
+      "src": "section3 terrain SF"
+    },
+    {
+      "id": "s3_SG",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6974,
+      "x1": 7066,
+      "y": 1062,
+      "src": "section3 terrain SG"
+    },
+    {
+      "id": "s3_DA",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 7218,
+      "x1": 7577,
+      "y": 1079,
+      "src": "section3 terrain DA"
+    },
+    {
+      "id": "s3_DB",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 7183,
+      "x1": 7570,
+      "y": 1118,
+      "src": "section3 terrain DB"
+    },
+    {
+      "id": "s3_DC",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 7168,
+      "x1": 7543,
+      "y": 1156,
+      "src": "section3 terrain DC"
+    },
+    {
+      "id": "s3_DR",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 7582,
+      "x1": 7680,
+      "y": 1079,
+      "src": "section3 terrain DR (low confidence, foliage)"
+    },
+    {
+      "id": "s3_PA",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6205,
+      "x1": 6540,
+      "y": 782,
+      "src": "section3 terrain PA"
+    },
+    {
+      "id": "s3_PB",
+      "section": "s3",
+      "kind": "one_way",
+      "x0": 6460,
+      "x1": 6880,
+      "y": 499,
+      "src": "section3 terrain PB"
+    }
+  ],
+  "critical_path": [
+    "s1_ground",
+    "s1_p1",
+    "s1_p2",
+    "s1_p3",
+    "s2_G1",
+    "s2_P2",
+    "s2_P3",
+    "s2_P4",
+    "s2_P6",
+    "s3_BLK",
+    "s3_GL",
+    "s3_T0",
+    "s3_T1",
+    "s3_T2",
+    "s3_PA",
+    "s3_PB",
+    "s3_SF",
+    "s3_SG",
+    "s3_DA"
+  ],
+  "player": {
+    "sprite": "player_explorer",
+    "player_render": "atlas",
+    "atlas": {
+      "file": "player/atlas.json",
+      "note": "RZ-8 frame atlas (examples/relic-zero/hero). frames are 326x344, facing right; feet point (feet_px) on the explorer x,y; state machine in src/render/anim.js (createPlayerAnimator). Flip for facing left."
+    },
+    "spawn": [
+      576,
+      1150
+    ],
+    "render_offset_y": 0,
+    "facing": 1,
+    "box": {
+      "half_w": 50,
+      "h": 290
+    },
+    "hp": 3,
+    "rig": {
+      "note": "Selective part rig from Ming Layer run C01. RZ-C3: pelvis is static (drawn between leg_back and torso); leg_back/leg_front each hinge at their own hip (pivot_local_px) during the run/air clips. The rigid 'legs' part is kept only as the fallback when the split parts are missing (then drawn, no pelvis). The whole-body pose transform is applied on top.",
+      "anchor_rest_source_px": [
+        576,
+        1151
+      ],
+      "back_to_front": [
+        "leg_back",
+        "pelvis",
+        "torso",
+        "head",
+        "scarf",
+        "arm_front",
+        "backpack",
+        "leg_front"
+      ],
+      "parts": {
+        "backpack": {
+          "file": "scene1/rig/backpack.png",
+          "placement": [
+            492,
+            906
+          ]
+        },
+        "arm_front": {
+          "file": "scene1/rig/arm_front.png",
+          "placement": [
+            583,
+            916
+          ]
+        },
+        "scarf": {
+          "file": "scene1/rig/scarf.png",
+          "placement": [
+            392,
+            887
+          ]
+        },
+        "head": {
+          "file": "scene1/rig/head.png",
+          "placement": [
+            522,
+            820
+          ]
+        },
+        "torso": {
+          "file": "scene1/rig/torso.png",
+          "placement": [
+            497,
+            891
+          ]
+        },
+        "legs": {
+          "file": "scene1/rig/legs.png",
+          "placement": [
+            494,
+            1002
+          ]
+        },
+        "leg_front": {
+          "file": "scene1/rig/leg_front.png",
+          "placement": [
+            494,
+            1002
+          ],
+          "pivot_local_px": [
+            115.39,
+            61
+          ]
+        },
+        "leg_back": {
+          "file": "scene1/rig/leg_back.png",
+          "placement": [
+            494,
+            1002
+          ],
+          "pivot_local_px": [
+            51.58,
+            61
+          ]
+        },
+        "pelvis": {
+          "file": "scene1/rig/pelvis.png",
+          "placement": [
+            494,
+            1002
+          ],
+          "pivot_local_px": [
+            82,
+            8
+          ]
+        }
+      },
+      "joints": {
+        "neck": [
+          582,
+          913
+        ],
+        "shoulder": [
+          624,
+          926
+        ],
+        "hip": [
+          576,
+          1010
+        ],
+        "scarf_knot": [
+          608,
+          905
+        ],
+        "pack_strap": [
+          540,
+          912
+        ]
+      },
+      "stride": {
+        "note": "pelvis is static. leg_back/leg_front replace the rigid 'legs' part when present; each rotates about its own pivot_local_px (its hip). 'legs' is kept as the fallback when split assets are missing.",
+        "amplitude_deg": 18
+      }
+    }
+  },
+  "tuning": {
+    "gravity": 3600,
+    "max_fall": 2200,
+    "run_max": 640,
+    "accel_ground": 5200,
+    "decel_ground": 6400,
+    "accel_air": 3400,
+    "decel_air": 1600,
+    "jump_v": 1650,
+    "jump_cut_v": 700,
+    "coyote_s": 0.1,
+    "buffer_s": 0.12,
+    "stomp_bounce_v": 1150,
+    "hurt_knock_vx": 460,
+    "hurt_knock_vy": 720,
+    "hurt_lock_s": 0.3,
+    "invuln_s": 1.2,
+    "support_frac": 0.7,
+    "step_up_px": 40
+  },
+  "enemies": [
+    {
+      "id": "enemy_crawler",
+      "section": "s1",
+      "kind": "crawler",
+      "sprite": "enemy_crawler",
+      "spawn": [
+        1999,
+        1150
+      ],
+      "render_offset_y": 5,
+      "box": {
+        "half_w": 86,
+        "h": 128
+      },
+      "patrol": [
+        1420,
+        2330
+      ],
+      "speed": 150,
+      "turn_pause_s": 0.45,
+      "dir": -1,
+      "stompable": true,
+      "charge_speed": 330,
+      "detect_px": 420,
+      "windup_s": 0.45,
+      "windup_back_px": 3
+    },
+    {
+      "id": "enemy_orb_drone",
+      "section": "s1",
+      "kind": "drone",
+      "sprite": "enemy_orb_drone",
+      "center": [
+        1347,
+        512
+      ],
+      "box": {
+        "half_w": 50,
+        "half_h": 54
+      },
+      "stompable": true,
+      "patrol_x": [
+        1150,
+        1900
+      ],
+      "patrol_speed": 210,
+      "cruise_y": 260,
+      "rise_speed": 160,
+      "bob_px": 14,
+      "bob_period_s": 1.6,
+      "stomp_margin_px": 34,
+      "detect_px": 230,
+      "alert_s": 0.55,
+      "dive_speed": 820,
+      "dive_max_y": 1040,
+      "recover_speed": 320,
+      "cooldown_s": 1.4,
+      "dive_target_above_foot": 80,
+      "stun_s": 1.5
+    },
+    {
+      "id": "enemy_crawler_s2",
+      "section": "s2",
+      "kind": "crawler",
+      "sprite": "enemy_crawler",
+      "spawn": [
+        4560,
+        1112
+      ],
+      "render_offset_y": 5,
+      "box": {
+        "half_w": 86,
+        "h": 128
+      },
+      "patrol": [
+        4260,
+        5010
+      ],
+      "speed": 150,
+      "turn_pause_s": 0.45,
+      "dir": -1,
+      "stompable": true,
+      "charge_speed": 330,
+      "detect_px": 420,
+      "windup_s": 0.45,
+      "windup_back_px": 3,
+      "note": "walks G2 only; patrol start 300+ px from the seam landing zone"
+    },
+    {
+      "id": "enemy_drone_s2_pit",
+      "section": "s2",
+      "kind": "drone",
+      "sprite": "enemy_orb_drone",
+      "center": [
+        3860,
+        400
+      ],
+      "box": {
+        "half_w": 50,
+        "half_h": 54
+      },
+      "stompable": true,
+      "patrol_x": [
+        3560,
+        4200
+      ],
+      "patrol_speed": 210,
+      "cruise_y": 400,
+      "rise_speed": 160,
+      "bob_px": 14,
+      "bob_period_s": 1.6,
+      "stomp_margin_px": 34,
+      "detect_px": 230,
+      "alert_s": 0.55,
+      "dive_speed": 820,
+      "dive_max_y": 1040,
+      "recover_speed": 320,
+      "cooldown_s": 1.4,
+      "dive_target_above_foot": 80,
+      "stun_s": 1.5,
+      "note": "guards R4 on s2_P3 over the pit; cruise 400 keeps the whole sprite inside the default camera (y 360..1440)"
+    },
+    {
+      "id": "enemy_drone_s2_b",
+      "section": "s2",
+      "kind": "drone",
+      "sprite": "enemy_orb_drone",
+      "center": [
+        4560,
+        400
+      ],
+      "box": {
+        "half_w": 50,
+        "half_h": 54
+      },
+      "stompable": true,
+      "patrol_x": [
+        4360,
+        4860
+      ],
+      "patrol_speed": 210,
+      "cruise_y": 400,
+      "rise_speed": 160,
+      "bob_px": 14,
+      "bob_period_s": 1.6,
+      "stomp_margin_px": 34,
+      "detect_px": 230,
+      "alert_s": 0.55,
+      "dive_speed": 820,
+      "dive_max_y": 1040,
+      "recover_speed": 320,
+      "cooldown_s": 1.4,
+      "dive_target_above_foot": 80,
+      "stun_s": 1.5,
+      "note": "patrols above P4 and P6 (guards the climb to R5)"
+    },
+    {
+      "id": "enemy_crawler_s3",
+      "section": "s3",
+      "kind": "crawler",
+      "sprite": "enemy_crawler",
+      "spawn": [
+        5860,
+        1193
+      ],
+      "render_offset_y": 5,
+      "box": {
+        "half_w": 86,
+        "h": 128
+      },
+      "patrol": [
+        5830,
+        5900
+      ],
+      "speed": 150,
+      "turn_pause_s": 0.45,
+      "dir": 1,
+      "stompable": true,
+      "charge_speed": 330,
+      "detect_px": 420,
+      "windup_s": 0.45,
+      "windup_back_px": 3,
+      "note": "RZ-P3: patrol moved west of the stone block edge; starts 430 px from cp_s3_start (5400), outside detect 420"
+    },
+    {
+      "id": "enemy_drone_s3",
+      "section": "s3",
+      "kind": "drone",
+      "sprite": "enemy_orb_drone",
+      "center": [
+        6620,
+        400
+      ],
+      "box": {
+        "half_w": 50,
+        "half_h": 54
+      },
+      "stompable": true,
+      "patrol_x": [
+        6100,
+        6600
+      ],
+      "patrol_speed": 210,
+      "cruise_y": 400,
+      "rise_speed": 160,
+      "bob_px": 14,
+      "bob_period_s": 1.6,
+      "stomp_margin_px": 34,
+      "detect_px": 230,
+      "alert_s": 0.55,
+      "dive_speed": 820,
+      "dive_max_y": 1040,
+      "recover_speed": 320,
+      "cooldown_s": 1.4,
+      "dive_target_above_foot": 80,
+      "stun_s": 1.5,
+      "note": "above F2/F1; drone bottom 468 is above the F1 top 501"
+    }
+  ],
+  "relics": [
+    {
+      "id": "relic_crystal_1",
+      "section": "s1",
+      "sprite": "relic_crystal_1",
+      "host": "s1_p1",
+      "center": [
+        1111,
+        791
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      }
+    },
+    {
+      "id": "relic_crystal_2",
+      "section": "s1",
+      "sprite": "relic_crystal_2",
+      "host": "s1_p2",
+      "center": [
+        1644,
+        653
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      }
+    },
+    {
+      "id": "relic_crystal_3",
+      "section": "s1",
+      "sprite": "relic_crystal_3",
+      "host": "s1_p3",
+      "center": [
+        2098,
+        792
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      }
+    },
+    {
+      "id": "relic_crystal_2b",
+      "section": "s2",
+      "sprite": "relic_crystal_2",
+      "host": "s2_P3",
+      "center": [
+        3920,
+        799
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      },
+      "note": "sprite reused (only 3 relic sprites exist)"
+    },
+    {
+      "id": "relic_crystal_3b",
+      "section": "s2",
+      "sprite": "relic_crystal_3",
+      "host": "s2_P6",
+      "center": [
+        4910,
+        517
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      },
+      "note": "sprite reused"
+    },
+    {
+      "id": "relic_crystal_1b",
+      "section": "s3",
+      "sprite": "relic_crystal_1",
+      "host": "s3_PA",
+      "center": [
+        6370,
+        739
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      },
+      "note": "sprite reused"
+    },
+    {
+      "id": "relic_crystal_2c",
+      "section": "s3",
+      "sprite": "relic_crystal_2",
+      "host": "s3_PB",
+      "center": [
+        6670,
+        456
+      ],
+      "box": {
+        "half_w": 34,
+        "half_h": 34
+      },
+      "note": "sprite reused"
+    }
+  ],
+  "props": [
+    {
+      "id": "artifact_ring",
+      "section": "s1",
+      "sprite": "artifact_ring",
+      "center": [
+        958,
+        313
+      ],
+      "layer_parallax": 0.86
+    }
+  ],
+  "doors": [
+    {
+      "id": "gate_s1",
+      "role": "gate",
+      "section": "s1",
+      "rect": [
+        2395,
+        840,
+        2490,
+        1152
+      ],
+      "requires": 3,
+      "barrier": {
+        "x0": 2395,
+        "x1": 2400,
+        "y0": 0,
+        "y1": 1150,
+        "note": "invisible full-height collider until unlocked; removed on unlock"
+      },
+      "glow_rect": [
+        2400,
+        845,
+        2485,
+        1095
+      ],
+      "layer_parallax": 0.86,
+      "note": "section-1 door from game; becomes a passage when 3 relics are held"
+    },
+    {
+      "id": "temple_door",
+      "role": "exit",
+      "section": "s3",
+      "rect": [
+        7314,
+        590,
+        7572,
+        1079
+      ],
+      "requires": 7,
+      "glow_rect": [
+        7339,
+        615,
+        7547,
+        1049
+      ],
+      "layer_parallax": 1.0,
+      "provisional": "door x-extent from the re-measured terrain.json (2194-2452); door top 590 is a visual estimate; re-check"
+    }
+  ],
+  "env_fx": [
+    {
+      "id": "waterfall_left",
+      "kind": "water_streaks",
+      "section": "s1",
+      "layer_parallax": 0.86
+    },
+    {
+      "id": "waterfall_right",
+      "kind": "water_streaks",
+      "section": "s1",
+      "layer_parallax": 0.86
+    },
+    {
+      "id": "sun_glow",
+      "kind": "glow",
+      "section": "s1",
+      "center": [
+        2120,
+        190
+      ],
+      "radius": 190,
+      "color": [
+        255,
+        236,
+        170
+      ],
+      "layer_parallax": 0.6
+    }
+  ],
+  "objective": "Collect 3 relic crystals to open the first gate. Cross the waterfall ruins and collect 2 more. Climb the temple stair, collect the last 2, and enter the glowing temple door.",
+  "relic_total": 7,
+  "fx_manifest": "scene1/fx/fx.json",
+  "enemies_note": "7 enemies: s1 has the two game guardians unchanged; s2 adds 3 (drone over the pit, drone over P4/P6, crawler on G2); s3 adds 2 (crawler on the ground, drone over F2/F1). Every drone telegraphs for 0.55 s; every crawler telegraphs for 0.45 s.",
+  "source_image": "scene1/source/relic-zero-original.png",
+  "solids": [
+    {
+      "id": "s3_BLK",
+      "section": "s3",
+      "x0": 5120,
+      "x1": 5327,
+      "y0": 967,
+      "y1": 1193,
+      "note": "RZ-P3 stone block: top is surface s3_BLK; both side faces block the player; bottom meets GL"
+    }
+  ]
+}

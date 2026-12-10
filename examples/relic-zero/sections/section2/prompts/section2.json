@@ -1,0 +1,139 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 \u00d7 1440 px",
+    "ambient_lighting": "Dramatic golden sunrise from the upper right, warm amber light raking across ruins, teal shadows, purple accents on ancient technology.",
+    "image_style": "Exceptional premium 16-bit pixel-art adventure platformer, consistent pixel-art rendering with crisp pixel edges, limited rich palette, modern retro-inspired commercial quality. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No characters, no creatures, no enemies, no collectibles, no text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: dramatic golden sunrise sky with warm amber clouds.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas.",
+      "color_specs": [
+        "#FFD27A",
+        "#F2A93B",
+        "#7FC8C0"
+      ]
+    },
+    {
+      "description": "Distant forest-covered mountains with misty waterfalls.",
+      "coordinates": "cx: 0.500, cy: 0.450, w: 1.000, h: 0.420",
+      "hierarchy_and_relation": "In front of the sky, behind the jungle midground.",
+      "color_specs": [
+        "#3E7A6A",
+        "#5E9C86",
+        "#BFE3D8"
+      ]
+    },
+    {
+      "description": "Midground: giant jungle trees and abandoned technological stone ruins partly covered by vegetation.",
+      "coordinates": "cx: 0.500, cy: 0.520, w: 1.000, h: 0.480",
+      "hierarchy_and_relation": "In front of the mountains, behind the gameplay plane.",
+      "color_specs": [
+        "#2F7A3A",
+        "#14251A",
+        "#8A8270",
+        "#9B4DCA"
+      ]
+    },
+    {
+      "description": "Background waterfalls pouring from ruined temple walls into the water channel.",
+      "coordinates": "cx: 0.660, cy: 0.560, w: 0.050, h: 0.440",
+      "hierarchy_and_relation": "Midground; behind platform 2, platform 3 and the causeway.",
+      "color_specs": [
+        "#BFF2FF",
+        "#5FC8E0",
+        "#FFFFFF"
+      ]
+    },
+    {
+      "description": "Shallow water channel with teal reflections under the causeway, visible through the pit.",
+      "coordinates": "cx: 0.500, cy: 0.880, w: 1.000, h: 0.240",
+      "hierarchy_and_relation": "Behind the causeway; visible through the pit gap only.",
+      "color_specs": [
+        "#2BB3A6",
+        "#5FC8E0",
+        "#14251A"
+      ]
+    },
+    {
+      "description": "Independently animatable hanging vines draping from an overhead branch at the top of the canvas.",
+      "coordinates": "cx: 0.300, cy: 0.120, w: 0.100, h: 0.220",
+      "hierarchy_and_relation": "Top edge of the gameplay plane, above platform 1.",
+      "color_specs": [
+        "#2F7A3A",
+        "#5BB04A"
+      ]
+    },
+    {
+      "description": "Continuous causeway of moss-covered temple flagstones with a single pit gap. One clear pit gap in the causeway floor, 10% of the width, centred at 50% of the canvas width (x 0.45 to 0.55), showing the shallow water channel below; the ground elsewhere is continuous. Flat top edge at 78.5% canvas height.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; walking surface, in front of all scenery layers.",
+      "color_specs": [
+        "#8A8270",
+        "#5A5446",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone platform 1 of 4, clean flat walkable top edge, perfectly horizontal. Top edge at y=0.62 of canvas height.",
+      "coordinates": "cx: 0.200, cy: 0.642, w: 0.120, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 1 of 4, left to right; open gaps to its neighbours.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone platform 2 of 4, clean flat walkable top edge, perfectly horizontal. Top edge at y=0.60 of canvas height.",
+      "coordinates": "cx: 0.370, cy: 0.622, w: 0.110, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 2 of 4, left to right; open gaps to its neighbours.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone platform 3 of 4, clean flat walkable top edge, perfectly horizontal. Top edge at y=0.56 of canvas height.",
+      "coordinates": "cx: 0.620, cy: 0.583, w: 0.130, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 3 of 4, left to right; open gaps to its neighbours.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Elevated moss-covered stone platform 4 of 4, clean flat walkable top edge, perfectly horizontal. Top edge at y=0.50 of canvas height.",
+      "coordinates": "cx: 0.830, cy: 0.522, w: 0.120, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 4 of 4, left to right; open gaps to its neighbours.",
+      "color_specs": [
+        "#8A8270",
+        "#5BB04A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Foreground jungle foliage framing the bottom-left corner only, dark leaves close to camera.",
+      "coordinates": "cx: 0.060, cy: 0.920, w: 0.120, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-left corner only.",
+      "color_specs": [
+        "#14251A",
+        "#2F7A3A"
+      ]
+    },
+    {
+      "description": "Foreground broken stone fragments and leaves framing the bottom-right corner only.",
+      "coordinates": "cx: 0.945, cy: 0.920, w: 0.110, h: 0.160",
+      "hierarchy_and_relation": "Topmost foreground; bottom-right corner only.",
+      "color_specs": [
+        "#14251A",
+        "#5A5446",
+        "#2F7A3A"
+      ]
+    }
+  ]
+}

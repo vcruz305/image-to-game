@@ -1,0 +1,105 @@
+<template>
+  <style>
+
+  #root { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  .t { z-index: 10; position: absolute; font-family: 'Archivo Black', sans-serif; font-size: 96px; line-height: 1; letter-spacing: -0.01em;
+       color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; text-transform: uppercase; }
+  .t.sc { text-transform: none; }
+  .t80 { font-size: 80px; }
+  .w { display: inline-block; }
+  .acc { color: #F2A93B; }
+  .full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .cap { z-index: 10; position: absolute; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+         color: #FFF6E8; text-shadow: 4px 4px 0 #1A120C; white-space: nowrap; }
+
+
+  #s5-sky { opacity: 1; }
+  #s5-ruins { width: 3840px; height: 1080px; }
+  #s5-terr { width: 3840px; height: 1080px; }
+  #s5-hero { position: absolute; left: 950.8px; top: 120.2px; width: 782.4px; height: 825.6px; transform-origin: 499.2px 808.8px; }
+  #s5-hero img { position: absolute; left: 0; top: 0; width: 782.4px; height: 825.6px; opacity: 0; }
+
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+
+    <img id="s5-sky" class="full" src="assets/bake/sky_s5.png" />
+    <img id="s5-ruins" class="clip" src="assets/bake/z2_midground_ruins_x2.png" style="position:absolute; left:0; top:0;" data-start="0" data-duration="4.05" />
+    <img id="s5-terr" class="clip" src="assets/bake/z3_terrain_x2.png" style="position:absolute; left:0; top:0;" data-start="0" data-duration="4.05" />
+    <div id="s5-hero" class="clip" data-start="0" data-duration="4.05">
+      <img id="h-run_00" src="assets/hero/run_00.png" />
+      <img id="h-run_01" src="assets/hero/run_01.png" />
+      <img id="h-run_02" src="assets/hero/run_02.png" />
+      <img id="h-run_03" src="assets/hero/run_03.png" />
+      <img id="h-run_04" src="assets/hero/run_04.png" />
+      <img id="h-run_05" src="assets/hero/run_05.png" />
+      <img id="h-run_06" src="assets/hero/run_06.png" />
+      <img id="h-run_07" src="assets/hero/run_07.png" />
+      <img id="h-jump_00" src="assets/hero/jump_00.png" />
+      <img id="h-jump_01" src="assets/hero/jump_01.png" />
+      <img id="h-jump_02" src="assets/hero/jump_02.png" />
+      <img id="h-jump_03" src="assets/hero/jump_03.png" />
+      <img id="h-fall_00" src="assets/hero/fall_00.png" />
+      <img id="h-fall_01" src="assets/hero/fall_01.png" />
+      <img id="h-land_00" src="assets/hero/land_00.png" />
+      <img id="h-land_01" src="assets/hero/land_01.png" />
+      <img id="h-land_02" src="assets/hero/land_02.png" />
+    </div>
+    <div id="s5-line" class="clip t t80" data-start="0.45" data-duration="2.9" style="left:96px; top:96px;">MING DREW<br>HIS <span class="acc">MOVES</span> TOO</div>
+    <div id="s5-cap" class="clip cap" data-start="1.05" data-duration="2.3" style="left:96px; top:966px;">26 frames · run, jump, fall, land, hurt, win</div>
+
+  </div>
+  <script>
+
+  const tl = gsap.timeline({ paused: true });
+  const INK = '#FFF6E8', DARK = '#1A120C', AMB = '#F2A93B', GREY = '#8A8A8A';
+  function build(id, parts) {
+    const el = document.getElementById(id);
+    el.innerHTML = parts.map(p => '<span class="w ' + (p[1] || '') + '">' + p[0] + '</span>').join(' ');
+    return Array.from(el.querySelectorAll('.w'));
+  }
+  // E1 per word: blur 6->0 + opacity 0->1, 0.13 s, 0.067 s apart, no translate
+  function E1(ws, t, s) { tl.fromTo(ws, { filter: 'blur(6px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.13, stagger: s || 0.067, ease: 'power2.out' }, t); }
+  // E2 whole line: blur 8->0 (+opacity) in 0.18 s
+  function E2(el, t) { tl.fromTo(el, { filter: 'blur(8px)', opacity: 0 }, { filter: 'blur(0px)', opacity: 1, duration: 0.18, ease: 'power2.out' }, t); }
+  // E3 per word colour grey -> final colour, 0.08 s apart, no move
+  function E3(ws, t, to, s) { tl.fromTo(ws, { color: GREY }, { color: to, duration: 0.12, stagger: s || 0.08, ease: 'none' }, t); }
+  // exits: blur-out + fade 0.15 s, word by word 0.04 s apart
+  function XW(ws, t) { tl.to(ws, { filter: 'blur(8px)', opacity: 0, duration: 0.15, stagger: 0.04, ease: 'power3.in' }, t); }
+  function XE(el, t) { tl.to(el, { filter: 'blur(8px)', opacity: 0, duration: 0.15, ease: 'power3.in' }, t); }
+
+
+  const hero = document.getElementById('s5-hero');
+  // ground: z2 ruins 300 px/s and z3 terrain 900 px/s to 17.80 (local 3.35), then the terrain stops
+  tl.fromTo('#s5-ruins', { x: 0 }, { x: -300 * 3.35, duration: 3.35, ease: 'none' }, 0);
+  tl.fromTo('#s5-terr', { x: 0 }, { x: -900 * 3.35, duration: 3.35, ease: 'none' }, 0);
+  // 14.45 hero arrives from the zoom: scale 1.15 -> 1, blur 8 -> 0 in 0.13 s
+  tl.fromTo(hero, { scale: 1.15, filter: 'blur(8px)' }, { scale: 1, filter: 'blur(0px)', duration: 0.13, ease: 'power2.out' }, 0);
+  // frame sequencer: one frame shown at a time, via tl.set on the children
+  const ALL = Array.from(hero.querySelectorAll('img'));
+  function show(id, t) { tl.set(ALL, { opacity: 0 }, t); tl.set('#h-' + id, { opacity: 1 }, t); }
+  // run_00..07 at 12 fps until 1.35 (15.80)
+  for (let i = 0; i < 16; i++) show('run_0' + (i % 8), i / 12);
+  // jump_00..03 1.35-1.95 while y rises 180 px (power2.out)
+  for (let i = 0; i < 4; i++) show('jump_0' + i, 1.35 + i * 0.15);
+  tl.fromTo(hero, { y: 0 }, { y: -180, duration: 0.6, ease: 'power2.out' }, 1.35);
+  // fall_00..01 1.95-2.50 while y returns (power2.in)
+  show('fall_00', 1.95); show('fall_01', 2.225);
+  tl.to(hero, { y: 0, duration: 0.55, ease: 'power2.in' }, 1.95);
+  // land_00..02 2.50-2.75
+  for (let i = 0; i < 3; i++) show('land_0' + i, 2.50 + i * 0.0833);
+  // run again 2.75-3.35
+  for (let i = 0; i < 7; i++) show('run_0' + (i % 8), 2.75 + i / 12);
+  // 17.80-18.20: hero runs out to the right (x +1300, power3.in 0.40 s)
+  for (let i = 0; i < 5; i++) show('run_0' + (i % 8), 3.35 + i / 12);
+  tl.to(hero, { x: 1300, duration: 0.40, ease: 'power3.in' }, 3.35);
+  // 14.90 chapter line E2 (moves amber); 15.50 caption E3
+  E2(document.getElementById('s5-line'), 0.45);
+  const cw = build('s5-cap', [['26',''],['frames',''],['·',''],['run,',''],['jump,',''],['fall,',''],['land,',''],['hurt,',''],['win','']]);
+  E3(cw, 1.05, INK, 0.08);
+  // 17.65-17.80 exits
+  XE(document.getElementById('s5-line'), 3.20);
+  XW(cw, 3.20);
+
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

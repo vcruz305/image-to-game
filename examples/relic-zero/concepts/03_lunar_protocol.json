@@ -1,0 +1,201 @@
+{
+  "canvas_settings": {
+    "aspect_ratio": "16:9, 2560 × 1440 px",
+    "ambient_lighting": "Hard low sunlight from the left with stark white highlights and deep charcoal shadows, cold blue fill from the ringed planet, warm orange industrial work lights.",
+    "image_style": "Cinematic science-fiction exploration platformer, realistic stylized 2D rendering with dramatic alien atmosphere and spectacular planetary scale. Single fully composited in-game gameplay screenshot from a polished commercial 2D side-scrolling platformer, strict fixed side-on camera with flat side-scroller perspective, 16:9 widescreen. At least four clearly separated parallax depth planes: distant background, far scenery, midground scenery, playable gameplay plane, foreground decorations. Crisp clean silhouettes and readable object boundaries so every character, platform and prop can be cut out as its own layer. No text, no letters, no numbers, no title, no logo, no HUD, no health bar, no interface, no watermark, no panels, no sprite sheet, no isometric or top-down view, no heavy motion blur."
+  },
+  "layers": [
+    {
+      "description": "Far background: deep black star-filled sky with a faint galactic band.",
+      "coordinates": "cx: 0.500, cy: 0.500, w: 1.000, h: 1.000",
+      "hierarchy_and_relation": "Backmost layer filling the canvas.",
+      "color_specs": [
+        "#05070D",
+        "#10141F",
+        "#F5F7FA"
+      ]
+    },
+    {
+      "description": "Enormous ringed gas planet dominating the upper right of the sky, bands of pale blue and cream, rings tilted diagonally.",
+      "coordinates": "cx: 0.700, cy: 0.280, w: 0.560, h: 0.460",
+      "hierarchy_and_relation": "In front of the stars, behind all lunar terrain.",
+      "color_specs": [
+        "#4FA3FF",
+        "#C9D6E8",
+        "#E8D9B8",
+        "#1E2A3A"
+      ]
+    },
+    {
+      "description": "Distant lunar mountain ranges with sharp gray peaks.",
+      "coordinates": "cx: 0.500, cy: 0.640, w: 1.000, h: 0.240",
+      "hierarchy_and_relation": "In front of the planet base, behind the research installations.",
+      "color_specs": [
+        "#5A5E66",
+        "#8C9096",
+        "#3A3E46"
+      ]
+    },
+    {
+      "description": "Far abandoned futuristic research installations: domes and towers silhouetted on the plain.",
+      "coordinates": "cx: 0.500, cy: 0.650, w: 1.000, h: 0.160",
+      "hierarchy_and_relation": "In front of the mountains, behind the facility midground.",
+      "color_specs": [
+        "#2A2E36",
+        "#4FA3FF",
+        "#FF8A2A"
+      ]
+    },
+    {
+      "description": "Independently animatable large satellite dish on a lattice tower, able to rotate.",
+      "coordinates": "cx: 0.560, cy: 0.480, w: 0.090, h: 0.170",
+      "hierarchy_and_relation": "Midground prop behind the gameplay plane, above the ground between platform 1 and platform 2.",
+      "color_specs": [
+        "#C9CCD1",
+        "#8C9096",
+        "#F5F7FA"
+      ]
+    },
+    {
+      "description": "Independently animatable rotating antenna assembly with a blinking orange beacon on a mast.",
+      "coordinates": "cx: 0.770, cy: 0.440, w: 0.040, h: 0.150",
+      "hierarchy_and_relation": "Midground prop behind platform 2 and platform 3, clear of the drone.",
+      "color_specs": [
+        "#C9CCD1",
+        "#FF8A2A",
+        "#1E2126"
+      ]
+    },
+    {
+      "description": "Continuous traversable ground: damaged lunar research facility deck of metallic walkway plates over gray regolith, warning stripes, exposed conduits.",
+      "coordinates": "cx: 0.500, cy: 0.893, w: 1.000, h: 0.215",
+      "hierarchy_and_relation": "Gameplay plane; continuous traversable ground spanning the full canvas width; its flat top edge at 78.5% canvas height is the walking surface for the protagonist and ground enemies; sits in front of all scenery layers.",
+      "color_specs": [
+        "#1E2126",
+        "#3A3E46",
+        "#8C9096",
+        "#FF8A2A"
+      ]
+    },
+    {
+      "description": "Damaged illuminated machinery on the ground: a broken generator box with flickering orange work lights and a blue status panel glow.",
+      "coordinates": "cx: 0.560, cy: 0.735, w: 0.070, h: 0.100",
+      "hierarchy_and_relation": "Gameplay plane; sits on the ground between platform 1 and platform 2; no overlap with characters.",
+      "color_specs": [
+        "#3A3E46",
+        "#FF8A2A",
+        "#4FA3FF"
+      ]
+    },
+    {
+      "description": "Elevated metal walkway platform with orange hazard edges and support legs.",
+      "coordinates": "cx: 0.455, cy: 0.637, w: 0.135, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 1 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#3A3E46",
+        "#C9CCD1",
+        "#FF8A2A"
+      ]
+    },
+    {
+      "description": "Elevated steel grating platform with a small blue light strip.",
+      "coordinates": "cx: 0.660, cy: 0.522, w: 0.125, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 2 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#3A3E46",
+        "#C9CCD1",
+        "#FF8A2A"
+      ]
+    },
+    {
+      "description": "Elevated damaged facility ledge with exposed machinery underneath.",
+      "coordinates": "cx: 0.865, cy: 0.612, w: 0.140, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; elevated jumpable platform 3 of 3, left to right; floats above the continuous ground with open jumpable gaps to its neighbours; its top surface is a clean walkable edge.",
+      "color_specs": [
+        "#3A3E46",
+        "#C9CCD1",
+        "#FF8A2A"
+      ]
+    },
+    {
+      "description": "Glowing blue energy canister 1: small upright cylinder with a bright blue core.",
+      "coordinates": "cx: 0.455, cy: 0.555, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 1 of 3, hovering just above the centre of elevated platform 1; does not touch any character.",
+      "color_specs": [
+        "#4FA3FF",
+        "#BFE0FF",
+        "#C9CCD1"
+      ]
+    },
+    {
+      "description": "Glowing blue energy canister 2: small upright cylinder with a bright blue core.",
+      "coordinates": "cx: 0.660, cy: 0.440, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 2 of 3, hovering just above the centre of elevated platform 2; does not touch any character.",
+      "color_specs": [
+        "#4FA3FF",
+        "#BFE0FF",
+        "#C9CCD1"
+      ]
+    },
+    {
+      "description": "Glowing blue energy canister 3: small upright cylinder with a bright blue core.",
+      "coordinates": "cx: 0.865, cy: 0.530, w: 0.022, h: 0.045",
+      "hierarchy_and_relation": "Gameplay plane; collectible 3 of 3, hovering just above the centre of elevated platform 3; does not touch any character.",
+      "color_specs": [
+        "#4FA3FF",
+        "#BFE0FF",
+        "#C9CCD1"
+      ]
+    },
+    {
+      "description": "Playable protagonist: full-body astronaut in a white and orange exploration suit with a gold visor and compact backpack, standing facing right.",
+      "coordinates": "cx: 0.250, cy: 0.700, w: 0.060, h: 0.170",
+      "hierarchy_and_relation": "Gameplay plane, frontmost character; the playable protagonist stands with both feet on the top edge of the continuous ground at about 25% of the canvas width, full body visible, facing right, with an open unobstructed path to the right; no object overlaps the character.",
+      "color_specs": [
+        "#F5F7FA",
+        "#FF8A2A",
+        "#C9A14A",
+        "#3A3E46"
+      ]
+    },
+    {
+      "description": "Floating maintenance drone: a small hovering white drone with a single blue sensor and stabilizer fins, facing left.",
+      "coordinates": "cx: 0.540, cy: 0.360, w: 0.055, h: 0.065",
+      "hierarchy_and_relation": "Gameplay plane; floats in open air above the gap between platform 1 and platform 2; no overlap.",
+      "color_specs": [
+        "#C9CCD1",
+        "#4FA3FF",
+        "#1E2126"
+      ]
+    },
+    {
+      "description": "Small hostile robotic sentry on two stubby legs with a red sensor eye and a mounted turret, facing left.",
+      "coordinates": "cx: 0.800, cy: 0.735, w: 0.055, h: 0.100",
+      "hierarchy_and_relation": "Gameplay plane; stands on the ground ahead of the protagonist, below and left of platform 3; no overlap.",
+      "color_specs": [
+        "#3A3E46",
+        "#FF3B2F",
+        "#8C9096"
+      ]
+    },
+    {
+      "description": "Foreground lunar rocks framing the bottom-left corner, dark and close to camera.",
+      "coordinates": "cx: 0.060, cy: 0.930, w: 0.120, h: 0.140",
+      "hierarchy_and_relation": "Topmost foreground; bottom-left corner only.",
+      "color_specs": [
+        "#14161A",
+        "#2A2E36"
+      ]
+    },
+    {
+      "description": "Foreground metallic debris and a bent panel framing the bottom-right corner.",
+      "coordinates": "cx: 0.945, cy: 0.930, w: 0.110, h: 0.140",
+      "hierarchy_and_relation": "Topmost foreground; bottom-right corner only.",
+      "color_specs": [
+        "#14161A",
+        "#3A3E46",
+        "#FF8A2A"
+      ]
+    }
+  ]
+}

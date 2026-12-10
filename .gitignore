@@ -1,0 +1,8 @@
+game/dist/
+game/dist-test/
+video/.work/
+video/.hyperframes/
+video/node_modules/
+site/node_modules/
+__pycache__/
+*.pyc
